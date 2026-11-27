@@ -21,6 +21,7 @@ public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
   private static final String ARG_CHAT_ID = "chat_id";
 
   private QrShowView qrShowView;
+  private boolean sheetConfigured;
 
   public static QrShowBottomSheetFragment newInstance(int chatId) {
     QrShowBottomSheetFragment fragment = new QrShowBottomSheetFragment();
@@ -69,7 +70,42 @@ public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
 
     BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(bottomSheet);
     behavior.setShouldRemoveExpandedCorners(false);
-    behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+
+    if (!sheetConfigured) {
+      sheetConfigured = true;
+
+      int screenHeight = getResources().getDisplayMetrics().heightPixels;
+
+      int topOffset = 0;
+      View toolbar = requireActivity().findViewById(R.id.toolbar);
+      if (toolbar != null) {
+        int[] toolbarPosition = new int[2];
+        toolbar.getLocationOnScreen(toolbarPosition);
+        topOffset = toolbarPosition[1] + toolbar.getHeight();
+      }
+
+      ViewGroup.LayoutParams sheetParams = bottomSheet.getLayoutParams();
+      sheetParams.height = screenHeight - topOffset;
+      bottomSheet.setLayoutParams(sheetParams);
+
+      behavior.setFitToContents(true);
+      behavior.setSkipCollapsed(false);
+      behavior.setPeekHeight(screenHeight / 2);
+      behavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+
+      qrShowView.trackSheet(
+          bottomSheet,
+          behavior,
+          (state, parentHeight) -> {
+            if (state == BottomSheetBehavior.STATE_COLLAPSED) {
+              return parentHeight - behavior.getPeekHeight();
+            }
+            if (state == BottomSheetBehavior.STATE_EXPANDED) {
+              return behavior.getExpandedOffset();
+            }
+            return -1;
+          });
+    }
 
     MaterialShapeDrawable shapeDrawable = new MaterialShapeDrawable();
     shapeDrawable.setShapeAppearanceModel(
@@ -98,6 +134,7 @@ public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
       qrShowView.deactivate();
       qrShowView = null;
     }
+    sheetConfigured = false;
     super.onDestroyView();
   }
 }

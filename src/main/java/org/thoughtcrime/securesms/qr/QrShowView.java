@@ -24,6 +24,7 @@ import com.b44t.messenger.DcContext;
 import com.b44t.messenger.DcEvent;
 import com.caverock.androidsvg.SVG;
 import com.caverock.androidsvg.SVGImageView;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.shape.CornerFamily;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import org.thoughtcrime.securesms.R;
@@ -334,5 +335,33 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
         requestClose();
       }
     }
+  }
+
+  public interface SheetTop {
+    int topForState(int state, int parentHeight);
+  }
+
+  public void trackSheet(
+      @NonNull View sheet, @NonNull BottomSheetBehavior<?> behavior, @NonNull SheetTop sheetTop) {
+    behavior.addBottomSheetCallback(
+        new BottomSheetBehavior.BottomSheetCallback() {
+          @Override
+          public void onStateChanged(@NonNull View bottomSheet, int newState) {
+            updateHiddenHeight(sheet, sheetTop, newState);
+          }
+
+          @Override
+          public void onSlide(@NonNull View bottomSheet, float slideOffset) {}
+        });
+    sheet.addOnLayoutChangeListener(
+        (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+            updateHiddenHeight(sheet, sheetTop, behavior.getState()));
+  }
+
+  private void updateHiddenHeight(@NonNull View sheet, @NonNull SheetTop sheetTop, int state) {
+    int parentHeight = ((View) sheet.getParent()).getHeight();
+    int top = sheetTop.topForState(state, parentHeight);
+    if (top < 0) return;
+    setHiddenHeight(Math.max(0, top + sheet.getHeight() - parentHeight));
   }
 }

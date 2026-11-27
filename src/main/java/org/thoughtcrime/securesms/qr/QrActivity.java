@@ -89,7 +89,6 @@ public class QrActivity extends BaseActionBarActivity {
           new BottomSheetBehavior.BottomSheetCallback() {
             @Override
             public void onStateChanged(@NonNull View bottomSheet, int newState) {
-              updateSheetViewport(behavior, newState);
               if (newState == BottomSheetBehavior.STATE_COLLAPSED) {
                 behavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
               }
@@ -106,9 +105,6 @@ public class QrActivity extends BaseActionBarActivity {
             @Override
             public void onSlide(@NonNull View bottomSheet, float slideOffset) {}
           });
-      qrShowView.addOnLayoutChangeListener(
-          (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
-              updateSheetViewport(behavior, behavior.getState()));
 
       AppBarLayout appBar = findViewById(R.id.app_bar);
       appBar.addOnLayoutChangeListener(
@@ -119,6 +115,19 @@ public class QrActivity extends BaseActionBarActivity {
       qrShowView.activate();
 
       behavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
+
+      qrShowView.trackSheet(
+          qrShowView,
+          behavior,
+          (state, parentHeight) -> {
+            if (state == BottomSheetBehavior.STATE_HALF_EXPANDED) {
+              return (int) (parentHeight * (1 - behavior.getHalfExpandedRatio()));
+            }
+            if (state == BottomSheetBehavior.STATE_EXPANDED) {
+              return behavior.getExpandedOffset();
+            }
+            return -1;
+          });
     }
 
     checkPermissions();
@@ -142,22 +151,6 @@ public class QrActivity extends BaseActionBarActivity {
               }
             })
         .execute();
-  }
-
-  private void updateSheetViewport(BottomSheetBehavior<QrShowView> behavior, int state) {
-    View parent = (View) qrShowView.getParent();
-    int parentHeight = parent.getHeight();
-
-    int top;
-    if (state == BottomSheetBehavior.STATE_HALF_EXPANDED) {
-      top = (int) (parentHeight * (1 - behavior.getHalfExpandedRatio()));
-    } else if (state == BottomSheetBehavior.STATE_EXPANDED) {
-      top = behavior.getExpandedOffset();
-    } else {
-      return;
-    }
-
-    qrShowView.setHiddenHeight(Math.max(0, top + qrShowView.getHeight() - parentHeight));
   }
 
   @Override
