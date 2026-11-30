@@ -81,8 +81,7 @@ public class BackupProviderFragment extends Fragment implements DcEventCenter.Dc
                     statusLine.setVisibility(View.GONE);
                     topText.setVisibility(View.VISIBLE);
                     try {
-                      SVG svg =
-                          SVG.getFromString(QrShowFragment.fixSVG(dcBackupProvider.getQrSvg()));
+                      SVG svg = SVG.getFromString(dcBackupProvider.getQrSvg());
                       qrImageView.setSVG(svg);
                       qrImageView.setVisibility(View.VISIBLE);
                     } catch (SVGParseException e) {
