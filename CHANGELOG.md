@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Enable screen security by default to protect against leaking messages to AI assistants
 * Improve registration screen
 * Improve display of mini-apps in pinned messages banner
 * Replace "Me" with "You" for self-contact in chat summary, media viewer, contact list, etc
