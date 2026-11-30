@@ -10,6 +10,8 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -133,6 +135,14 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     if (dcEventCenter != null) {
       dcEventCenter.removeObservers(this);
     }
+  }
+
+  public static void setBrightness(@Nullable Window window) {
+    if (window == null) return;
+
+    WindowManager.LayoutParams params = window.getAttributes();
+    params.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL;
+    window.setAttributes(params);
   }
 
   public boolean isActive() {
