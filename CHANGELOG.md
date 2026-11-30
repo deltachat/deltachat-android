@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Enable screen security by default to protect against leaking messages to AI assistants
 * Fix: avoid crashes for some notifications if the contact is unnamed
 * Fix: don't say "set for everyone" when changing disappearing messages timer in "Saved Messages" chat
 
