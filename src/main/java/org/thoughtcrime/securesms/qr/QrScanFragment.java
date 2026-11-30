@@ -29,6 +29,7 @@ public class QrScanFragment extends Fragment {
   private CompoundBarcodeView barcodeScannerView;
   private MyCaptureManager capture;
   private boolean scanningSuppressed;
+  private boolean hintHidden = false;
 
   @Override
   public void onCreate(Bundle bundle) {
@@ -42,6 +43,7 @@ public class QrScanFragment extends Fragment {
 
     barcodeScannerView = view.findViewById(R.id.zxing_barcode_scanner);
     barcodeScannerView.setStatusText(getString(R.string.qrscan_hint) + "\n ");
+    barcodeScannerView.getStatusView().setVisibility(hintHidden ? View.GONE : View.VISIBLE);
 
     ViewfinderView viewfinderView = view.findViewById(R.id.zxing_viewfinder_view);
     viewfinderView.setMaskColor(Color.BLACK);
@@ -108,6 +110,13 @@ public class QrScanFragment extends Fragment {
 
   void handleQrScanWithPermissions(Activity activity) {
     if (barcodeScannerView != null) init(barcodeScannerView, activity, null);
+  }
+
+  public void setHintHidden(boolean hidden) {
+    hintHidden = hidden;
+    if (barcodeScannerView != null) {
+      barcodeScannerView.getStatusView().setVisibility(hidden ? View.GONE : View.VISIBLE);
+    }
   }
 
   private void init(

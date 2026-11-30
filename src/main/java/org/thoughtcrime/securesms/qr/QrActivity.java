@@ -66,11 +66,16 @@ public class QrActivity extends BaseActionBarActivity {
     setSupportActionBar(ViewUtil.findById(this, R.id.toolbar));
     assert getSupportActionBar() != null;
     getSupportActionBar().setTitle(scanRelay ? R.string.add_transport : R.string.menu_new_contact);
+    getSupportActionBar().setDisplayShowTitleEnabled(scanRelay);
     getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
     qrScanFragment =
         (QrScanFragment) getSupportFragmentManager().findFragmentById(R.id.qrScannerFragment);
     qrShowView = findViewById(R.id.qr_show_view);
+
+    if (qrScanFragment != null) {
+      qrScanFragment.setHintHidden(!scanRelay);
+    }
 
     Guideline scannerGuideline = findViewById(R.id.scanner_guideline);
     scannerGuideline.setGuidelinePercent(scanRelay ? 1.0f : 0.5f);
@@ -127,6 +132,14 @@ public class QrActivity extends BaseActionBarActivity {
               return behavior.getExpandedOffset();
             }
             return -1;
+          });
+
+      View sheetParent = (View) qrShowView.getParent();
+      sheetParent.addOnLayoutChangeListener(
+          (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            int height = bottom - top;
+            int halfTop = (int) (height * (1 - behavior.getHalfExpandedRatio()));
+            behavior.setPeekHeight(height - halfTop);
           });
     }
 
