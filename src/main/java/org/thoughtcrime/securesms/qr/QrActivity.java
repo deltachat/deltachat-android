@@ -116,6 +116,7 @@ public class QrActivity extends BaseActionBarActivity {
           (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
               behavior.setExpandedOffset(v.getHeight()));
 
+      QrShowView.setBrightness(getWindow());
       qrShowView.bind(0, this::finish);
       qrShowView.activate();
 

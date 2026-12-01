@@ -54,6 +54,7 @@ public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
     qrShowView.setBackground(null);
     qrShowView.setClipToOutline(false);
     qrShowView.setElevation(0);
+    QrShowView.setBrightness(requireDialog().getWindow());
     qrShowView.bind(chatId, this::dismiss);
     qrShowView.activate();
   }
