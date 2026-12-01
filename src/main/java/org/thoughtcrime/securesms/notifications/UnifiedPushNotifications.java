@@ -17,7 +17,6 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.util.IntentUtils;
-import org.unifiedpush.android.connector.FailedReason;
 
 /** Class to show notifications to inform users about UnifiedPush state */
 public class UnifiedPushNotifications {
@@ -37,20 +36,22 @@ public class UnifiedPushNotifications {
         pi);
   }
 
-  public static void showRegistrationFailed(Context context, FailedReason reason) {
+  public static void showRegistrationFailed(Context context, String reason) {
     @StringRes int resId = 0;
     switch (reason) {
-      case INTERNAL_ERROR:
-      case ACTION_REQUIRED:
+      case "INTERNAL_ERROR":
+      case "ACTION_REQUIRED":
         resId = R.string.notification_unifiedpush_internal_error;
         break;
-      case NETWORK:
+      case "NETWORK":
         resId = R.string.notification_unifiedpush_network_error;
         break;
-      case VAPID_REQUIRED:
+      case "VAPID_REQUIRED":
         // This should not happen
         Log.e(TAG, "Received a VAPID_REQUIRED!");
         return;
+      default:
+        Log.e(TAG, "Received unknown registration failure: " + reason);
     }
     if (resId != 0) {
       showNotification(context, resId, R.string.notification_title_push_disabled, null);

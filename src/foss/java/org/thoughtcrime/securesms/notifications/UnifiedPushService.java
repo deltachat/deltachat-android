@@ -1,22 +1,17 @@
-package org.thoughtcrime.securesms.service;
+package org.thoughtcrime.securesms.notifications;
 
 import static org.thoughtcrime.securesms.ApplicationContext.getDcAccounts;
-import static org.unifiedpush.android.connector.ConstantsKt.INSTANCE_DEFAULT;
 
 import android.app.ForegroundServiceStartNotAllowedException;
-import android.content.Context;
 import android.os.Build;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.work.WorkManager;
-import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.connect.FetchWorker;
 import org.thoughtcrime.securesms.connect.KeepAliveService;
-import org.thoughtcrime.securesms.notifications.UnifiedPushNotifications;
-import org.thoughtcrime.securesms.notifications.UnifiedPushUtils;
-import org.thoughtcrime.securesms.util.Prefs;
+import org.thoughtcrime.securesms.service.FetchForegroundService;
 import org.unifiedpush.android.connector.FailedReason;
 import org.unifiedpush.android.connector.PushService;
 import org.unifiedpush.android.connector.UnifiedPush;
@@ -27,7 +22,7 @@ import org.unifiedpush.android.connector.data.ResolvedDistributor;
 
 public class UnifiedPushService extends PushService {
   private static final String TAG = "UnifiedPushService";
-  private static volatile String prefixedToken;
+  protected static volatile String prefixedToken;
 
   @Override
   public void onNewEndpoint(@NonNull PushEndpoint pushEndpoint, @NonNull String _s) {
@@ -86,7 +81,8 @@ public class UnifiedPushService extends PushService {
     Log.w(TAG, "Registration failed " + failedReason.name());
     if (!UnifiedPushUtils.hasPushDistributor(this, true)) {
       boolean manualRegistration = UnifiedPushUtils.onError(this);
-      if (manualRegistration) UnifiedPushNotifications.showRegistrationFailed(this, failedReason);
+      if (manualRegistration)
+        UnifiedPushNotifications.showRegistrationFailed(this, failedReason.toString());
     }
   }
 
@@ -100,7 +96,7 @@ public class UnifiedPushService extends PushService {
     if (res instanceof ResolvedDistributor.Found) {
       String newDistrib = ((ResolvedDistributor.Found) res).getPackageName();
       UnifiedPush.saveDistributor(this, newDistrib);
-      register(this);
+      UnifiedPushUtils.register(this);
     } else {
       // We either have:
       // - many distributors available but no default selected
@@ -119,24 +115,5 @@ public class UnifiedPushService extends PushService {
       return null;
     }
     return "webpush:" + endpoint.getUrl() + '|' + key.getPubKey() + '|' + key.getAuth();
-  }
-
-  public static void register(Context context) {
-    Prefs.setUnifiedPushError(context, false);
-    UnifiedPush.register(context, INSTANCE_DEFAULT, null, BuildConfig.VAPID_KEY);
-  }
-
-  public static void unregister(Context context) {
-    UnifiedPush.unregister(context, INSTANCE_DEFAULT);
-  }
-
-  /**
-   * Only to log!
-   *
-   * @return
-   */
-  @Nullable
-  public static String getToken() {
-    return prefixedToken;
   }
 }

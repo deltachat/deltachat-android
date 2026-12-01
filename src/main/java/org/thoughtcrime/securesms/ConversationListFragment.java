@@ -46,6 +46,7 @@ import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.mms.GlideApp;
 import org.thoughtcrime.securesms.notifications.FcmReceiveService;
 import org.thoughtcrime.securesms.notifications.UnifiedPushUtils;
+import org.thoughtcrime.securesms.notifications.UnifiedPushUtilsCallback;
 import org.thoughtcrime.securesms.permissions.Permissions;
 import org.thoughtcrime.securesms.updater.AppUpdate;
 import org.thoughtcrime.securesms.util.Prefs;
@@ -242,7 +243,7 @@ public class ConversationListFragment extends BaseConversationListFragment
       }
 
       private void onPostNotificationsGranted() {
-        UnifiedPushUtils.InitCallback initCallback =
+        UnifiedPushUtilsCallback.InitCallback initCallback =
             status -> {
               switch (status) {
                 case NoPush:

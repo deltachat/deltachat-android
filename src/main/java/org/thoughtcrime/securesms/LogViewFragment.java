@@ -50,12 +50,11 @@ import java.util.Date;
 import java.util.Locale;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.notifications.FcmReceiveService;
-import org.thoughtcrime.securesms.service.UnifiedPushService;
+import org.thoughtcrime.securesms.notifications.UnifiedPushUtils;
 import org.thoughtcrime.securesms.util.Prefs;
 import org.thoughtcrime.securesms.util.Util;
 import org.thoughtcrime.securesms.util.ViewUtil;
 import org.thoughtcrime.securesms.util.views.ProgressDialog;
-import org.unifiedpush.android.connector.UnifiedPush;
 
 public class LogViewFragment extends Fragment {
   private EditText logPreview;
@@ -313,8 +312,8 @@ public class LogViewFragment extends Fragment {
       if (fcmEnabled) {
         builder.append("push-token=").append(fcmToken == null ? "<empty>" : fcmToken).append("\n");
       } else {
-        final String ackDistrib = UnifiedPush.getAckDistributor(context);
-        final String upToken = UnifiedPushService.getToken();
+        final String ackDistrib = UnifiedPushUtils.dbgGetAckDistributor(context);
+        final String upToken = UnifiedPushUtils.dbgGetToken();
         builder
             .append("unifiedpush-disabled=")
             .append(Prefs.unifiedPushDisabled(context))

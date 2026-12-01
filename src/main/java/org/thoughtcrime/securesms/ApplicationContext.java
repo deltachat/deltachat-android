@@ -43,7 +43,6 @@ import org.thoughtcrime.securesms.notifications.FcmReceiveService;
 import org.thoughtcrime.securesms.notifications.InChatSounds;
 import org.thoughtcrime.securesms.notifications.NotificationCenter;
 import org.thoughtcrime.securesms.notifications.UnifiedPushUtils;
-import org.thoughtcrime.securesms.service.UnifiedPushService;
 import org.thoughtcrime.securesms.util.AndroidSignalProtocolLogger;
 import org.thoughtcrime.securesms.util.DynamicTheme;
 import org.thoughtcrime.securesms.util.Prefs;
@@ -391,7 +390,7 @@ public class ApplicationContext extends Application {
       // Fetch only once per hour
       interval = PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS * 4;
     } else if (UnifiedPushUtils.hasPushDistributor(this, false)) {
-      UnifiedPushService.register(this);
+      UnifiedPushUtils.register(this);
 
       // Fetch only once per hour
       interval = PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS * 4;

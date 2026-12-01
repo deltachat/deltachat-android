@@ -264,7 +264,7 @@ dependencies {
     }
     gplayImplementation 'com.google.android.gms:play-services-location:21.3.0'
 
-    implementation('org.unifiedpush.android:connector:3.3.4-rc1')
+    fossImplementation('org.unifiedpush.android:connector:3.3.6')
 
     testImplementation 'junit:junit:4.13.2'
 

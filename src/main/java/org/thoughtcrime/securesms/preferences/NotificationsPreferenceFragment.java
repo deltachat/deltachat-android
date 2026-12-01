@@ -1,7 +1,7 @@
 package org.thoughtcrime.securesms.preferences;
 
 import static android.app.Activity.RESULT_OK;
-import static org.thoughtcrime.securesms.notifications.UnifiedPushUtils.PUSH_ERROR_ACTION;
+import static org.thoughtcrime.securesms.notifications.UnifiedPushUtilsCallback.PUSH_ERROR_ACTION;
 
 import android.Manifest;
 import android.app.Activity;
@@ -34,7 +34,6 @@ import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.connect.KeepAliveService;
 import org.thoughtcrime.securesms.notifications.FcmReceiveService;
 import org.thoughtcrime.securesms.notifications.UnifiedPushUtils;
-import org.thoughtcrime.securesms.service.UnifiedPushService;
 import org.thoughtcrime.securesms.util.Prefs;
 
 public class NotificationsPreferenceFragment extends ListSummaryPreferenceFragment
@@ -248,7 +247,7 @@ public class NotificationsPreferenceFragment extends ListSummaryPreferenceFragme
         // If reliable service is set when the system has an UnifiedPush distributor:
         // we disable UnifiedPush.
         Prefs.disableUnifiedPush(context);
-        UnifiedPushService.unregister(context);
+        UnifiedPushUtils.unregister(context);
       }
     } else {
       context.stopService(new Intent(context, KeepAliveService.class));

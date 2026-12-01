@@ -1,5 +1,9 @@
 package org.thoughtcrime.securesms.notifications;
 
+import static org.thoughtcrime.securesms.notifications.UnifiedPushService.prefixedToken;
+import static org.thoughtcrime.securesms.notifications.UnifiedPushUtilsCallback.PUSH_ERROR_ACTION;
+import static org.unifiedpush.android.connector.ConstantsKt.INSTANCE_DEFAULT;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -10,9 +14,12 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import org.thoughtcrime.securesms.ApplicationContext;
+import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.KeepAliveService;
-import org.thoughtcrime.securesms.service.UnifiedPushService;
+import org.thoughtcrime.securesms.notifications.UnifiedPushUtilsCallback.InitCallback;
+import org.thoughtcrime.securesms.notifications.UnifiedPushUtilsCallback.InitStatus;
+import org.thoughtcrime.securesms.notifications.UnifiedPushUtilsCallback.TryPickCallback;
 import org.thoughtcrime.securesms.util.Prefs;
 import org.thoughtcrime.securesms.util.Util;
 import org.unifiedpush.android.connector.UnifiedPush;
@@ -21,30 +28,10 @@ import org.unifiedpush.android.connector.data.ResolvedDistributor;
 public class UnifiedPushUtils {
   private static String TAG = "UnifiedPushUtils";
 
-  /** Used to update the UI with broadcasts if something fails */
-  public static final String PUSH_ERROR_ACTION = "push_event";
-
   private interface DialogCallback {
     void onCancel();
 
     void onConfirm();
-  }
-
-  public interface InitCallback {
-    void onInit(InitStatus status);
-  }
-
-  public interface TryPickCallback {
-    void run(boolean success);
-  }
-
-  public enum InitStatus {
-    /** Push is configured */
-    HasPush,
-    /** There is no push: we need to ask for doze reminder */
-    NoPush,
-    /** Push is being setting up, we <i>should</i> have Push in a few seconds */
-    PushInit
   }
 
   /**
@@ -209,11 +196,11 @@ public class UnifiedPushUtils {
    * @param context
    * @return whether the registration is marked is manual
    */
-  public static boolean onError(Context context) {
+  protected static boolean onError(Context context) {
     boolean manualSelection = Prefs.unifiedPushManualSelection(context);
     if (manualSelection) {
       Prefs.disableUnifiedPush(context);
-      UnifiedPushService.unregister(context);
+      unregister(context);
       Prefs.resetReliableService(context);
       Prefs.setUnifiedPushManualSelection(context, false);
     } else {
@@ -261,5 +248,28 @@ public class UnifiedPushUtils {
     }
     boolean manualRegistration = onError(context);
     if (manualRegistration) UnifiedPushNotifications.showRegistrationTimeout(context);
+  }
+
+  public static void register(Context context) {
+    Prefs.setUnifiedPushError(context, false);
+    UnifiedPush.register(context, INSTANCE_DEFAULT, null, BuildConfig.VAPID_KEY);
+  }
+
+  public static void unregister(Context context) {
+    UnifiedPush.unregister(context, INSTANCE_DEFAULT);
+  }
+
+  /**
+   * Only to log!
+   *
+   * @return
+   */
+  @Nullable
+  public static String dbgGetToken() {
+    return prefixedToken;
+  }
+
+  public static String dbgGetAckDistributor(Context context) {
+    return UnifiedPush.getAckDistributor(context);
   }
 }
