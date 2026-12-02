@@ -6,10 +6,19 @@ plugins {
 
 repositories {
     google()
-    mavenCentral()
+    mavenCentral {
+        content {
+            excludeGroup 'com.github.Baseflow'
+            excludeGroup 'com.github.amulyakhare'
+        }
+    }
     maven {
         url "https://www.jitpack.io"
         name 'JitPack Github wrapper'
+        content {
+            includeGroup 'com.github.Baseflow'
+            includeGroup 'com.github.amulyakhare'
+        }
     }
 }
 

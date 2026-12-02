@@ -1,0 +1,69 @@
+name: Gradle Cache
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  save-cache:
+    name: Build and save Gradle cache
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      # Computed on the clean checkout, before ./.gradle/ is created
+      - name: Compute cache key
+        id: key
+        run: echo "key=${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Check cache exists
+        id: lookup
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ steps.key.outputs.key }}
+          lookup-only: true
+
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        if: steps.lookup.outputs.cache-hit != 'true'
+        with:
+          java-version: 21
+          distribution: temurin
+
+      - name: Validate Gradle Wrapper
+        if: steps.lookup.outputs.cache-hit != 'true'
+        uses: gradle/actions/wrapper-validation@50e97c2cd7a37755bbfafc9c5b7cafaece252f6e # v6.1.0
+
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        if: steps.lookup.outputs.cache-hit != 'true'
+
+      - name: Use Maven Central mirror
+        if: steps.lookup.outputs.cache-hit != 'true'
+        uses: ./.github/actions/gradle-mirror
+
+      # Resolves everything the other workflows need: formatters, foss tests, gplay.
+      - name: Resolve dependencies by building
+        if: steps.lookup.outputs.cache-hit != 'true'
+        run: ./gradlew --no-daemon spotlessCheck assembleFossDebug assembleFossDebugAndroidTest assembleGplayDebug
+
+      - name: Save Gradle cache
+        if: steps.lookup.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ steps.key.outputs.key }}

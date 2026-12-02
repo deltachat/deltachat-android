@@ -1,6 +1,8 @@
 package org.thoughtcrime.securesms.qr;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
@@ -11,9 +13,12 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import com.google.zxing.client.android.Intents;
+import com.journeyapps.barcodescanner.BarcodeView;
 import com.journeyapps.barcodescanner.CaptureManager;
 import com.journeyapps.barcodescanner.CompoundBarcodeView;
 import com.journeyapps.barcodescanner.DecoratedBarcodeView;
+import com.journeyapps.barcodescanner.ViewfinderView;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.util.ViewUtil;
 
@@ -23,6 +28,8 @@ public class QrScanFragment extends Fragment {
 
   private CompoundBarcodeView barcodeScannerView;
   private MyCaptureManager capture;
+  private boolean scanningSuppressed;
+  private boolean hintHidden = false;
 
   @Override
   public void onCreate(Bundle bundle) {
@@ -36,6 +43,13 @@ public class QrScanFragment extends Fragment {
 
     barcodeScannerView = view.findViewById(R.id.zxing_barcode_scanner);
     barcodeScannerView.setStatusText(getString(R.string.qrscan_hint) + "\n ");
+    barcodeScannerView.getStatusView().setVisibility(hintHidden ? View.GONE : View.VISIBLE);
+
+    ViewfinderView viewfinderView = view.findViewById(R.id.zxing_viewfinder_view);
+    viewfinderView.setMaskColor(Color.BLACK);
+
+    BarcodeView barcodeView = view.findViewById(R.id.zxing_barcode_surface);
+    barcodeView.setMarginFraction(0.0);
 
     // add padding to avoid content hidden behind system bars
     ViewUtil.applyWindowInsets(barcodeScannerView.getStatusView());
@@ -52,7 +66,7 @@ public class QrScanFragment extends Fragment {
   @Override
   public void onResume() {
     super.onResume();
-    if (capture != null) {
+    if (!scanningSuppressed && capture != null) {
       capture.onResume();
     }
   }
@@ -81,15 +95,37 @@ public class QrScanFragment extends Fragment {
     }
   }
 
+  public void setScanningSuppressed(boolean suppressed) {
+    if (scanningSuppressed == suppressed) return;
+
+    scanningSuppressed = suppressed;
+    if (capture == null) return;
+
+    if (suppressed) {
+      capture.onPause();
+    } else if (isResumed()) {
+      capture.onResume();
+    }
+  }
+
   void handleQrScanWithPermissions(Activity activity) {
     if (barcodeScannerView != null) init(barcodeScannerView, activity, null);
+  }
+
+  public void setHintHidden(boolean hidden) {
+    hintHidden = hidden;
+    if (barcodeScannerView != null) {
+      barcodeScannerView.getStatusView().setVisibility(hidden ? View.GONE : View.VISIBLE);
+    }
   }
 
   private void init(
       CompoundBarcodeView barcodeScannerView, Activity activity, Bundle savedInstanceState) {
     try {
       capture = new MyCaptureManager(activity, barcodeScannerView);
-      capture.initializeFromIntent(activity.getIntent(), savedInstanceState);
+      Intent scanIntent = new Intent(activity.getIntent());
+      scanIntent.putExtra(Intents.Scan.BEEP_ENABLED, false);
+      capture.initializeFromIntent(scanIntent, savedInstanceState);
       capture.decode();
     } catch (Exception e) {
       Log.w(TAG, e);

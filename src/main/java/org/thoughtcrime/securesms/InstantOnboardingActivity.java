@@ -15,7 +15,6 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -66,7 +65,6 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
   private static final String TAG = "InstantOnboardingActv";
   private static final String DCACCOUNT = "dcaccount";
   private static final String DCLOGIN = "dclogin";
-  private static final String INSTANCES_URL = "https://chatmail.at/relays";
 
   private static final int REQUEST_CODE_AVATAR = 1;
 
@@ -76,7 +74,6 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
   private TextView invitationText;
   private TextView providerText;
   private TextView privacyPolicyBtn;
-  private Button signUpBtn;
 
   private boolean avatarChanged;
   private boolean imageLoaded;
@@ -158,6 +155,9 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
     int itemId = item.getItemId();
     if (itemId == android.R.id.home) {
       getOnBackPressedDispatcher().onBackPressed();
+      return true;
+    } else if (itemId == R.id.menu_email_login) {
+      startActivity(new Intent(this, EditRelayActivity.class));
       return true;
     } else if (itemId == R.id.menu_proxy_settings) {
       startActivity(new Intent(this, ProxySettingsActivity.class));
@@ -363,7 +363,6 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
     this.invitationText = findViewById(R.id.invitation_label);
     this.providerText = findViewById(R.id.provider_label);
     this.privacyPolicyBtn = findViewById(R.id.privacy_policy_button);
-    this.signUpBtn = findViewById(R.id.signup_button);
 
     // add padding to avoid content hidden behind system bars
     ViewUtil.applyWindowInsets(findViewById(R.id.container));
@@ -372,52 +371,18 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
     final String URL = "https://delta.chat/privacy";
     privacyPolicyBtn.setOnClickListener(view -> IntentUtils.showInBrowser(this, URL));
 
-    signUpBtn.setOnClickListener(view -> createProfile());
+    findViewById(R.id.signup_button).setOnClickListener(view -> createProfile());
 
-    Button otherOptionsBtn = findViewById(R.id.other_options_button);
-    otherOptionsBtn.setOnClickListener(view -> showOtherOptionsDialog());
-  }
-
-  private void showOtherOptionsDialog() {
-    View view = View.inflate(this, R.layout.signup_options_view, null);
-    Button otherServerButton = view.findViewById(R.id.use_other_server);
-    if (otherServerButton != null) {
-      otherServerButton.setText(
-          TextUtil.markAsExternal(getString(R.string.instant_onboarding_other_server)));
-    }
-    AlertDialog signUpDialog =
-        new AlertDialog.Builder(this)
-            .setView(view)
-            .setTitle(R.string.instant_onboarding_show_more_instances)
-            .setNegativeButton(R.string.cancel, null)
-            .create();
-
-    view.findViewById(R.id.use_other_server)
-        .setOnClickListener(
-            (v) -> {
-              IntentUtils.showInBrowser(this, INSTANCES_URL);
-              signUpDialog.dismiss();
-            });
-    view.findViewById(R.id.login_button)
-        .setOnClickListener(
-            (v) -> {
-              startActivity(new Intent(this, EditRelayActivity.class));
-              signUpDialog.dismiss();
-            });
-    view.findViewById(R.id.scan_qr_button)
+    findViewById(R.id.scan_qr_button)
         .setOnClickListener(
             (v) -> {
               new IntentIntegrator(this)
                   .setCaptureActivity(RegistrationQrActivity.class)
                   .initiateScan();
-              signUpDialog.dismiss();
             });
-
-    signUpDialog.show();
   }
 
   private void updateProvider() {
-    signUpBtn.setText(R.string.instant_onboarding_create);
     if (TextUtils.isEmpty(providerHost)) {
       providerText.setVisibility(View.GONE);
     } else {
@@ -438,6 +403,12 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
     }
   }
 
+  private void setAvatarPlaceholder() {
+    avatar.setImageDrawable(
+        new ResourceContactPhoto(R.drawable.ic_camera_alt_48)
+            .asDrawable(this, getResources().getColor(R.color.grey_400)));
+  }
+
   private void initializeProfile() {
     File avatarFile = AvatarHelper.getSelfAvatarFile(this);
     if (avatarFile.exists() && avatarFile.length() > 0) {
@@ -445,9 +416,7 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
       GlideApp.with(this).load(avatarFile).circleCrop().into(avatar);
     } else {
       imageLoaded = false;
-      avatar.setImageDrawable(
-          new ResourceContactPhoto(R.drawable.ic_camera_alt_white_24dp)
-              .asDrawable(this, getResources().getColor(R.color.grey_400)));
+      setAvatarPlaceholder();
     }
     avatar.setOnClickListener(
         view ->
@@ -603,10 +572,7 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
           avatarBmp = null;
           imageLoaded = false;
           avatarChanged = true;
-          avatar.setImageDrawable(
-              new ResourceContactPhoto(R.drawable.ic_camera_alt_white_24dp)
-                  .asDrawable(
-                      InstantOnboardingActivity.this, getResources().getColor(R.color.grey_400)));
+          setAvatarPlaceholder();
           break;
         case AvatarSelector.TAKE_PHOTO:
           attachmentManager.capturePhoto(InstantOnboardingActivity.this, REQUEST_CODE_AVATAR);
