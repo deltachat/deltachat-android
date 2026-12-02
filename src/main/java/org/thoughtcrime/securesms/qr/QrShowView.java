@@ -118,13 +118,6 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     setKeepScreenOn(true);
 
     loadQr();
-    if (!active) return;
-
-    if (!DcHelper.isNetworkConnected(getContext())) {
-      Toast.makeText(
-              getContext(), R.string.qrshow_join_contact_no_connection_toast, Toast.LENGTH_LONG)
-          .show();
-    }
   }
 
   public void deactivate() {
