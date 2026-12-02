@@ -1,0 +1,39 @@
+name: Maven Central mirror for Gradle (CI only)
+description: >
+  Puts Google's Maven Central mirror in front of Gradle repository list.
+  Actions only so F-Droid's scanner never sees the mirror URL.
+runs:
+  using: composite
+  steps:
+    - name: Write Gradle init script
+      shell: bash
+      run: |
+        mkdir -p ~/.gradle/init.d
+        cat > ~/.gradle/init.d/maven-central-mirror.gradle <<'EOF'
+        def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+        def addMirror = { repos ->
+            repos.maven { repo ->
+                repo.name = 'MavenCentralMirror'
+                repo.url = mirrorUrl
+                // Hosted on Google Maven, not Central
+                repo.content { c ->
+                    c.excludeGroupByRegex 'androidx\\..*'
+                    c.excludeGroupByRegex 'com\\.android\\..*'
+                    c.excludeGroupByRegex 'com\\.google\\.android\\..*'
+                    c.excludeGroupByRegex 'com\\.google\\.firebase.*'
+                    c.excludeGroupByRegex 'com\\.google\\.gms.*'
+                }
+            }
+        }
+
+        // Runs before settings.gradle (pluginManagement).
+        beforeSettings { settings ->
+            addMirror(settings.pluginManagement.repositories)
+        }
+
+        // Runs before build.gradle (project repositories).
+        allprojects { project ->
+            addMirror(project.repositories)
+        }
+        EOF
