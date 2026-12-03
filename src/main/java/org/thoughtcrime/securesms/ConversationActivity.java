@@ -587,7 +587,7 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
                 && !dcChat.isSelfTalk()
                 && !dcChat.isMultiUser());
 
-    if (!dcChat.canSend() || dcChat.isMailingList()) {
+    if (!dcChat.canSend()) {
       menu.findItem(R.id.menu_ephemeral_messages).setVisible(false);
     }
 

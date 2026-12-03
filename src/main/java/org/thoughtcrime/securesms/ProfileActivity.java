@@ -51,7 +51,6 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
   private int chatId;
   private boolean chatIsMultiUser;
   private boolean chatIsDeviceTalk;
-  private boolean chatIsMailingList;
   private boolean chatIsOutBroadcast;
   private boolean chatIsInBroadcast;
   private int contactId;
@@ -76,9 +75,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
     ActionBar supportActionBar = getSupportActionBar();
     if (supportActionBar != null) {
       String title = getString(R.string.profile);
-      if (chatIsMailingList) {
-        title = getString(R.string.mailing_list);
-      } else if (chatIsOutBroadcast || chatIsInBroadcast) {
+      if (chatIsOutBroadcast || chatIsInBroadcast) {
         title = getString(R.string.channel);
       } else if (chatIsMultiUser) {
         title = getString(R.string.tab_group);
@@ -111,8 +108,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
       if (chatId != 0) {
         DcChat dcChat = dcContext.getChat(chatId);
         menu.findItem(R.id.menu_clone)
-            .setVisible(
-                chatIsMultiUser && !chatIsInBroadcast && !chatIsOutBroadcast && !chatIsMailingList);
+            .setVisible(chatIsMultiUser && !chatIsInBroadcast && !chatIsOutBroadcast);
         if (chatIsDeviceTalk) {
           menu.findItem(R.id.edit_name).setVisible(false);
           menu.findItem(R.id.show_encr_info).setVisible(false);
@@ -122,7 +118,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
           if (chatIsOutBroadcast) {
             canReceive = false;
           } else {
-            if (!dcChat.canSend() || chatIsMailingList) {
+            if (!dcChat.canSend()) {
               menu.findItem(R.id.edit_name).setVisible(false);
             }
           }
@@ -133,7 +129,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
         canReceive = false;
       }
 
-      if (chatId != 0 && chatIsMultiUser && !chatIsInBroadcast && !chatIsMailingList) {
+      if (chatId != 0 && chatIsMultiUser && !chatIsInBroadcast) {
         DcChat dcChat = dcContext.getChat(chatId);
         if (dcChat.canSend()) {
           menu.add(Menu.NONE, R.id.withdraw, Menu.NONE, R.string.withdraw_qr_code);
@@ -196,7 +192,6 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
     contactIsBot = false;
     chatIsMultiUser = false;
     chatIsDeviceTalk = false;
-    chatIsMailingList = false;
     chatIsInBroadcast = false;
     chatIsOutBroadcast = false;
 
@@ -210,7 +205,6 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
       DcChat dcChat = dcContext.getChat(chatId);
       chatIsMultiUser = dcChat.isMultiUser();
       chatIsDeviceTalk = dcChat.isDeviceTalk();
-      chatIsMailingList = dcChat.isMailingList();
       chatIsInBroadcast = dcChat.isInBroadcast();
       chatIsOutBroadcast = dcChat.isOutBroadcast();
       if (!chatIsMultiUser) {
@@ -344,7 +338,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
       intent.putExtra(MediaPreviewActivity.ACTIVITY_TITLE_EXTRA, title);
       intent.putExtra( // show edit-button, if the user is allowed to edit the name/avatar
           MediaPreviewActivity.EDIT_AVATAR_CHAT_ID,
-          (chatIsMultiUser && !chatIsInBroadcast && !chatIsMailingList) ? chatId : 0);
+          (chatIsMultiUser && !chatIsInBroadcast) ? chatId : 0);
       startActivity(intent);
     } else if (chatIsMultiUser) {
       onEditName();
@@ -354,7 +348,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
   private void onEditName() {
     if (chatIsMultiUser) {
       DcChat dcChat = dcContext.getChat(chatId);
-      if (chatIsMailingList || dcChat.canSend()) {
+      if (dcChat.canSend()) {
         Intent intent = new Intent(this, GroupCreateActivity.class);
         intent.putExtra(GroupCreateActivity.EDIT_GROUP_CHAT_ID, chatId);
         startActivity(intent);
