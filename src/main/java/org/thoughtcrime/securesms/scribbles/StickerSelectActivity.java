@@ -35,7 +35,7 @@ public class StickerSelectActivity extends FragmentActivity
 
   private static final int[] TAB_TITLES =
       new int[] {
-        R.drawable.ic_tag_faces_white_24dp,
+        R.drawable.ic_mood_24,
         R.drawable.ic_work_white_24dp,
         R.drawable.ic_pets_white_24dp,
         R.drawable.ic_local_dining_white_24dp,
