@@ -285,7 +285,6 @@ public class ProfileAdapter extends RecyclerView.Adapter {
     itemDataSharedChats = sharedChats;
     itemDataStatusText = "";
     isOutBroadcast = dcChat != null && dcChat.isOutBroadcast();
-    boolean isMailingList = dcChat != null && dcChat.isMailingList();
     boolean isInBroadcast = dcChat != null && dcChat.isInBroadcast();
     boolean isSelfTalk = dcChat != null && dcChat.isSelfTalk();
     boolean isDeviceTalk = dcChat != null && dcChat.isDeviceTalk();
@@ -327,7 +326,7 @@ public class ProfileAdapter extends RecyclerView.Adapter {
               R.drawable.ic_send_sms_white_24dp));
     }
 
-    if (memberList != null && !isInBroadcast && !isMailingList) {
+    if (memberList != null && !isInBroadcast) {
       itemData.add(new ItemData(ITEM_DIVIDER, null, 0));
       if (dcChat != null && dcChat.canSend()) {
         if (!isOutBroadcast) {

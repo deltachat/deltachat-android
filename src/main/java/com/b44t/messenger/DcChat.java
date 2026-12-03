@@ -83,10 +83,6 @@ public class DcChat {
     return false;
   }
 
-  public boolean isMailingList() {
-    return getType() == DC_CHAT_TYPE_MAILINGLIST;
-  }
-
   public boolean isInBroadcast() {
     return getType() == DC_CHAT_TYPE_IN_BROADCAST;
   }
