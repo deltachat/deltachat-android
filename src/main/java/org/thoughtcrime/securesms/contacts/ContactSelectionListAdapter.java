@@ -195,12 +195,8 @@ public class ContactSelectionListAdapter
     }
 
     String title = null;
-    if (id == DcContact.DC_CONTACT_ID_NEW_CLASSIC_CONTACT) {
-      title = context.getString(R.string.menu_new_classic_contact);
-    } else if (id == DcContact.DC_CONTACT_ID_NEW_GROUP) {
+    if (id == DcContact.DC_CONTACT_ID_NEW_GROUP) {
       title = context.getString(R.string.menu_new_group);
-    } else if (id == DcContact.DC_CONTACT_ID_NEW_UNENCRYPTED_GROUP) {
-      title = context.getString(R.string.new_email);
     } else if (id == DcContact.DC_CONTACT_ID_NEW_BROADCAST) {
       title = context.getString(R.string.new_channel);
     } else if (id == DcContact.DC_CONTACT_ID_QR_INVITE) {
