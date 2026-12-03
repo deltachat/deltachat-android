@@ -95,9 +95,6 @@
         format="color" />
 
     <attr
-        name="quick_mic_icon"
-        format="reference" />
-    <attr
         name="recording_lock_background"
         format="reference" />
 

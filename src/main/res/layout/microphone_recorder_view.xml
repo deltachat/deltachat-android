@@ -14,7 +14,8 @@
         android:paddingRight="11dp"
         android:background="@null"
         android:contentDescription="@string/audio"
-        android:src="?quick_mic_icon" />
+        android:src="@drawable/ic_mic_24"
+	app:tint="?input_icon_tint"/>
 
     <LinearLayout
         android:id="@+id/lock_drop_target"
