@@ -63,7 +63,7 @@
         android:clickable="false"
         android:visibility="gone"
         android:tint="@color/core_white"
-        android:src="@drawable/ic_mic_white_48dp"
+	android:src="@drawable/ic_mic_48"
         tools:ignore="ContentDescription"
         tools:visibility="visible" />
 </merge>
