@@ -74,11 +74,6 @@
 
         <!-- light theme -->
         <item name="conversation_background">@color/gray10</item>
-        <item name="conversation_attach_image">@drawable/ic_image_light</item>
-        <item name="conversation_attach_video">@drawable/ic_movie_creation_light</item>
-        <item name="conversation_attach_sound">@drawable/ic_volume_up_light</item>
-        <item name="conversation_attach_contact_info">@drawable/ic_account_box_light</item>
-        <item name="conversation_attach">@drawable/ic_attach_grey600_24dp</item>
         <item name="conversation_number_picker_text_color_normal">@color/gray65</item>
         <item name="conversation_number_picker_text_color_selected">@color/black</item>
 
@@ -208,11 +203,6 @@
 
         <!-- dark theme -->
         <item name="conversation_background">@color/black</item>
-        <item name="conversation_attach_image">@drawable/ic_image_dark</item>
-        <item name="conversation_attach_video">@drawable/ic_movie_creation_dark</item>
-        <item name="conversation_attach_sound">@drawable/ic_volume_up_dark</item>
-        <item name="conversation_attach_contact_info">@drawable/ic_account_box_dark</item>
-        <item name="conversation_attach">@drawable/ic_attach_white_24dp</item>
         <item name="conversation_number_picker_text_color_normal">@color/gray13</item>
         <item name="conversation_number_picker_text_color_selected">@color/white</item>
         <item name="emoji_text_color">@color/white</item>
