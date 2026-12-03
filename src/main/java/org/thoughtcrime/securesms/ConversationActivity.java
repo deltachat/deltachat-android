@@ -584,11 +584,10 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
         .setVisible(
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 && dcChat.canSend()
-                && dcChat.isEncrypted()
                 && !dcChat.isSelfTalk()
                 && !dcChat.isMultiUser());
 
-    if (!dcChat.isEncrypted() || !dcChat.canSend() || dcChat.isMailingList()) {
+    if (!dcChat.canSend()) {
       menu.findItem(R.id.menu_ephemeral_messages).setVisible(false);
     }
 

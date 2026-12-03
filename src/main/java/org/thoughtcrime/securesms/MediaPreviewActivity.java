@@ -462,7 +462,7 @@ public class MediaPreviewActivity extends PassphraseRequiredActionBarActivity
           finish();
         });
 
-    if (dcChat.isEncrypted() && dcChat.canSend() && !dcChat.isSelfTalk() && dcMsg.isOutgoing()) {
+    if (dcChat.canSend() && !dcChat.isSelfTalk() && dcMsg.isOutgoing()) {
       builder.setNegativeButton(
           R.string.delete_for_everyone,
           (d, which) -> {

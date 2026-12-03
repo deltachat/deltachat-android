@@ -285,7 +285,6 @@ public class ProfileAdapter extends RecyclerView.Adapter {
     itemDataSharedChats = sharedChats;
     itemDataStatusText = "";
     isOutBroadcast = dcChat != null && dcChat.isOutBroadcast();
-    boolean isMailingList = dcChat != null && dcChat.isMailingList();
     boolean isInBroadcast = dcChat != null && dcChat.isInBroadcast();
     boolean isSelfTalk = dcChat != null && dcChat.isSelfTalk();
     boolean isDeviceTalk = dcChat != null && dcChat.isDeviceTalk();
@@ -297,7 +296,7 @@ public class ProfileAdapter extends RecyclerView.Adapter {
       itemDataStatusText = context.getString(R.string.saved_messages_explain);
     } else if (dcContact != null) {
       itemDataStatusText = dcContact.getStatus();
-    } else if (dcChat != null && dcChat.isEncrypted()) {
+    } else if (dcChat != null) {
       // Load group or channel description
       try {
         Rpc rpc = DcHelper.getRpc(context);
@@ -327,15 +326,13 @@ public class ProfileAdapter extends RecyclerView.Adapter {
               R.drawable.ic_send_sms_white_24dp));
     }
 
-    if (memberList != null && !isInBroadcast && !isMailingList) {
+    if (memberList != null && !isInBroadcast) {
       itemData.add(new ItemData(ITEM_DIVIDER, null, 0));
-      if (dcChat != null) {
-        if (dcChat.canSend() && dcChat.isEncrypted()) {
-          if (!isOutBroadcast) {
-            itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_ADD_MEMBER, 0));
-          }
-          itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_QR_INVITE, 0));
+      if (dcChat != null && dcChat.canSend()) {
+        if (!isOutBroadcast) {
+          itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_ADD_MEMBER, 0));
         }
+        itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_QR_INVITE, 0));
       }
       for (int value : memberList) {
         itemData.add(new ItemData(ITEM_MEMBERS, value, 0));
