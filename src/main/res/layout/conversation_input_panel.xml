@@ -87,13 +87,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_gravity="center_vertical"
-                    android:src="?quick_camera_icon"
+                    android:src="@drawable/ic_camera_alt_24"
                     android:paddingLeft="11dp"
                     android:paddingRight="11dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
                     android:background="@drawable/touch_highlight_background"
-                    android:contentDescription="@string/camera" />
+                    android:contentDescription="@string/camera"
+                    app:tint="?input_icon_tint" />
 
                 <org.thoughtcrime.securesms.components.MicrophoneRecorderView
                     android:id="@+id/recorder_view"

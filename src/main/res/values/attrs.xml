@@ -7,7 +7,7 @@
         name="icon_tint"
         format="color" />
     <attr
-        name="icon_tint_dark"
+        name="input_icon_tint"
         format="color" />
 
     <attr
@@ -94,9 +94,6 @@
         name="emoji_text_color"
         format="color" />
 
-    <attr
-        name="quick_camera_icon"
-        format="reference" />
     <attr
         name="quick_mic_icon"
         format="reference" />
