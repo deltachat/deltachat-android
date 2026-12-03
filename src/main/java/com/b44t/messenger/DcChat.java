@@ -52,8 +52,6 @@ public class DcChat {
 
   public native int getColor();
 
-  public native boolean isEncrypted();
-
   public native boolean isUnpromoted();
 
   public native boolean isSelfTalk();
@@ -79,7 +77,7 @@ public class DcChat {
     if (isInBroadcast()) {
       final int[] members = dcContext.getChatContacts(getId());
       return Util.contains(members, DcContact.DC_CONTACT_ID_SELF);
-    } else if (isMultiUser() && isEncrypted() && canSend() && !isOutBroadcast()) {
+    } else if (isMultiUser() && canSend() && !isOutBroadcast()) {
       return true;
     }
     return false;

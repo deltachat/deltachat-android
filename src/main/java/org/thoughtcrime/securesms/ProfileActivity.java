@@ -122,7 +122,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
           if (chatIsOutBroadcast) {
             canReceive = false;
           } else {
-            if (!dcChat.isEncrypted() || !dcChat.canSend() || chatIsMailingList) {
+            if (!dcChat.canSend() || chatIsMailingList) {
               menu.findItem(R.id.edit_name).setVisible(false);
             }
           }
@@ -135,7 +135,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
 
       if (chatId != 0 && chatIsMultiUser && !chatIsInBroadcast && !chatIsMailingList) {
         DcChat dcChat = dcContext.getChat(chatId);
-        if (dcChat.canSend() && dcChat.isEncrypted()) {
+        if (dcChat.canSend()) {
           menu.add(Menu.NONE, R.id.withdraw, Menu.NONE, R.string.withdraw_qr_code);
           Util.redMenuItem(menu, R.id.withdraw);
         }
@@ -326,7 +326,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
       DcChat dcChat = dcContext.getChat(chatId);
       profileImagePath = dcChat.getProfileImage();
       title = dcChat.getName();
-      enlargeAvatar = dcChat.isEncrypted() && !dcChat.isSelfTalk() && !dcChat.isDeviceTalk();
+      enlargeAvatar = !dcChat.isSelfTalk() && !dcChat.isDeviceTalk();
     } else {
       DcContact dcContact = dcContext.getContact(contactId);
       profileImagePath = dcContact.getProfileImage();

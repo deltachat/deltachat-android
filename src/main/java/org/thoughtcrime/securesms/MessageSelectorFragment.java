@@ -70,7 +70,7 @@ public abstract class MessageSelectorFragment extends Fragment
     DcContext dcContext = DcHelper.getContext(getContext());
     DcChat dcChat = dcContext.getChat(chatId);
     boolean canDeleteForAll = true;
-    if (dcChat.isEncrypted() && dcChat.canSend() && !dcChat.isSelfTalk()) {
+    if (dcChat.canSend() && !dcChat.isSelfTalk()) {
       for (int msgId : messageIds) {
         DcMsg msg = dcContext.getMsg(msgId);
         if (!msg.isOutgoing() || msg.isInfo()) {
