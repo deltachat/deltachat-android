@@ -297,7 +297,7 @@ public class ProfileAdapter extends RecyclerView.Adapter {
       itemDataStatusText = context.getString(R.string.saved_messages_explain);
     } else if (dcContact != null) {
       itemDataStatusText = dcContact.getStatus();
-    } else if (dcChat != null && dcChat.isEncrypted()) {
+    } else if (dcChat != null) {
       // Load group or channel description
       try {
         Rpc rpc = DcHelper.getRpc(context);
@@ -329,13 +329,11 @@ public class ProfileAdapter extends RecyclerView.Adapter {
 
     if (memberList != null && !isInBroadcast && !isMailingList) {
       itemData.add(new ItemData(ITEM_DIVIDER, null, 0));
-      if (dcChat != null) {
-        if (dcChat.canSend() && dcChat.isEncrypted()) {
-          if (!isOutBroadcast) {
-            itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_ADD_MEMBER, 0));
-          }
-          itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_QR_INVITE, 0));
+      if (dcChat != null && dcChat.canSend()) {
+        if (!isOutBroadcast) {
+          itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_ADD_MEMBER, 0));
         }
+        itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_QR_INVITE, 0));
       }
       for (int value : memberList) {
         itemData.add(new ItemData(ITEM_MEMBERS, value, 0));

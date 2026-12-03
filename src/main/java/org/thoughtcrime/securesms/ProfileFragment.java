@@ -203,7 +203,7 @@ public class ProfileFragment extends Fragment
         || contactId == DcContact.DC_CONTACT_ID_SELF) {
       if (actionMode == null) {
         DcChat dcChat = dcContext.getChat(chatId);
-        if (dcChat.canSend() && dcChat.isEncrypted()) {
+        if (dcChat.canSend()) {
           adapter.toggleMemberSelection(contactId);
           actionMode =
               ((AppCompatActivity) requireActivity()).startSupportActionMode(actionModeCallback);
