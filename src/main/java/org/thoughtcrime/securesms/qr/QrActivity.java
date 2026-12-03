@@ -30,7 +30,6 @@ import java.io.InputStream;
 import org.thoughtcrime.securesms.BaseActionBarActivity;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcHelper;
-import org.thoughtcrime.securesms.contacts.NewContactActivity;
 import org.thoughtcrime.securesms.mms.AttachmentManager;
 import org.thoughtcrime.securesms.permissions.Permissions;
 import org.thoughtcrime.securesms.util.DynamicNoActionBarTheme;
@@ -173,8 +172,6 @@ public class QrActivity extends BaseActionBarActivity {
 
     menu.clear();
     getMenuInflater().inflate(R.menu.qr_show, menu);
-    menu.findItem(R.id.new_classic_contact)
-        .setVisible(!scanRelay && dcContext.getConfigInt(DcHelper.CONFIG_FORCE_ENCRYPTION) == 0);
     menu.findItem(R.id.copy).setVisible(!scanRelay);
     menu.findItem(R.id.withdraw).setVisible(!scanRelay);
 
@@ -190,8 +187,6 @@ public class QrActivity extends BaseActionBarActivity {
     if (itemId == android.R.id.home) {
       finish();
       return true;
-    } else if (itemId == R.id.new_classic_contact) {
-      this.startActivity(new Intent(this, NewContactActivity.class));
     } else if (itemId == R.id.copy) {
       qrShowView.copyQrData();
     } else if (itemId == R.id.withdraw) {

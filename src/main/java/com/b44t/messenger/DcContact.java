@@ -6,15 +6,13 @@ public class DcContact {
   public static final int DC_CONTACT_ID_INFO = 2;
   public static final int DC_CONTACT_ID_DEVICE = 5;
   public static final int DC_CONTACT_ID_LAST_SPECIAL = 9;
-  public static final int DC_CONTACT_ID_NEW_CLASSIC_CONTACT =
-      -1; // used by the UI, not valid to the core
-  public static final int DC_CONTACT_ID_NEW_GROUP = -2; //      - " -
-  public static final int DC_CONTACT_ID_ADD_MEMBER = -3; //      - " -
-  public static final int DC_CONTACT_ID_QR_INVITE = -4; //      - " -
-  public static final int DC_CONTACT_ID_NEW_BROADCAST = -5; //   - " -
-  public static final int DC_CONTACT_ID_ADD_ACCOUNT = -6; //      - " -
-  public static final int DC_CONTACT_ID_NEW_UNENCRYPTED_GROUP = -7; //      - " -
-  public static final int DC_CONTACT_ID_INVITE_LINK = -8;
+  // negative contact IDs used by the UI, not valid to the core
+  public static final int DC_CONTACT_ID_NEW_GROUP = -1;
+  public static final int DC_CONTACT_ID_ADD_MEMBER = -2;
+  public static final int DC_CONTACT_ID_QR_INVITE = -3;
+  public static final int DC_CONTACT_ID_NEW_BROADCAST = -4;
+  public static final int DC_CONTACT_ID_ADD_ACCOUNT = -5;
+  public static final int DC_CONTACT_ID_INVITE_LINK = -6;
 
   public static final int DC_FRESHNESS_NORMAL = 0;
   public static final int DC_FRESHNESS_RECENTLY_SEEN = 1;
