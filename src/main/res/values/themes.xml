@@ -128,7 +128,6 @@
         <item name="menu_copy_icon">@drawable/ic_content_copy_white_24dp</item>
         <item name="menu_info_icon">@drawable/ic_info_outline_white_24dp</item>
         <item name="menu_forward_icon">@drawable/ic_forward_white_24dp</item>
-        <item name="menu_reply_icon">@drawable/ic_reply_white_24dp</item>
 
         <item name="pref_icon_tint">@color/delta_primary</item>
         <item name="menu_icon_tint">@color/black</item>
@@ -235,7 +234,6 @@
         <item name="menu_copy_icon">@drawable/ic_content_copy_white_24dp</item>
         <item name="menu_info_icon">@drawable/ic_info_outline_white_24dp</item>
         <item name="menu_forward_icon">@drawable/ic_forward_white_24dp</item>
-        <item name="menu_reply_icon">@drawable/ic_reply_white_24dp</item>
 
         <item name="pref_icon_tint">@color/core_white</item>
         <item name="menu_icon_tint">@color/white</item>
