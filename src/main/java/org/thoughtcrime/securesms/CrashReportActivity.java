@@ -1,0 +1,74 @@
+package org.thoughtcrime.securesms;
+
+import android.app.Activity;
+import android.app.ActivityManager;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Process;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+
+public class CrashReportActivity extends Activity {
+  private static final String CRASH_SUBJECT = "crash_subject";
+  private static final String CRASH_MESSAGE = "crash_message";
+
+  @Override
+  protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+
+    String subject = getIntent().getStringExtra(CRASH_SUBJECT);
+    String message = getIntent().getStringExtra(CRASH_MESSAGE);
+    if (subject != null && message != null) {
+      Intent intent = new Intent(android.content.Intent.ACTION_SEND);
+      intent.setType("text/plain");
+      intent.putExtra(android.content.Intent.EXTRA_SUBJECT, subject);
+      intent.putExtra(Intent.EXTRA_TEXT, subject + "\n\n" + message);
+      intent.putExtra(Intent.EXTRA_EMAIL, "delta@merlinux.eu");
+      startActivity(Intent.createChooser(intent, subject));
+    }
+    finish();
+  }
+
+  public static void startFor(Context context, Throwable throwable) {
+    StringWriter stringWriter = new StringWriter();
+    throwable.printStackTrace(new PrintWriter(stringWriter, true));
+    String errorMsg =
+        "Android " + Build.VERSION.RELEASE + ":\n" + stringWriter.getBuffer().toString();
+    String subject =
+        context.getString(R.string.app_name)
+            + " "
+            + BuildConfig.VERSION_NAME
+            + "-"
+            + BuildConfig.FLAVOR
+            + " Crash Report";
+
+    Intent intent = new Intent(context, CrashReportActivity.class);
+    intent.putExtra(CRASH_SUBJECT, subject);
+    intent.putExtra(CRASH_MESSAGE, errorMsg);
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    context.startActivity(intent);
+  }
+
+  /** Returns true if this is the ":crash" process. */
+  public static boolean isCrashProcess(ApplicationContext context) {
+    String processName = null;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+      processName = ApplicationContext.getProcessName();
+    } else {
+      ActivityManager activityManager =
+          (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+      if (activityManager != null && activityManager.getRunningAppProcesses() != null) {
+        for (ActivityManager.RunningAppProcessInfo info :
+            activityManager.getRunningAppProcesses()) {
+          if (info.pid == Process.myPid()) {
+            processName = info.processName;
+            break;
+          }
+        }
+      }
+    }
+    return processName != null && processName.endsWith(":crash");
+  }
+}
