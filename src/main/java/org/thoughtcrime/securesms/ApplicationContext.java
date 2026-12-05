@@ -9,6 +9,8 @@ import android.net.ConnectivityManager;
 import android.net.LinkProperties;
 import android.net.NetworkCapabilities;
 import android.os.Build;
+import android.os.Looper;
+import android.os.Process;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -143,6 +145,25 @@ public class ApplicationContext extends Application {
   @Override
   public void onCreate() {
     super.onCreate();
+
+    if (CrashReportActivity.isCrashProcess(this)) {
+      return;
+    }
+
+    Thread.setDefaultUncaughtExceptionHandler(
+        (thread, throwable) -> {
+          Log.e(TAG, "Uncaught exception in thread " + thread.getName(), throwable);
+          if (thread == Looper.getMainLooper().getThread()) {
+            try {
+              CrashReportActivity.startFor(this, throwable);
+            } catch (Throwable e) {
+              Log.e(TAG, "Error creating crash report", e);
+            }
+
+            Process.killProcess(Process.myPid());
+            System.exit(10);
+          }
+        });
 
     // if (LeakCanary.isInAnalyzerProcess(this)) {
     //   // This process is dedicated to LeakCanary for heap analysis.
