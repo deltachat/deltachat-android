@@ -25,7 +25,7 @@ public class CrashReportActivity extends Activity {
       intent.setType("text/plain");
       intent.putExtra(android.content.Intent.EXTRA_SUBJECT, subject);
       intent.putExtra(Intent.EXTRA_TEXT, subject + "\n\n" + message);
-      intent.putExtra(Intent.EXTRA_EMAIL, "delta@merlinux.eu");
+      intent.putExtra(Intent.EXTRA_EMAIL, new String[] {"delta@merlinux.eu"});
       startActivity(Intent.createChooser(intent, subject));
     }
     finish();
