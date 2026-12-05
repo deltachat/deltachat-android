@@ -261,8 +261,6 @@ public class UnifiedPushUtils {
 
   /**
    * Only to log!
-   *
-   * @return
    */
   @Nullable
   public static String dbgGetToken() {
