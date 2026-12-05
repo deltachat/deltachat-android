@@ -8,7 +8,6 @@ import android.os.Build;
 import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
@@ -125,9 +124,9 @@ public class QrCodeHandler {
 
   /** Process only QR about adding relays/profiles (DCACCOUNT: / DCLOGIN:) */
   public void handleOnlyAddRelayQr(
-      String rawString, @Nullable ActivityResultLauncher<Intent> screenLockLauncher) {
+      String rawString, @Nullable ScreenLockUtil.AuthorizedRunner authorizedRunner) {
     final DcLot qrParsed = dcContext.checkQr(rawString);
-    if (!handleAddRelayQr(qrParsed, rawString, screenLockLauncher)) {
+    if (!handleAddRelayQr(qrParsed, rawString, authorizedRunner)) {
       AlertDialog.Builder builder = new AlertDialog.Builder(activity);
       handleDefault(builder, rawString, qrParsed);
       builder.create().show();
@@ -137,7 +136,7 @@ public class QrCodeHandler {
   private boolean handleAddRelayQr(
       DcLot qrParsed,
       String rawString,
-      @Nullable ActivityResultLauncher<Intent> screenLockLauncher) {
+      @Nullable ScreenLockUtil.AuthorizedRunner authorizedRunner) {
     switch (qrParsed.getState()) {
       case DcContext.DC_QR_ACCOUNT:
       case DcContext.DC_QR_LOGIN:
@@ -147,16 +146,11 @@ public class QrCodeHandler {
         builder.setPositiveButton(
             R.string.ok,
             (d, w) -> {
-              if (screenLockLauncher != null) {
-                boolean result =
-                    ScreenLockUtil.applyScreenLock(
-                        activity,
-                        activity.getString(R.string.add_transport),
-                        activity.getString(R.string.enter_system_secret_to_continue),
-                        screenLockLauncher);
-                if (!result) {
-                  addRelay(rawString);
-                }
+              if (authorizedRunner != null) {
+                authorizedRunner.run(
+                    activity.getString(R.string.add_transport),
+                    activity.getString(R.string.enter_system_secret_to_continue),
+                    () -> addRelay(rawString));
               } else { // Screen lock not needed
                 addRelay(rawString);
               }
@@ -289,10 +283,10 @@ public class QrCodeHandler {
       String rawString,
       SecurejoinSource source,
       SecurejoinUiPath uiPath,
-      ActivityResultLauncher<Intent> relayLockLauncher) {
+      ScreenLockUtil.AuthorizedRunner authorizedRunner) {
     final DcLot qrParsed = dcContext.checkQr(rawString);
     if (handleSecureJoinQr(qrParsed, rawString, source, uiPath)
-        || handleAddRelayQr(qrParsed, rawString, relayLockLauncher)
+        || handleAddRelayQr(qrParsed, rawString, authorizedRunner)
         || handleProxyQr(qrParsed, rawString)
         || handleBackupQr(qrParsed, rawString)) return;
 
