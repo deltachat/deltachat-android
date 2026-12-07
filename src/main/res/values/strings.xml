@@ -1055,10 +1055,8 @@
     <string name="qrshow_join_contact_title">QR Invite Code</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Scan to chat with %1$s</string>
-    <!-- Shown below the QR code, followed by the button "Send Invite". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
     <string name="qrshow_cant_scan_code">Can\'t scan the code?</string>
-    <!-- Button title, shown below "Can't scan the code?"; opens a dialog to share or copy the invite. Describe what the user wants to do, not the technique: not everyone knows what a "link" is or what "sharing" means - still, they will manage on the following screens, where these things can be named. On the other hand, do not be vague (as with "Invite them another way"): people should know as well as possible what happens when tapping the button -->
-    <string name="qrshow_send_invite">Send Invite</string>
     <string name="set_name_and_avatar_explain">Set a name that your contacts will recognize. You can also set a profile image.</string>
     <string name="please_enter_name">Please enter a name.</string>
     <string name="qraccount_qr_code_cannot_be_used">The scanned QR code cannot be used to set up a new profile.</string>
