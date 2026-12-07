@@ -6,7 +6,6 @@ import android.content.res.ColorStateList;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
-import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,6 +31,7 @@ import com.google.android.material.shape.MaterialShapeDrawable;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
+import org.thoughtcrime.securesms.util.ThemeUtil;
 import org.thoughtcrime.securesms.util.Util;
 import org.thoughtcrime.securesms.util.ViewUtil;
 
@@ -84,15 +84,10 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
             .setTopRightCorner(CornerFamily.ROUNDED, ViewUtil.dpToPx(18))
             .build());
 
-    TypedValue typedValue = new TypedValue();
-    if (getContext()
-        .getTheme()
-        .resolveAttribute(R.attr.dialog_background_color, typedValue, true)) {
-      shapeDrawable.setFillColor(ColorStateList.valueOf(typedValue.data));
-    } else {
-      shapeDrawable.setFillColor(
-          ColorStateList.valueOf(getResources().getColor(R.color.background_material_light)));
-    }
+    // in light mode, use a darker background so that the white QR code stands out
+    int bgColor =
+        ThemeUtil.isDarkTheme(getContext()) ? R.color.background_material_dark : R.color.gray5;
+    shapeDrawable.setFillColor(ColorStateList.valueOf(getResources().getColor(bgColor)));
 
     setBackground(shapeDrawable);
     setClipToOutline(true);
