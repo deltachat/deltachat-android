@@ -25,8 +25,6 @@ public class DcBackupProvider {
 
   public native String getQr();
 
-  public native String getQrSvg();
-
   public native void waitForReceiver();
 
   // working with raw c-data

@@ -909,7 +909,7 @@ JNIEXPORT jstring Java_com_b44t_messenger_DcContext_getSecurejoinQrSvg(JNIEnv *e
 JNIEXPORT jstring Java_com_b44t_messenger_DcContext_createQrSvg(JNIEnv *env, jobject obj, jstring payload)
 {
     CHAR_REF(payload);
-        char* temp = dc_create_qr_svg(payloadPtr);
+        char* temp = dc_create_qr_svg(get_dc_context(env, obj), payloadPtr);
              jstring ret = JSTRING_NEW(temp);
         dc_str_unref(temp);
     CHAR_UNREF(payload);
@@ -1918,15 +1918,6 @@ JNIEXPORT void Java_com_b44t_messenger_DcBackupProvider_unrefBackupProviderCPtr(
 JNIEXPORT jstring Java_com_b44t_messenger_DcBackupProvider_getQr(JNIEnv *env, jobject obj)
 {
     char* temp = dc_backup_provider_get_qr(get_dc_backup_provider(env, obj));
-        jstring ret = JSTRING_NEW(temp);
-    dc_str_unref(temp);
-    return ret;
-}
-
-
-JNIEXPORT jstring Java_com_b44t_messenger_DcBackupProvider_getQrSvg(JNIEnv *env, jobject obj)
-{
-    char* temp = dc_create_qr_svg(dc_backup_provider_get_qr(get_dc_backup_provider(env, obj)));
         jstring ret = JSTRING_NEW(temp);
     dc_str_unref(temp);
     return ret;
