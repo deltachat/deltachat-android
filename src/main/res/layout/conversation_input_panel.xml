@@ -57,7 +57,8 @@
                 android:paddingLeft="6dp"
                 android:paddingRight="6dp"
                 android:background="@drawable/touch_highlight_background"
-                android:contentDescription="@string/menu_toggle_keyboard" />
+                android:contentDescription="@string/menu_toggle_keyboard"
+                app:tint="?input_icon_tint" />
 
             <org.thoughtcrime.securesms.components.ComposeText
                 style="@style/ComposeEditText"
@@ -87,13 +88,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_gravity="center_vertical"
-                    android:src="?quick_camera_icon"
+                    android:src="@drawable/ic_camera_alt_24"
                     android:paddingLeft="11dp"
                     android:paddingRight="11dp"
                     android:paddingTop="6dp"
                     android:paddingBottom="6dp"
                     android:background="@drawable/touch_highlight_background"
-                    android:contentDescription="@string/camera" />
+                    android:contentDescription="@string/camera"
+                    app:tint="?input_icon_tint" />
 
                 <org.thoughtcrime.securesms.components.MicrophoneRecorderView
                     android:id="@+id/recorder_view"
@@ -135,7 +137,7 @@
             android:layout_height="match_parent"
             android:layout_gravity="center"
             android:background="@drawable/circle_touch_highlight_background"
-            android:src="@drawable/ic_attach_white_24dp"
+            android:src="@drawable/ic_attach_24"
             android:contentDescription="@string/menu_add_attachment"
             android:nextFocusLeft="@+id/embedded_text_editor" />
 

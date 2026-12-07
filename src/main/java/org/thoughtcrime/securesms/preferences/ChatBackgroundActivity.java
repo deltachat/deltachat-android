@@ -26,7 +26,6 @@ import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.mms.AttachmentManager;
 import org.thoughtcrime.securesms.mms.GlideApp;
-import org.thoughtcrime.securesms.util.DynamicTheme;
 import org.thoughtcrime.securesms.util.Prefs;
 import org.thoughtcrime.securesms.util.ServiceUtil;
 
@@ -148,13 +147,8 @@ public class ChatBackgroundActivity extends PassphraseRequiredActionBarActivity 
   }
 
   private void setDefaultLayoutBackgroundImage() {
-    if (DynamicTheme.isDarkTheme(this)) {
-      Drawable image = getResources().getDrawable(R.drawable.background_hd_dark);
-      preview.setImageDrawable(image);
-    } else {
-      Drawable image = getResources().getDrawable(R.drawable.background_hd);
-      preview.setImageDrawable(image);
-    }
+    Drawable image = getResources().getDrawable(R.drawable.background_hd);
+    preview.setImageDrawable(image);
   }
 
   @Override

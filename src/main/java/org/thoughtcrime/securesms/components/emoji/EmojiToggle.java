@@ -4,8 +4,8 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import androidx.appcompat.widget.AppCompatImageButton;
+import androidx.core.content.ContextCompat;
 import org.thoughtcrime.securesms.R;
-import org.thoughtcrime.securesms.util.ResUtil;
 
 public class EmojiToggle extends AppCompatImageButton {
 
@@ -39,10 +39,10 @@ public class EmojiToggle extends AppCompatImageButton {
   }
 
   private void initialize() {
-    this.emojiToggle = ResUtil.getDrawable(getContext(), R.attr.conversation_emoji_toggle);
+    this.emojiToggle = ContextCompat.getDrawable(getContext(), R.drawable.ic_mood_24);
     //    this.stickerToggle = ResUtil.getDrawable(getContext(),
     // R.attr.conversation_sticker_toggle);
-    this.imeToggle = ResUtil.getDrawable(getContext(), R.attr.conversation_keyboard_toggle);
+    this.imeToggle = ContextCompat.getDrawable(getContext(), R.drawable.ic_keyboard_24);
     this.mediaToggle = emojiToggle;
 
     setToMedia();
