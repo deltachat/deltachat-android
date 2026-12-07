@@ -1124,8 +1124,6 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
     Drawable background;
     if (!backgroundImagePath.isEmpty()) {
       background = Drawable.createFromPath(backgroundImagePath);
-    } else if (DynamicTheme.isDarkTheme(this)) {
-      background = getResources().getDrawable(R.drawable.background_hd_dark);
     } else {
       background = getResources().getDrawable(R.drawable.background_hd);
     }
