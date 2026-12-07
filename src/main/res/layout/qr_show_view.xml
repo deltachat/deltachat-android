@@ -63,6 +63,7 @@
                 android:layout_marginTop="-8dp"
                 android:text="@string/qrshow_invite_another_way"
                 android:textAllCaps="false"
+                android:fontFamily="sans-serif"
                 android:textColor="?attr/colorAccent"
                 android:textSize="18sp" />
 
