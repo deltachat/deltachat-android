@@ -51,7 +51,8 @@
                 android:layout_marginTop="12dp"
                 android:gravity="center"
                 android:text="@string/qrshow_cant_scan_code"
-                android:textAlignment="center" />
+                android:textAlignment="center"
+                android:textSize="18sp" />
 
             <Button
                 android:id="@+id/share_link_button"
@@ -62,7 +63,8 @@
                 android:layout_marginTop="-8dp"
                 android:text="@string/qrshow_invite_another_way"
                 android:textAllCaps="false"
-                android:textColor="?attr/colorAccent" />
+                android:textColor="?attr/colorAccent"
+                android:textSize="18sp" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
