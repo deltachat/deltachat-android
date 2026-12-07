@@ -250,7 +250,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     }
   }
 
-  private void copyQrData() {
+  public void copyQrData() {
     Util.writeTextToClipboard(getContext(), inviteUrl);
     Toast.makeText(getContext(), R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show();
   }
