@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <androidx.core.widget.NestedScrollView
@@ -65,7 +66,10 @@
                 android:textAllCaps="false"
                 android:fontFamily="sans-serif"
                 android:textColor="?attr/colorAccent"
-                android:textSize="18sp" />
+                android:textSize="18sp"
+                android:drawablePadding="6dp"
+                app:drawableStartCompat="@drawable/ic_share_small"
+                app:drawableTint="?attr/colorAccent" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
