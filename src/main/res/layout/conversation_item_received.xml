@@ -41,7 +41,7 @@
                 android:layout_alignTop="@id/body_bubble"
                 android:layout_alignBottom="@id/body_bubble"
                 android:alpha="0"
-                app:srcCompat="?menu_reply_icon"
+                app:srcCompat="@drawable/ic_reply_24"
                 android:tint="?icon_tint"
                 android:layout_alignLeft="@id/body_bubble" />
 

@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.core.util.Consumer;
 import androidx.emoji2.emojipicker.EmojiPickerView;
 import androidx.emoji2.emojipicker.EmojiViewItem;
@@ -17,7 +18,6 @@ import com.google.android.material.tabs.TabLayout;
 import java.io.File;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.components.InputAwareLayout.InputView;
-import org.thoughtcrime.securesms.util.ResUtil;
 
 public class MediaKeyboard extends LinearLayout
     implements InputView, Consumer<EmojiViewItem>, StickerPickerView.StickerPickerListener {
@@ -57,7 +57,7 @@ public class MediaKeyboard extends LinearLayout
     }
 
     if (tabLayout != null) {
-      Drawable emojiIcon = ResUtil.getDrawable(getContext(), R.attr.conversation_emoji_toggle);
+      Drawable emojiIcon = ContextCompat.getDrawable(getContext(), R.drawable.ic_mood_24);
 
       tabLayout.addTab(tabLayout.newTab().setIcon(emojiIcon));
       tabLayout.addTab(tabLayout.newTab().setIcon(R.drawable.ic_sticker_24));
