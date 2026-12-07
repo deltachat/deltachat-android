@@ -61,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="-8dp"
-                android:text="@string/qrshow_send_invite"
+                android:text="@string/share_invite_link"
                 android:textAllCaps="false"
                 android:fontFamily="sans-serif"
                 android:textColor="?attr/colorAccent"
