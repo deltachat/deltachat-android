@@ -200,7 +200,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     new AlertDialog.Builder(getContext())
         .setView(view)
         .setNegativeButton(R.string.cancel, null)
-        .setNeutralButton(R.string.menu_copy_to_clipboard, (d, b) -> copyQrData())
+        .setNeutralButton(R.string.menu_copy_link_to_clipboard, (d, b) -> copyQrData())
         .setPositiveButton(R.string.menu_share, (d, b) -> shareInviteURL())
         .create()
         .show();
