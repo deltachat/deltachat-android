@@ -42,10 +42,6 @@ public class UnifiedPushUtils {
    */
   public static void mayInitUnifiedPush(Activity activity, InitCallback initCallback) {
     Prefs.setUnifiedPushManualSelection(activity, false);
-    if (Prefs.isFcmPushEnabled(activity)) {
-      initCallback.onInit(InitStatus.HasPush);
-      return;
-    }
     Log.d(TAG, "mayInitUnifiedPush");
     if (Prefs.unifiedPushDisabled(activity)) {
       initCallback.onInit(InitStatus.NoPush);
