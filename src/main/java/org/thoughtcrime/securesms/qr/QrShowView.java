@@ -3,6 +3,7 @@ package org.thoughtcrime.securesms.qr;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -73,6 +74,10 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     LayoutInflater.from(getContext()).inflate(R.layout.qr_show_view, this, true);
 
     qrImageView = findViewById(R.id.qrImage);
+    GradientDrawable qrShape = new GradientDrawable();
+    qrShape.setCornerRadius(ViewUtil.dpToPx(16));
+    qrImageView.setBackground(qrShape);
+    qrImageView.setClipToOutline(true);
     instructionView = findViewById(R.id.qr_show_instruction);
 
     findViewById(R.id.share_link_button).setOnClickListener(v -> showInviteLinkDialog());
@@ -226,6 +231,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
 
     ViewGroup.LayoutParams params = qrImageView.getLayoutParams();
     if (params.height != size) {
+      params.width = size;
       params.height = size;
       qrImageView.setLayoutParams(params);
     }
