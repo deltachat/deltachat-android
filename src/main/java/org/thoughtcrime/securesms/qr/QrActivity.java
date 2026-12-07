@@ -175,6 +175,7 @@ public class QrActivity extends BaseActionBarActivity {
     getMenuInflater().inflate(R.menu.qr_show, menu);
     menu.findItem(R.id.new_classic_contact)
         .setVisible(!scanRelay && dcContext.getConfigInt(DcHelper.CONFIG_FORCE_ENCRYPTION) == 0);
+    menu.findItem(R.id.copy).setVisible(!scanRelay);
     menu.findItem(R.id.withdraw).setVisible(!scanRelay);
 
     Util.redMenuItem(menu, R.id.withdraw);
@@ -191,6 +192,8 @@ public class QrActivity extends BaseActionBarActivity {
       return true;
     } else if (itemId == R.id.new_classic_contact) {
       this.startActivity(new Intent(this, NewContactActivity.class));
+    } else if (itemId == R.id.copy) {
+      qrShowView.copyQrData();
     } else if (itemId == R.id.withdraw) {
       qrShowView.withdrawQr();
     } else if (itemId == R.id.load_from_image) {
