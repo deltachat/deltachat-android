@@ -68,12 +68,13 @@ public class ScreenLockUtil {
       run(title, descr, action, null);
     }
 
-    public void run(String title, String descr, @NonNull Runnable action, @Nullable Runnable onCancelled) {
+    public void run(
+        String title, String descr, @NonNull Runnable action, @Nullable Runnable onCancelled) {
       pendingAction = action;
       pendingCancelAction = onCancelled;
       if (!applyScreenLock(activity, title, descr, launcher)) {
         pendingAction = null;
-	pendingCancelAction = null;
+        pendingCancelAction = null;
         action.run();
       }
     }
