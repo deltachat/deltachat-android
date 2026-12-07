@@ -255,9 +255,7 @@ public class UnifiedPushUtils {
     UnifiedPush.unregister(context, INSTANCE_DEFAULT);
   }
 
-  /**
-   * Only to log!
-   */
+  /** Only to log! */
   @Nullable
   public static String dbgGetToken() {
     return prefixedToken;
