@@ -78,6 +78,7 @@ public class MediaPreviewActivity extends PassphraseRequiredActionBarActivity
   public static final String EDIT_AVATAR_CHAT_ID = "avatar_for_chat_id";
   public static final String ADDRESS_EXTRA = "address";
   public static final String OUTGOING_EXTRA = "outgoing";
+  public static final String IS_DRAFT_EXTRA = "is_draft";
   public static final String LEFT_IS_RECENT_EXTRA = "left_is_recent";
   public static final String DC_MSG_ID = "dc_msg_id";
   public static final String OPENED_FROM_PROFILE = "opened_from_profile";
@@ -224,12 +225,11 @@ public class MediaPreviewActivity extends PassphraseRequiredActionBarActivity
     MediaItem mediaItem = getCurrentMediaItem();
 
     if (mediaItem != null) {
-      CharSequence relativeTimeSpan;
-
-      if (mediaItem.date > 0) {
-        relativeTimeSpan = DateUtils.getExtendedRelativeTimeSpanString(this, mediaItem.date);
-      } else {
-        relativeTimeSpan = getString(R.string.draft);
+      CharSequence subtitle = null;
+      if (getIntent().getBooleanExtra(IS_DRAFT_EXTRA, false)) {
+        subtitle = getString(R.string.draft);
+      } else if (mediaItem.date > 0) {
+        subtitle = DateUtils.getExtendedRelativeTimeSpanString(this, mediaItem.date);
       }
 
       if (mediaItem.outgoing) getSupportActionBar().setTitle(getString(R.string.self));
@@ -238,7 +238,7 @@ public class MediaPreviewActivity extends PassphraseRequiredActionBarActivity
         getSupportActionBar().setTitle(dcContext.getContact(fromId).getDisplayName());
       }
 
-      getSupportActionBar().setSubtitle(relativeTimeSpan);
+      getSupportActionBar().setSubtitle(subtitle);
     }
   }
 
