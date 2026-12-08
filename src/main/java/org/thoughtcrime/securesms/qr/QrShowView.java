@@ -233,12 +233,12 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
       Intent intent = new Intent(Intent.ACTION_SEND);
       intent.setType("text/plain");
       intent.putExtra(Intent.EXTRA_TEXT, inviteUrl);
-      if (Build.VERSION.SDK_INT < 34) { // SDK 34 = Android 14
-        intent.putExtra(Intent.EXTRA_TITLE, hint); // hint above the shared text, Android 10-13
+      if (Build.VERSION.SDK_INT < 35) { // SDK 35 = Android 15
+        intent.putExtra(Intent.EXTRA_TITLE, hint); // hint above the shared text, Android 10-14
       }
       Intent chooser =
           Intent.createChooser(intent, hint); // hint in title, Android 5-9, ignored later
-      chooser.putExtra(Intent.EXTRA_METADATA_TEXT, hint); // hint in subtitle, Android 14+
+      chooser.putExtra(Intent.EXTRA_METADATA_TEXT, hint); // hint in subtitle, Android 15+
       getContext().startActivity(chooser);
     } catch (Exception e) {
       Log.e(TAG, "Failed to share invite URL", e);
