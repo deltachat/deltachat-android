@@ -56,6 +56,19 @@
     </org.thoughtcrime.securesms.ProfileAvatarItem>
 
     <TextView
+        android:id="@+id/set_description"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:padding="4dp"
+        android:background="?attr/selectableItemBackground"
+        android:text="@string/chat_card_set_description"
+        android:textColor="@color/delta_accent"
+        android:textSize="14sp"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <TextView
         android:id="@+id/body"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -89,16 +102,6 @@
             android:layout_height="40dp"
             android:layout_marginTop="8dp"
             android:text="@string/group_add_members"
-            android:visibility="gone"
-            tools:visibility="visible" />
-
-        <Button
-            android:id="@+id/set_description"
-            style="@style/ButtonSecondary"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginTop="8dp"
-            android:text="@string/chat_card_set_description"
             android:visibility="gone"
             tools:visibility="visible" />
 

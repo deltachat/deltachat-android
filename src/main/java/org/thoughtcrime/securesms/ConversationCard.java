@@ -111,13 +111,15 @@ final class ConversationCard {
       explanation = context.getString(R.string.chat_card_group_explain);
     }
 
+    String description = loadDescription(context, dcContext, chat);
+
     return new ConversationCard(
         chat,
         null,
         members,
-        joinParagraphs(loadDescription(context, dcContext, chat), explanation),
+        joinParagraphs(description, explanation),
         canManageMembers,
-        false,
+        canManageMembers && description.isEmpty(),
         canManageMembers);
   }
 

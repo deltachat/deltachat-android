@@ -147,7 +147,7 @@ public class ConversationCardAdapter
       qrInvite.setVisibility(card.showQrInvite ? View.VISIBLE : View.GONE);
       qrInvite.setOnClickListener(v -> listener.onQrInviteClicked());
 
-      boolean hasActions = card.showAddMembers || card.showSetDescription || card.showQrInvite;
+      boolean hasActions = card.showAddMembers || card.showQrInvite;
       actions.setVisibility(hasActions ? View.VISIBLE : View.GONE);
     }
 
