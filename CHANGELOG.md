@@ -13,6 +13,7 @@
 * Fix: avoid crashes for some notifications if the contact is unnamed
 * Fix: don't say "set for everyone" when changing disappearing messages timer in "Saved Messages" chat
 * Fix: don't show white splash screen in dark theme
+* Fix: don't show "Draft" in media viewer when viewing profile images
 * Message details now open in a clean, scrollable bottom sheet
 
 ## v2.69.0
