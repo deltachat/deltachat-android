@@ -82,6 +82,12 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
 
     findViewById(R.id.share_link_button).setOnClickListener(v -> showInviteLinkDialog());
 
+    setBackground(createBackground(getContext()));
+    setClipToOutline(true);
+    setElevation(ViewUtil.dpToPx(4));
+  }
+
+  public static MaterialShapeDrawable createBackground(@NonNull Context context) {
     MaterialShapeDrawable shapeDrawable = new MaterialShapeDrawable();
     shapeDrawable.setShapeAppearanceModel(
         shapeDrawable.getShapeAppearanceModel().toBuilder()
@@ -91,12 +97,9 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
 
     // in light mode, use a darker background so that the white QR code stands out
     int bgColor =
-        ThemeUtil.isDarkTheme(getContext()) ? R.color.background_material_dark : R.color.gray5;
-    shapeDrawable.setFillColor(ColorStateList.valueOf(getResources().getColor(bgColor)));
-
-    setBackground(shapeDrawable);
-    setClipToOutline(true);
-    setElevation(ViewUtil.dpToPx(4));
+        ThemeUtil.isDarkTheme(context) ? R.color.background_material_dark : R.color.gray5;
+    shapeDrawable.setFillColor(ColorStateList.valueOf(context.getResources().getColor(bgColor)));
+    return shapeDrawable;
   }
 
   public void bind(int chatId, @NonNull CloseListener closeListener) {
