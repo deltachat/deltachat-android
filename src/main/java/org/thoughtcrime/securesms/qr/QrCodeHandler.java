@@ -10,7 +10,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import chat.delta.rpc.Rpc;
 import chat.delta.rpc.RpcException;
@@ -111,7 +110,6 @@ public class QrCodeHandler {
         break;
 
       case DcContext.DC_QR_FPR_OK:
-      case DcContext.DC_QR_ADDR:
         showFingerprintOrQrSuccess(builder, qrParsed, name);
         break;
 
@@ -350,18 +348,7 @@ public class QrCodeHandler {
 
   private void showFingerprintOrQrSuccess(
       AlertDialog.Builder builder, DcLot qrParsed, String name) {
-    if (qrParsed.getState() == DcContext.DC_QR_ADDR
-        && dcContext.getConfigInt(DcHelper.CONFIG_FORCE_ENCRYPTION) == 1) {
-      DcHelper.prepareInvalidUnencryptedDialog(activity, builder);
-      return;
-    }
-
-    @StringRes
-    int resId =
-        qrParsed.getState() == DcContext.DC_QR_ADDR
-            ? R.string.ask_start_chat_with
-            : R.string.qrshow_x_verified;
-    builder.setMessage(activity.getString(resId, name));
+    builder.setMessage(activity.getString(R.string.qrshow_x_verified, name));
     builder.setPositiveButton(
         R.string.start_chat,
         (dialogInterface, i) -> {

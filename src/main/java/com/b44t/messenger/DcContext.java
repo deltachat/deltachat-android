@@ -64,7 +64,6 @@ public class DcContext {
   public static final int DC_QR_BACKUP_TOO_NEW = 255;
   public static final int DC_QR_WEBRTC = 260;
   public static final int DC_QR_PROXY = 271;
-  public static final int DC_QR_ADDR = 320;
   public static final int DC_QR_TEXT = 330;
   public static final int DC_QR_URL = 332;
   public static final int DC_QR_ERROR = 400;
