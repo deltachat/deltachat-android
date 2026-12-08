@@ -97,8 +97,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
             .build());
 
     // in light mode, use a darker background so that the white QR code stands out
-    int bgColor =
-        ThemeUtil.isDarkTheme(context) ? R.color.background_material_dark : R.color.gray5;
+    int bgColor = ThemeUtil.isDarkTheme(context) ? R.color.background_material_dark : R.color.gray5;
     shapeDrawable.setFillColor(ColorStateList.valueOf(context.getResources().getColor(bgColor)));
     return shapeDrawable;
   }
@@ -234,13 +233,12 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
       Intent intent = new Intent(Intent.ACTION_SEND);
       intent.setType("text/plain");
       intent.putExtra(Intent.EXTRA_TEXT, inviteUrl);
-      Intent chooser =
-          Intent.createChooser(intent, getResources().getString(R.string.chat_share_with_title));
-      chooser.putExtra(Intent.EXTRA_METADATA_TEXT, hint); // subtitle shown on Android 14+, otherwise, we show a toast
-      getContext().startActivity(chooser);
       if (Build.VERSION.SDK_INT < 34) { // SDK 34 = Android 14
-        Toast.makeText(getContext(), hint, Toast.LENGTH_LONG).show();
+        intent.putExtra(Intent.EXTRA_TITLE, hint); // title above the shared text, Android 10-13
       }
+      Intent chooser = Intent.createChooser(intent, hint); // title, Android 5-9
+      chooser.putExtra(Intent.EXTRA_METADATA_TEXT, hint); // subtitle, Android 14+
+      getContext().startActivity(chooser);
     } catch (Exception e) {
       Log.e(TAG, "Failed to share invite URL", e);
     }
