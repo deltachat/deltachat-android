@@ -150,8 +150,6 @@ public class DcMsg {
 
   public native String getSummaryText(boolean addForwarded, boolean addTypeEmoji, int approxChars);
 
-  public native int showPadlock();
-
   public boolean hasFile() {
     String file = getFile();
     return file != null && !file.isEmpty();
@@ -278,10 +276,6 @@ public class DcMsg {
 
   public boolean isPreparing() {
     return getState() == DC_STATE_OUT_PREPARING;
-  }
-
-  public boolean isSecure() {
-    return showPadlock() != 0;
   }
 
   public boolean isPending() {
