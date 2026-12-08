@@ -30,6 +30,7 @@ final class ConversationCard {
   final @Nullable int[] members;
   final @NonNull String body;
   final boolean showAddMembers;
+  final boolean showSetDescription;
   final boolean showQrInvite;
 
   private ConversationCard(
@@ -38,12 +39,14 @@ final class ConversationCard {
       @Nullable int[] members,
       @NonNull String body,
       boolean showAddMembers,
+      boolean showSetDescription,
       boolean showQrInvite) {
     this.chat = chat;
     this.contact = contact;
     this.members = members;
     this.body = body;
     this.showAddMembers = showAddMembers;
+    this.showSetDescription = showSetDescription;
     this.showQrInvite = showQrInvite;
   }
 
@@ -54,6 +57,8 @@ final class ConversationCard {
     }
     switch (chat.getType()) {
       case DcChat.DC_CHAT_TYPE_GROUP:
+      case DcChat.DC_CHAT_TYPE_OUT_BROADCAST:
+      case DcChat.DC_CHAT_TYPE_IN_BROADCAST:
         return true;
       case DcChat.DC_CHAT_TYPE_SINGLE:
         return !ONE_TO_ONE_FIRST_CONTACT_ONLY
@@ -88,6 +93,9 @@ final class ConversationCard {
         return buildGroup(context, dcContext, chat);
       case DcChat.DC_CHAT_TYPE_SINGLE:
         return buildOneToOne(context, dcContext, chat);
+      case DcChat.DC_CHAT_TYPE_OUT_BROADCAST:
+      case DcChat.DC_CHAT_TYPE_IN_BROADCAST:
+        return buildChannel(context, dcContext, chat);
       default:
         return null;
     }
@@ -109,6 +117,7 @@ final class ConversationCard {
         members,
         joinParagraphs(loadDescription(context, dcContext, chat), explanation),
         canManageMembers,
+        false,
         canManageMembers);
   }
 
@@ -129,7 +138,18 @@ final class ConversationCard {
             status != null ? status : "",
             loadSharedChats(context, dcContext, chat.getId(), contact.getId())),
         false,
+        false,
         false);
+  }
+
+  private static ConversationCard buildChannel(
+      @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat) {
+    boolean isOwner = chat.isOutBroadcast() && chat.canSend();
+    int[] members = chat.isOutBroadcast() ? dcContext.getChatContacts(chat.getId()) : null;
+    String description = loadDescription(context, dcContext, chat);
+
+    return new ConversationCard(
+        chat, null, members, description, false, isOwner && description.isEmpty(), isOwner);
   }
 
   private static @NonNull String joinParagraphs(String... parts) {

@@ -566,6 +566,7 @@
         <item quantity="one">You are both members of %1$s and %2$d other chat</item>
         <item quantity="other">You are both members of %1$s and %2$d other chats</item>
     </plurals>
+    <string name="chat_card_set_description">Set Description</string>
     <string name="archive_empty_hint">Archived chats will appear here.</string>
     <!-- Action to add a message to "Saved Messages". The longer form (instead of "Save" only) is needed esp. on desktop to make clear this is not about saving a file to disk -->
     <string name="save_message">Save Message</string>

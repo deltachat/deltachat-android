@@ -896,6 +896,13 @@ public class ConversationFragment extends MessageSelectorFragment
   }
 
   @Override
+  public void onSetDescriptionClicked() {
+    Intent intent = new Intent(getContext(), GroupCreateActivity.class);
+    intent.putExtra(GroupCreateActivity.EDIT_GROUP_CHAT_ID, (int) chatId);
+    startActivity(intent);
+  }
+
+  @Override
   public void onProfileClicked() {
     Intent intent = new Intent(getContext(), ProfileActivity.class);
     intent.putExtra(ProfileActivity.CHAT_ID_EXTRA, (int) chatId);

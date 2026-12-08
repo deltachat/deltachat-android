@@ -17,6 +17,8 @@ public class ConversationCardAdapter
   public interface Listener {
     void onAddMemberClicked();
 
+    void onSetDescriptionClicked();
+
     void onQrInviteClicked();
 
     void onProfileClicked();
@@ -107,14 +109,18 @@ public class ConversationCardAdapter
   static class CardViewHolder extends RecyclerView.ViewHolder {
     private final ProfileAvatarItem header;
     private final TextView body;
+    private final View actions;
     private final View addMembers;
+    private final View setDescription;
     private final View qrInvite;
 
     CardViewHolder(@NonNull View itemView) {
       super(itemView);
       header = itemView.findViewById(R.id.header);
       body = itemView.findViewById(R.id.body);
+      actions = itemView.findViewById(R.id.actions);
       addMembers = itemView.findViewById(R.id.add_members);
+      setDescription = itemView.findViewById(R.id.set_description);
       qrInvite = itemView.findViewById(R.id.qr_invite);
     }
 
@@ -138,8 +144,13 @@ public class ConversationCardAdapter
 
       addMembers.setVisibility(card.showAddMembers ? View.VISIBLE : View.GONE);
       addMembers.setOnClickListener(v -> listener.onAddMemberClicked());
+      setDescription.setVisibility(card.showSetDescription ? View.VISIBLE : View.GONE);
+      setDescription.setOnClickListener(v -> listener.onSetDescriptionClicked());
       qrInvite.setVisibility(card.showQrInvite ? View.VISIBLE : View.GONE);
       qrInvite.setOnClickListener(v -> listener.onQrInviteClicked());
+
+      boolean hasActions = card.showAddMembers || card.showSetDescription || card.showQrInvite;
+      actions.setVisibility(hasActions ? View.VISIBLE : View.GONE);
     }
 
     void unbind(@NonNull GlideRequests glideRequests) {
