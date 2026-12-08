@@ -87,7 +87,7 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:allowBackup="false"
-        android:theme="@style/TextSecure.Splash"
+        android:theme="@style/TextSecure.DynamicTheme"
         android:largeHeap="true"
         tools:ignore="GoogleAppIndexingWarning"
         android:requestLegacyExternalStorage="true"
@@ -147,7 +147,7 @@
             android:name=".ConversationListActivity"
             android:label="@string/app_name"
             android:launchMode="singleTask"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
             android:exported="true" />
 
@@ -215,7 +215,7 @@
             android:name=".ConversationListRelayingActivity"
             android:label="@string/app_name"
             android:launchMode="singleTask"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
@@ -241,7 +241,7 @@
 
         <activity
             android:name=".NewConversationActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:windowSoftInputMode="stateHidden"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize">
         </activity>
@@ -259,7 +259,7 @@
         <activity
             android:name=".WelcomeActivity"
             android:launchMode="singleTop"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
@@ -314,12 +314,12 @@
 
         <activity
             android:name=".ProfileActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
             android:name=".AllMediaActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
@@ -336,12 +336,12 @@
 
         <activity
             android:name=".AttachContactActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
             android:name=".BlockedContactsActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
@@ -357,7 +357,7 @@
 
         <activity
             android:name=".InstantOnboardingActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:windowSoftInputMode="stateHidden|adjustResize"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
             android:exported="true">
@@ -383,28 +383,28 @@
 
         <activity
             android:name=".CreateProfileActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:windowSoftInputMode="stateHidden|adjustResize"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
             android:name=".qr.QrActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
             android:name=".qr.QrShowActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
             android:name=".qr.RegistrationQrActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
             android:name=".qr.BackupTransferActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <!-- zxing-android-embedded declares CaptureActivity with screenOrientation="sensorLandscape",
@@ -417,12 +417,12 @@
 
         <activity
             android:name=".preferences.ChatBackgroundActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
             android:name=".LocalHelpActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize">
         </activity>
 
@@ -440,25 +440,25 @@
         <activity
             android:name=".WebxdcActivity"
             android:label=""
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize|uiMode">
         </activity>
 
         <activity
             android:name=".WebxdcStoreActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize|uiMode">
         </activity>
 
         <activity
             android:name=".FullMsgActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize">
         </activity>
 
         <activity
             android:name=".ConnectivityActivity"
-            android:theme="@style/TextSecure.Splash"
+            android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize">
         </activity>
 
