@@ -347,7 +347,7 @@
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">Only share with people you know</string>
     <string name="invite_friends">Invite Friends</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Contact me on Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Copy Selection</string>
     <string name="menu_copy_link_to_clipboard">Copy Link</string>
@@ -707,7 +707,7 @@
     <string name="create_team_profile">Create Team Profile</string>
 
     <string name="welcome_chat_over_email">Secure Decentralized Chat</string>
-    <string name="scan_invitation_code">Scan Invitation Code</string>
+    <string name="scan_invitation_code">Scan Invite Code</string>
     <string name="login_advanced_hint">This login is for advanced users.\n\nDo not use an address you\'re using in another app.</string>
     <string name="login_inbox">Inbox</string>
     <string name="login_imap_login">IMAP Login Name</string>
