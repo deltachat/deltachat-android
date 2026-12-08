@@ -3,10 +3,10 @@ package org.thoughtcrime.securesms.qr;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
-import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,6 +32,7 @@ import com.google.android.material.shape.MaterialShapeDrawable;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
+import org.thoughtcrime.securesms.util.ThemeUtil;
 import org.thoughtcrime.securesms.util.Util;
 import org.thoughtcrime.securesms.util.ViewUtil;
 
@@ -73,6 +74,10 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     LayoutInflater.from(getContext()).inflate(R.layout.qr_show_view, this, true);
 
     qrImageView = findViewById(R.id.qrImage);
+    GradientDrawable qrShape = new GradientDrawable();
+    qrShape.setCornerRadius(ViewUtil.dpToPx(16));
+    qrImageView.setBackground(qrShape);
+    qrImageView.setClipToOutline(true);
     instructionView = findViewById(R.id.qr_show_instruction);
 
     findViewById(R.id.share_link_button).setOnClickListener(v -> showInviteLinkDialog());
@@ -84,15 +89,10 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
             .setTopRightCorner(CornerFamily.ROUNDED, ViewUtil.dpToPx(18))
             .build());
 
-    TypedValue typedValue = new TypedValue();
-    if (getContext()
-        .getTheme()
-        .resolveAttribute(R.attr.dialog_background_color, typedValue, true)) {
-      shapeDrawable.setFillColor(ColorStateList.valueOf(typedValue.data));
-    } else {
-      shapeDrawable.setFillColor(
-          ColorStateList.valueOf(getResources().getColor(R.color.background_material_light)));
-    }
+    // in light mode, use a darker background so that the white QR code stands out
+    int bgColor =
+        ThemeUtil.isDarkTheme(getContext()) ? R.color.background_material_dark : R.color.gray5;
+    shapeDrawable.setFillColor(ColorStateList.valueOf(getResources().getColor(bgColor)));
 
     setBackground(shapeDrawable);
     setClipToOutline(true);
@@ -200,7 +200,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     new AlertDialog.Builder(getContext())
         .setView(view)
         .setNegativeButton(R.string.cancel, null)
-        .setNeutralButton(R.string.menu_copy_to_clipboard, (d, b) -> copyQrData())
+        .setNeutralButton(R.string.menu_copy_link_to_clipboard, (d, b) -> copyQrData())
         .setPositiveButton(R.string.menu_share, (d, b) -> shareInviteURL())
         .create()
         .show();
@@ -231,6 +231,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
 
     ViewGroup.LayoutParams params = qrImageView.getLayoutParams();
     if (params.height != size) {
+      params.width = size;
       params.height = size;
       qrImageView.setLayoutParams(params);
     }
@@ -250,7 +251,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     }
   }
 
-  private void copyQrData() {
+  public void copyQrData() {
     Util.writeTextToClipboard(getContext(), inviteUrl);
     Toast.makeText(getContext(), R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show();
   }
