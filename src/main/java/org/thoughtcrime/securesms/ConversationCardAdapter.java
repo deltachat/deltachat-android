@@ -131,9 +131,7 @@ public class ConversationCardAdapter
       unbind(glideRequests);
       header.set(glideRequests, card.chat, card.contact, card.members);
 
-      View.OnClickListener openProfile = v -> listener.onProfileClicked();
-      itemView.setOnClickListener(openProfile);
-      header.setAvatarClickListener(openProfile);
+      header.setAvatarClickListener(v -> listener.onProfileClicked());
 
       if (card.body.isEmpty()) {
         body.setVisibility(View.GONE);
