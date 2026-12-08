@@ -661,6 +661,7 @@ public class AttachmentManager {
       intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
       intent.putExtra(MediaPreviewActivity.DC_MSG_ID, slide.getDcMsgId());
       intent.putExtra(MediaPreviewActivity.OUTGOING_EXTRA, true);
+      // image draft slides have no DcMsg (slide.getDcMsgId() is 0), so the viewer cannot check the msg state
       intent.putExtra(MediaPreviewActivity.IS_DRAFT_EXTRA, true);
       intent.setDataAndType(slide.getUri(), slide.getContentType());
 
