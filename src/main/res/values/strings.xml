@@ -342,7 +342,10 @@
     <string name="menu_message_details">Message Info</string>
     <string name="menu_copy_to_clipboard">Copy to Clipboard</string>
     <string name="share_invite_link">Share Invite Link</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Anyone with this link can view your profile and start a chat with you. Only share it with people you trust.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Only share with people you know.</string>
     <string name="invite_friends">Invite Friends</string>
     <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Contact me on Delta Chat:\n%1$s</string>

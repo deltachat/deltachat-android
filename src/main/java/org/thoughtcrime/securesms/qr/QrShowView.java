@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -80,7 +81,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     qrImageView.setClipToOutline(true);
     instructionView = findViewById(R.id.qr_show_instruction);
 
-    findViewById(R.id.share_link_button).setOnClickListener(v -> showInviteLinkDialog());
+    findViewById(R.id.share_link_button).setOnClickListener(v -> shareInviteURL());
 
     setBackground(createBackground(getContext()));
     setClipToOutline(true);
@@ -194,21 +195,6 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     instructionView.setText(getResources().getString(instructionRes, name));
   }
 
-  public void showInviteLinkDialog() {
-    if (inviteUrl == null) return;
-
-    View view = View.inflate(getContext(), R.layout.dialog_share_invite_link, null);
-    ((TextView) view.findViewById(R.id.invite_link)).setText(inviteUrl);
-
-    new AlertDialog.Builder(getContext())
-        .setView(view)
-        .setNegativeButton(R.string.cancel, null)
-        .setNeutralButton(R.string.menu_copy_link_to_clipboard, (d, b) -> copyQrData())
-        .setPositiveButton(R.string.menu_share, (d, b) -> shareInviteURL())
-        .create()
-        .show();
-  }
-
   public void setHiddenHeight(int hiddenHeight) {
     NestedScrollView scrollView = findViewById(R.id.qr_show_scroll);
     View content = findViewById(R.id.qr_show_content);
@@ -241,14 +227,20 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
   }
 
   private void shareInviteURL() {
+    if (inviteUrl == null) return;
+
     try {
+      String hint = getResources().getString(R.string.share_invite_link_hint);
       Intent intent = new Intent(Intent.ACTION_SEND);
       intent.setType("text/plain");
       intent.putExtra(Intent.EXTRA_TEXT, inviteUrl);
-      getContext()
-          .startActivity(
-              Intent.createChooser(
-                  intent, getResources().getString(R.string.chat_share_with_title)));
+      Intent chooser =
+          Intent.createChooser(intent, getResources().getString(R.string.chat_share_with_title));
+      chooser.putExtra(Intent.EXTRA_METADATA_TEXT, hint); // subtitle, Android 14+
+      getContext().startActivity(chooser);
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        Toast.makeText(getContext(), hint, Toast.LENGTH_LONG).show();
+      }
     } catch (Exception e) {
       Log.e(TAG, "Failed to share invite URL", e);
     }
