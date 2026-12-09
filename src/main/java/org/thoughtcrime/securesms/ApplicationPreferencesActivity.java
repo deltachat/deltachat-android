@@ -22,8 +22,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -147,20 +145,13 @@ public class ApplicationPreferencesActivity extends PassphraseRequiredActionBarA
 
   public static class ApplicationPreferenceFragment extends CorrectedPreferenceFragment
       implements DcEventCenter.DcEventDelegate {
-    private ActivityResultLauncher<Intent> screenLockLauncher;
+    private ScreenLockUtil.AuthorizedRunner authorizedRunner;
 
     @Override
     public void onCreate(Bundle icicle) {
       super.onCreate(icicle);
 
-      screenLockLauncher =
-          registerForActivityResult(
-              new ActivityResultContracts.StartActivityForResult(),
-              result -> {
-                if (result.getResultCode() == RESULT_OK) {
-                  ((ApplicationPreferencesActivity) getActivity()).showBackupProvider();
-                }
-              });
+      authorizedRunner = new ScreenLockUtil.AuthorizedRunner(this, requireActivity());
 
       this.findPreference(PREFERENCE_CATEGORY_PROFILE)
           .setOnPreferenceClickListener(new ProfileClickListener());
@@ -279,24 +270,12 @@ public class ApplicationPreferencesActivity extends PassphraseRequiredActionBarA
             fragment = new ChatsPreferenceFragment();
             break;
           case PREFERENCE_CATEGORY_MULTIDEVICE:
-            if (!ScreenLockUtil.applyScreenLock(
-                getActivity(),
+            authorizedRunner.run(
                 getString(R.string.multidevice_title),
                 getString(R.string.multidevice_this_creates_a_qr_code)
                     + "\n\n"
                     + getString(R.string.enter_system_secret_to_continue),
-                screenLockLauncher)) {
-              new AlertDialog.Builder(getActivity())
-                  .setTitle(R.string.multidevice_title)
-                  .setMessage(R.string.multidevice_this_creates_a_qr_code)
-                  .setPositiveButton(
-                      R.string.perm_continue,
-                      (dialog, which) ->
-                          ((ApplicationPreferencesActivity) getActivity()).showBackupProvider())
-                  .setNegativeButton(R.string.cancel, null)
-                  .show();
-              ;
-            }
+                () -> ((ApplicationPreferencesActivity) requireActivity()).showBackupProvider());
             break;
           case PREFERENCE_CATEGORY_ADVANCED:
             fragment = new AdvancedPreferenceFragment();

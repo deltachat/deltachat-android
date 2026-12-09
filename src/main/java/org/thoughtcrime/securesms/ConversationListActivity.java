@@ -108,22 +108,8 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
   private ViewGroup fragmentContainer;
   private ViewGroup selfAvatarContainer;
 
-  /**
-   * used to store temporarily scanned QR to pass it back to QrCodeHandler when ScreenLockUtil is
-   * used
-   */
-  private String qrData = null;
-
-  private ActivityResultLauncher<Intent> relayLockLauncher;
+  private ScreenLockUtil.AuthorizedRunner authorizedRunner;
   private ActivityResultLauncher<Intent> qrScannerLauncher;
-
-  /**
-   * used to store temporarily profile ID to delete after authorization is granted via
-   * ScreenLockUtil
-   */
-  private int deleteProfileId = 0;
-
-  private ActivityResultLauncher<Intent> deleteProfileLockLauncher;
 
   @Override
   protected void onPreCreate() {
@@ -133,30 +119,7 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
 
   @Override
   protected void onCreate(Bundle icicle, boolean ready) {
-    relayLockLauncher =
-        registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-              if (result.getResultCode() == RESULT_OK) {
-                // QrCodeHandler requested user authorization before adding a relay
-                // and it was granted, so proceed to add the relay
-                if (qrData != null) {
-                  new QrCodeHandler(this).addRelay(qrData);
-                  qrData = null;
-                }
-              }
-            });
-    deleteProfileLockLauncher =
-        registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-              if (result.getResultCode() == RESULT_OK) {
-                if (deleteProfileId != 0) {
-                  deleteProfile(deleteProfileId);
-                  deleteProfileId = 0;
-                }
-              }
-            });
+    authorizedRunner = new ScreenLockUtil.AuthorizedRunner(this);
     qrScannerLauncher =
         registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -164,10 +127,10 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
               if (result.getResultCode() == RESULT_OK) {
                 IntentResult scanResult =
                     IntentIntegrator.parseActivityResult(result.getResultCode(), result.getData());
-                qrData = scanResult.getContents();
+                String qrData = scanResult.getContents();
                 new QrCodeHandler(this)
                     .handleQrData(
-                        qrData, SecurejoinSource.Scan, SecurejoinUiPath.QrIcon, relayLockLauncher);
+                        qrData, SecurejoinSource.Scan, SecurejoinUiPath.QrIcon, authorizedRunner);
               }
             });
 
@@ -605,10 +568,9 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
   }
 
   public void handleQrFromSearch(String rawQrString) {
-    qrData = rawQrString;
     new QrCodeHandler(this)
         .handleQrData(
-            rawQrString, SecurejoinSource.Scan, SecurejoinUiPath.QrIcon, relayLockLauncher);
+            rawQrString, SecurejoinSource.Scan, SecurejoinUiPath.QrIcon, authorizedRunner);
   }
 
   private void handleResetRelaying() {
@@ -730,16 +692,10 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
   }
 
   public void onDeleteProfile(int profileId) {
-    deleteProfileId = profileId;
-    boolean result =
-        ScreenLockUtil.applyScreenLock(
-            this,
-            getString(R.string.delete_account),
-            getString(R.string.enter_system_secret_to_continue),
-            deleteProfileLockLauncher);
-    if (!result) {
-      deleteProfile(profileId);
-    }
+    authorizedRunner.run(
+        getString(R.string.delete_account),
+        getString(R.string.enter_system_secret_to_continue),
+        () -> deleteProfile(profileId));
   }
 
   private void deleteProfile(int profileId) {
