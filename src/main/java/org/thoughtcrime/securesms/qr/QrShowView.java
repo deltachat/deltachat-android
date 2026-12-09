@@ -251,13 +251,9 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
   }
 
   public void withdrawQr() {
-    if (active) {
-      showWithdrawDialog(getContext(), chatId, this::requestClose);
-    }
-  }
+    if (!active) return;
 
-  public static void showWithdrawDialog(Context context, int chatId, Runnable onReset) {
-    DcContext dcContext = DcHelper.getContext(context);
+    Context context = getContext();
     String message;
 
     if (chatId == 0) {
@@ -278,9 +274,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
         R.string.reset,
         (dialog, which) -> {
           dcContext.setConfigFromQr(dcContext.getSecurejoinQr(chatId));
-          if (onReset != null) {
-            onReset.run();
-          }
+          requestClose();
         });
     builder.setNegativeButton(R.string.cancel, null);
 

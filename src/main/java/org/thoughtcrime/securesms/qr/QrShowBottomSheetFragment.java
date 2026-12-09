@@ -2,14 +2,17 @@ package org.thoughtcrime.securesms.qr;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import org.thoughtcrime.securesms.R;
+import org.thoughtcrime.securesms.util.Util;
 
 public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
 
@@ -52,6 +55,25 @@ public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
     QrShowView.setBrightness(requireDialog().getWindow());
     qrShowView.bind(chatId, this::dismiss);
     qrShowView.activate();
+    view.findViewById(R.id.menu_button).setOnClickListener(this::showMenu);
+  }
+
+  private void showMenu(View anchor) {
+    PopupMenu popup = new PopupMenu(anchor.getContext(), anchor);
+    Menu menu = popup.getMenu();
+    menu.add(Menu.NONE, R.id.copy, Menu.NONE, R.string.menu_copy_to_clipboard);
+    menu.add(Menu.NONE, R.id.withdraw, Menu.NONE, R.string.withdraw_qr_code);
+    Util.redMenuItem(menu, R.id.withdraw);
+    popup.setOnMenuItemClickListener(
+        item -> {
+          if (item.getItemId() == R.id.copy) {
+            qrShowView.copyQrData();
+          } else {
+            qrShowView.withdrawQr();
+          }
+          return true;
+        });
+    popup.show();
   }
 
   @Override
