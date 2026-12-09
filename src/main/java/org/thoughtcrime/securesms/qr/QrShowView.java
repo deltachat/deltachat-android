@@ -197,6 +197,8 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
   public void setHiddenHeight(int hiddenHeight) {
     NestedScrollView scrollView = findViewById(R.id.qr_show_scroll);
     View content = findViewById(R.id.qr_show_content);
+    View topSpace = findViewById(R.id.qr_show_top_space);
+    View bottomSpace = findViewById(R.id.qr_show_bottom_space);
 
     int navigationBottom = 0;
     WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(this);
@@ -213,7 +215,11 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
 
     int viewportHeight = scrollView.getHeight() - bottom;
     int availableWidth = content.getWidth() - content.getPaddingLeft() - content.getPaddingRight();
-    int nonQrHeight = content.getHeight() - qrImageView.getHeight();
+    int nonQrHeight =
+        content.getHeight()
+            - qrImageView.getHeight()
+            - topSpace.getHeight()
+            - bottomSpace.getHeight();
     int size =
         Math.max(ViewUtil.dpToPx(240), Math.min(availableWidth, viewportHeight - nonQrHeight));
 
