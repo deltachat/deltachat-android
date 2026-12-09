@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginLeft="28dp"
-    android:layout_marginRight="28dp"
+    android:layout_marginLeft="56dp"
+    android:layout_marginRight="56dp"
     android:layout_marginTop="16dp"
     android:layout_marginBottom="8dp"
     android:background="@drawable/conversation_item_card_background"
@@ -69,20 +69,34 @@
         tools:visibility="visible" />
 
     <TextView
-        android:id="@+id/body"
+        android:id="@+id/description"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:gravity="start"
+        android:textAlignment="viewStart"
+        android:maxLines="8"
+        android:ellipsize="end"
+        android:textSize="14sp"
+        android:textColor="?attr/conversation_list_item_contact_color"
+        android:visibility="gone"
+        tools:visibility="visible"
+        tools:text="Group description" />
+
+    <TextView
+        android:id="@+id/shared_chats"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         android:gravity="center"
-        android:maxLines="8"
-        android:ellipsize="end"
         android:textSize="14sp"
         android:textColor="?android:attr/textColorSecondary"
         android:visibility="gone"
-        tools:visibility="visible"
-        tools:text="@string/chat_card_group_explain" />
+        tools:visibility="visible" />
 
     <LinearLayout
         android:id="@+id/actions"

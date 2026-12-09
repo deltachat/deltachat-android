@@ -21,14 +21,17 @@ final class ConversationCard {
 
   static final boolean ONE_TO_ONE_FIRST_CONTACT_ONLY = false;
   static final boolean KEEP_NO_MESSAGE_TEXT = false;
+  static final boolean ACTIONS_NEW_CHAT_ONLY = true;
 
   private static final int FIRST_CONTACT_MAX_MSGS = 10;
+  private static final int NEW_CHAT_MAX_MSGS = 10;
   private static final int MAX_SHARED_CHAT_NAMES = 2;
 
   final @NonNull DcChat chat;
   final @Nullable DcContact contact;
   final @Nullable int[] members;
-  final @NonNull String body;
+  final @NonNull String description;
+  final @NonNull String sharedChats;
   final boolean showAddMembers;
   final boolean showSetDescription;
   final boolean showQrInvite;
@@ -37,14 +40,16 @@ final class ConversationCard {
       @NonNull DcChat chat,
       @Nullable DcContact contact,
       @Nullable int[] members,
-      @NonNull String body,
+      @NonNull String description,
+      @NonNull String sharedChats,
       boolean showAddMembers,
       boolean showSetDescription,
       boolean showQrInvite) {
     this.chat = chat;
     this.contact = contact;
     this.members = members;
-    this.body = body;
+    this.description = description;
+    this.sharedChats = sharedChats;
     this.showAddMembers = showAddMembers;
     this.showSetDescription = showSetDescription;
     this.showQrInvite = showQrInvite;
@@ -81,8 +86,12 @@ final class ConversationCard {
     return true;
   }
 
+  private static boolean isNewChat(@NonNull DcChat chat, int msgCount) {
+    return !ACTIONS_NEW_CHAT_ONLY || chat.isUnpromoted() || msgCount <= NEW_CHAT_MAX_MSGS;
+  }
+
   @WorkerThread
-  static @Nullable ConversationCard build(@NonNull Context context, int chatId) {
+  static @Nullable ConversationCard build(@NonNull Context context, int chatId, int msgCount) {
     DcContext dcContext = DcHelper.getContext(context);
     DcChat chat = dcContext.getChat(chatId);
     if (chat.getId() == 0) {
@@ -90,37 +99,32 @@ final class ConversationCard {
     }
     switch (chat.getType()) {
       case DcChat.DC_CHAT_TYPE_GROUP:
-        return buildGroup(context, dcContext, chat);
+        return buildGroup(context, dcContext, chat, msgCount);
       case DcChat.DC_CHAT_TYPE_SINGLE:
         return buildOneToOne(context, dcContext, chat);
       case DcChat.DC_CHAT_TYPE_OUT_BROADCAST:
       case DcChat.DC_CHAT_TYPE_IN_BROADCAST:
-        return buildChannel(context, dcContext, chat);
+        return buildChannel(context, dcContext, chat, msgCount);
       default:
         return null;
     }
   }
 
   private static ConversationCard buildGroup(
-      @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat) {
+      @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat, int msgCount) {
     int[] members = dcContext.getChatContacts(chat.getId());
-    boolean canManageMembers = chat.canSend() && chat.isEncrypted();
-
-    String explanation = "";
-    if (chat.isUnpromoted()) {
-      explanation = context.getString(R.string.chat_card_group_explain);
-    }
-
+    boolean showActions = chat.canSend() && chat.isEncrypted() && isNewChat(chat, msgCount);
     String description = loadDescription(context, dcContext, chat);
 
     return new ConversationCard(
         chat,
         null,
         members,
-        joinParagraphs(description, explanation),
-        canManageMembers,
-        canManageMembers && description.isEmpty(),
-        canManageMembers);
+        description,
+        "",
+        showActions,
+        showActions && description.isEmpty(),
+        showActions);
   }
 
   private static @Nullable ConversationCard buildOneToOne(
@@ -136,32 +140,28 @@ final class ConversationCard {
         chat,
         contact,
         null,
-        joinParagraphs(
-            status != null ? status : "",
-            loadSharedChats(context, dcContext, chat.getId(), contact.getId())),
+        status != null ? status.trim() : "",
+        loadSharedChats(context, dcContext, chat.getId(), contact.getId()),
         false,
         false,
         false);
   }
 
   private static ConversationCard buildChannel(
-      @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat) {
-    boolean isOwner = chat.isOutBroadcast() && chat.canSend();
+      @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat, int msgCount) {
+    boolean showActions = chat.isOutBroadcast() && chat.canSend() && isNewChat(chat, msgCount);
     int[] members = chat.isOutBroadcast() ? dcContext.getChatContacts(chat.getId()) : null;
     String description = loadDescription(context, dcContext, chat);
 
     return new ConversationCard(
-        chat, null, members, description, false, isOwner && description.isEmpty(), isOwner);
-  }
-
-  private static @NonNull String joinParagraphs(String... parts) {
-    List<String> nonEmpty = new ArrayList<>();
-    for (String part : parts) {
-      if (part != null && !part.trim().isEmpty()) {
-        nonEmpty.add(part.trim());
-      }
-    }
-    return TextUtils.join("\n\n", nonEmpty);
+        chat,
+        null,
+        members,
+        description,
+        "",
+        false,
+        showActions && description.isEmpty(),
+        showActions);
   }
 
   private static @NonNull String loadDescription(
@@ -193,7 +193,7 @@ final class ConversationCard {
     }
 
     if (total == 0) {
-      return "";
+      return context.getString(R.string.chat_card_no_shared_chats);
     }
     String joined = TextUtils.join(", ", names);
     int more = total - names.size();

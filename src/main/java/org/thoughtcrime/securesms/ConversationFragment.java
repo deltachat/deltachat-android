@@ -874,7 +874,7 @@ public class ConversationFragment extends MessageSelectorFragment
     if (!show) {
       cardAdapter.clear();
     } else if (contentMayHaveChanged || !cardAdapter.hasCard()) {
-      cardAdapter.load((int) chatId);
+      cardAdapter.load((int) chatId, msgIds.length);
     }
     return show;
   }
@@ -899,6 +899,7 @@ public class ConversationFragment extends MessageSelectorFragment
   public void onSetDescriptionClicked() {
     Intent intent = new Intent(getContext(), GroupCreateActivity.class);
     intent.putExtra(GroupCreateActivity.EDIT_GROUP_CHAT_ID, (int) chatId);
+    intent.putExtra(GroupCreateActivity.FOCUS_DESCRIPTION_EXTRA, true);
     startActivity(intent);
   }
 

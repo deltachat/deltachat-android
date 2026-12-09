@@ -44,12 +44,12 @@ public class ConversationCardAdapter
     return card != null;
   }
 
-  public void load(int chatId) {
+  public void load(int chatId, int msgCount) {
     final int generation = ++loadGeneration;
     final Context appContext = context.getApplicationContext();
     Util.runOnAnyBackgroundThread(
         () -> {
-          ConversationCard newCard = ConversationCard.build(appContext, chatId);
+          ConversationCard newCard = ConversationCard.build(appContext, chatId, msgCount);
           Util.runOnMain(
               () -> {
                 if (generation == loadGeneration) {
@@ -108,19 +108,21 @@ public class ConversationCardAdapter
 
   static class CardViewHolder extends RecyclerView.ViewHolder {
     private final ProfileAvatarItem header;
-    private final TextView body;
+    private final View setDescription;
+    private final TextView description;
+    private final TextView sharedChats;
     private final View actions;
     private final View addMembers;
-    private final View setDescription;
     private final View qrInvite;
 
     CardViewHolder(@NonNull View itemView) {
       super(itemView);
       header = itemView.findViewById(R.id.header);
-      body = itemView.findViewById(R.id.body);
+      setDescription = itemView.findViewById(R.id.set_description);
+      description = itemView.findViewById(R.id.description);
+      sharedChats = itemView.findViewById(R.id.shared_chats);
       actions = itemView.findViewById(R.id.actions);
       addMembers = itemView.findViewById(R.id.add_members);
-      setDescription = itemView.findViewById(R.id.set_description);
       qrInvite = itemView.findViewById(R.id.qr_invite);
     }
 
@@ -130,20 +132,15 @@ public class ConversationCardAdapter
         @NonNull Listener listener) {
       unbind(glideRequests);
       header.set(glideRequests, card.chat, card.contact, card.members);
-
       header.setAvatarClickListener(v -> listener.onProfileClicked());
 
-      if (card.body.isEmpty()) {
-        body.setVisibility(View.GONE);
-      } else {
-        body.setText(card.body);
-        body.setVisibility(View.VISIBLE);
-      }
+      setDescription.setVisibility(card.showSetDescription ? View.VISIBLE : View.GONE);
+      setDescription.setOnClickListener(v -> listener.onSetDescriptionClicked());
+      setTextOrHide(description, card.description);
+      setTextOrHide(sharedChats, card.sharedChats);
 
       addMembers.setVisibility(card.showAddMembers ? View.VISIBLE : View.GONE);
       addMembers.setOnClickListener(v -> listener.onAddMemberClicked());
-      setDescription.setVisibility(card.showSetDescription ? View.VISIBLE : View.GONE);
-      setDescription.setOnClickListener(v -> listener.onSetDescriptionClicked());
       qrInvite.setVisibility(card.showQrInvite ? View.VISIBLE : View.GONE);
       qrInvite.setOnClickListener(v -> listener.onQrInviteClicked());
 
@@ -153,6 +150,15 @@ public class ConversationCardAdapter
 
     void unbind(@NonNull GlideRequests glideRequests) {
       header.unbind(glideRequests);
+    }
+
+    private static void setTextOrHide(TextView view, String text) {
+      if (text.isEmpty()) {
+        view.setVisibility(View.GONE);
+      } else {
+        view.setText(text);
+        view.setVisibility(View.VISIBLE);
+      }
     }
   }
 }

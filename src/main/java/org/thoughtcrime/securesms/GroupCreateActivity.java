@@ -11,6 +11,7 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
@@ -51,6 +52,7 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
   public static final String CREATE_BROADCAST = "create_broadcast";
   public static final String UNENCRYPTED = "unencrypted";
   public static final String CLONE_CHAT_EXTRA = "clone_chat";
+  public static final String FOCUS_DESCRIPTION_EXTRA = "focus_description";
 
   private static final int PICK_CONTACT = 1;
   private static final int REQUEST_CODE_AVATAR = 2759;
@@ -191,6 +193,16 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
         chatDescription.setText(description);
       } catch (RpcException e) {
         Log.e(TAG, "RPC error", e);
+      }
+
+      if (getIntent().getBooleanExtra(FOCUS_DESCRIPTION_EXTRA, false)) {
+        chatDescription.requestFocus();
+        chatDescription.setSelection(chatDescription.length());
+        int adjustMode =
+            getWindow().getAttributes().softInputMode
+                & WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST;
+        getWindow()
+            .setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE | adjustMode);
       }
     }
   }
