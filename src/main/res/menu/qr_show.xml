@@ -10,6 +10,11 @@
         app:showAsAction="never" />
 
     <item
+        android:title="@string/menu_copy_to_clipboard"
+        android:id="@+id/copy"
+        app:showAsAction="never" />
+
+    <item
         android:title="@string/paste_from_clipboard"
         android:id="@+id/paste"
         app:showAsAction="never" />

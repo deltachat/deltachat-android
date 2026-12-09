@@ -1,8 +1,6 @@
 package org.thoughtcrime.securesms.qr;
 
-import android.content.res.ColorStateList;
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,10 +9,7 @@ import androidx.annotation.Nullable;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
-import com.google.android.material.shape.CornerFamily;
-import com.google.android.material.shape.MaterialShapeDrawable;
 import org.thoughtcrime.securesms.R;
-import org.thoughtcrime.securesms.util.ViewUtil;
 
 public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
 
@@ -108,24 +103,7 @@ public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
           });
     }
 
-    MaterialShapeDrawable shapeDrawable = new MaterialShapeDrawable();
-    shapeDrawable.setShapeAppearanceModel(
-        shapeDrawable.getShapeAppearanceModel().toBuilder()
-            .setTopLeftCorner(CornerFamily.ROUNDED, ViewUtil.dpToPx(18))
-            .setTopRightCorner(CornerFamily.ROUNDED, ViewUtil.dpToPx(18))
-            .build());
-
-    TypedValue typedValue = new TypedValue();
-    if (requireContext()
-        .getTheme()
-        .resolveAttribute(R.attr.dialog_background_color, typedValue, true)) {
-      shapeDrawable.setFillColor(ColorStateList.valueOf(typedValue.data));
-    } else {
-      shapeDrawable.setFillColor(
-          ColorStateList.valueOf(getResources().getColor(R.color.background_material_light)));
-    }
-
-    bottomSheet.setBackground(shapeDrawable);
+    bottomSheet.setBackground(QrShowView.createBackground(requireContext()));
     bottomSheet.setClipToOutline(true);
   }
 
