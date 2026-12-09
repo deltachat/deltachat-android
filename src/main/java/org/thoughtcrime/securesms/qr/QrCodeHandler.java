@@ -109,10 +109,6 @@ public class QrCodeHandler {
         builder.setPositiveButton(R.string.ok, null);
         break;
 
-      case DcContext.DC_QR_FPR_OK:
-        showFingerprintOrQrSuccess(builder, qrParsed, name);
-        break;
-
       default:
         return false;
     }
@@ -344,23 +340,6 @@ public class QrCodeHandler {
 
   private void showDoneToast() {
     Toast.makeText(activity, activity.getString(R.string.done), Toast.LENGTH_SHORT).show();
-  }
-
-  private void showFingerprintOrQrSuccess(
-      AlertDialog.Builder builder, DcLot qrParsed, String name) {
-    builder.setMessage(activity.getString(R.string.qrshow_x_verified, name));
-    builder.setPositiveButton(
-        R.string.start_chat,
-        (dialogInterface, i) -> {
-          int chatId = dcContext.createChatByContactId(qrParsed.getId());
-          Intent intent = new Intent(activity, ConversationActivity.class);
-          intent.putExtra(ConversationActivity.CHAT_ID_EXTRA, chatId);
-          if (qrParsed.getText1Meaning() == DcLot.DC_TEXT1_DRAFT) {
-            intent.putExtra(ConversationActivity.TEXT_EXTRA, qrParsed.getText1());
-          }
-          activity.startActivity(intent);
-        });
-    builder.setNegativeButton(android.R.string.cancel, null);
   }
 
   private void showVerifyContactOrGroup(

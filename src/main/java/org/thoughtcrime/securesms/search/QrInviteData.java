@@ -39,7 +39,6 @@ public class QrInviteData {
 
     switch (state) {
       case DcContext.DC_QR_ASK_VERIFYCONTACT:
-      case DcContext.DC_QR_FPR_OK:
         contactId = qrParsed.getId();
         DcContact contact = dcContext.getContact(contactId);
         title = contact.getDisplayName();
