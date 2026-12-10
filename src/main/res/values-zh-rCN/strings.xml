@@ -54,8 +54,10 @@
     <string name="mute">静音</string>
     <!-- Adjective "smth is muted". used to describe a muted or silenced chat, that e.g. does not make noise or cause notifications -->
     <string name="muted">已静音</string>
-    <string name="ephemeral_messages">消息定时销毁</string>
-    <string name="ephemeral_messages_hint">适用于此聊天的所有成员；他们仍然可以复制、保存和转发消息。</string>
+    <string name="ephemeral_messages">限时消息</string>
+    <string name="ephemeral_messages_hint">对聊天中的所有成员生效，但成员仍可复制、保存和转发消息。</string>
+    <!-- Apply setting as "Disappearing Messages" for everyone -->
+    <string name="set_for_everyone">为所有人设置</string>
     <string name="save">保存</string>
     <string name="chat">聊天</string>
     <string name="media">媒体</string>
@@ -65,7 +67,7 @@
     <string name="start_chat">开始聊天</string>
     <string name="show_full_message">显示完整消息…</string>
     <!-- Stay short here, say ~16 characters. The source string could also be "All Read", maybe that hint can make translations easier :) -->
-    <string name="mark_all_as_read">将所有标记为已读</string>
+    <string name="mark_all_as_read">全部标记为已读</string>
     <!-- Used as an menu entry or button -->
     <string name="mark_as_read">标记为已读</string>
     <!-- Used beside an icon with very few space. Shortest text for "Mark as being read". In english, this could be "Read" (past tense of "to read"), in german, this could be "Gelesen". -->
@@ -192,10 +194,10 @@
     <string name="gif">Gif</string>
     <!-- "Stickers" as known from other messengers; in some languages, the English "Sticker" is fine. -->
     <string name="sticker">贴纸</string>
-    <string name="add_to_sticker_collection">添加到贴纸收藏集</string>
-    <string name="ask_add_sticker_to_collection">将此贴纸添加到您的收藏集？</string>
+    <string name="add_to_sticker_collection">添加到贴纸收藏</string>
+    <string name="ask_add_sticker_to_collection">要收藏此贴纸吗？</string>
     <string name="ask_delete_sticker">删除此贴纸？</string>
-    <string name="sticker_picker_empty_hint">点按贴纸即可将其添加到此处。</string>
+    <string name="sticker_picker_empty_hint">点按贴纸即可添加到此处。</string>
     <string name="images">图片</string>
     <!-- a noun, used for "Music" and other "Audio" files -->
     <string name="audio">音频</string>
@@ -270,7 +272,7 @@
     <string name="orange">橙色</string>
     <string name="cyan">青色</string>
     <string name="purple">紫色</string>
-    <string name="magenta">紫红色</string>
+    <string name="magenta">品红色</string>
     <string name="white">白色</string>
 
     <!-- Used to display some progress in percent. Placeholder will be replaced by a number, resulting in eg. "50%", which may be translated to "50 %" in French or "%50" in Turkish.  -->
@@ -327,9 +329,12 @@
     <string name="menu_message_details">消息详情</string>
     <string name="menu_copy_to_clipboard">复制到剪贴板</string>
     <string name="share_invite_link">分享邀请链接</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">任何有此链接的人都可查看您的账号并开始与您聊天。请仅与您信任的人分享。</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">仅与您认识的人分享</string>
     <string name="invite_friends">邀请好友</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">在 Delta Chat 上联系我：\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">复制所选内容</string>
     <string name="menu_copy_link_to_clipboard">复制链接</string>
@@ -545,6 +550,20 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">锁定录音</string>
 
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">所有成员均可添加或移除他人。</string>
+    <string name="chat_card_channel_explain">通过发送邀请来添加成员。</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">没有共有聊天</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">你们都是“%1$s”的成员</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="other">你们都是“%1$s”和另外 %2$d 个聊天的成员</item>
+    </plurals>
+    <string name="chat_card_set_description">添加描述</string>
+    <string name="invite_via_link_or_qr_code">通过链接或二维码邀请</string>
+
     <!-- mailing lists -->
     <string name="mailing_list">邮件列表</string>
 
@@ -585,6 +604,7 @@
     <string name="please_enter_chat_name">请输入名称。</string>
     <string name="group_add_members">添加成员</string>
     <string name="group_self_not_in_group">为了执行此操作，您必须是群组成员。</string>
+    <!-- deprecated -->
     <string name="profile_encryption">加密</string>
     <string name="profile_shared_chats">共有聊天</string>
     <!-- Separator between the list of actual members and past members -->
@@ -780,8 +800,7 @@
     <string name="pref_outgoing_worse">质量较差，节省数据</string>
     <string name="pref_vibrate">振动</string>
     <string name="pref_screen_security">屏幕安全</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">请求系统在最近任务列表中和本应用内阻止截屏</string>
+    <string name="pref_screen_security_explain">阻止屏幕截图并防止常见的 AI 助手扫描您的消息</string>
     <string name="pref_screen_security_please_restart_hint">要应用屏幕安全设置，请重新启动本应用。</string>
     <string name="pref_notifications">通知</string>
     <string name="pref_mention_notifications">提及</string>
@@ -1032,7 +1051,8 @@
     <string name="qrshow_join_contact_title">邀请二维码</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">扫描即可与 %1$s 聊天</string>
-    <string name="qrshow_join_contact_no_connection_toast">没有互联网连接，无法进行二维码设置。</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">无法扫码？</string>
     <string name="set_name_and_avatar_explain">设置联系人可以识别的名称，您还可以设置头像。</string>
     <string name="please_enter_name">请输入名称。</string>
     <string name="qraccount_qr_code_cannot_be_used">扫描的二维码不能用于创建新账号。</string>
@@ -1117,6 +1137,8 @@
     <string name="global_menu_help_about_desktop">关于 Delta Chat</string>
     <string name="global_menu_file_open_desktop">打开 Delta Chat</string>
     <string name="global_menu_minimize_to_tray">最小化</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">移到后台</string>
     <string name="no_account_selected">选择账号或创建新账号</string>
     <string name="no_chat_selected_suggestion_desktop">选择聊天或创建新聊天</string>
     <string name="write_message_desktop">输入消息…</string>
@@ -1133,6 +1155,8 @@
     <string name="export_backup_desktop">导出备份</string>
     <string name="message_detail_sent_desktop">发送于</string>
     <string name="message_detail_received_desktop">接收于</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">上次更新</string>
     <string name="menu.view.developer.open.log.folder">打开日志文件夹</string>
     <string name="menu.view.developer.open.current.log.file">打开当前日志文件</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">在 Delta Chat 带 --minimized 参数启动时，无法禁用托盘图标。</string>
@@ -1215,8 +1239,8 @@
 
     <!-- device messages for updates -->
     <string name="update_2_6">猜猜更新了什么！\n\n🌐 更智能的消息路由: 有了多个中继，一个中继失灵不会阻止消息传递\n\n📞 通话不再是实验性功能\n\n📢 在频道内发送回应进行互动\n\n✍️ 新增聊天描述 \n\n👌 y已发送的图片看上去更锐利\n\n🔵 标记聊天为未读以免遗忘回复</string>
-    <string name="update_2_6_android_additions">🐇 加速播放和自动播放语音消息\n\n我们终于推出了基础的贴纸选择器！</string>
-    <string name="update_2_6_desktop_additions">🐇 加速播放和自动播放语音消息\n\n⏯️ 新的音频播放器\n\n✅ 多选消息进行转发和删除\n\n我们终于推出了基础的贴纸选择器！</string>
+    <string name="update_2_6_android_additions">🐇 语音消息支持倍速播放和自动播放\n\n基础版贴纸选择器终于来了！</string>
+    <string name="update_2_6_desktop_additions">🐇 语音消息支持倍速播放和自动播放\n\n⏯️ 全新音频播放器\n\n✅ 支持多选消息，批量转发或删除\n\n基础版贴纸选择器终于来了！</string>
     <string name="update_2_6_ios_additions">🎤 后台播放语音消息</string>
     <string name="update_2_6_end">如果可以，请捐款帮助我们保持独立并继续带来改进  ❤️ https://delta.chat/donate</string>
 

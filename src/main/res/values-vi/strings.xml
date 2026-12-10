@@ -372,6 +372,7 @@
     <string name="group_create_button">Tạo nhóm</string>
     <string name="group_add_members">Thêm thành viên</string>
     <string name="group_self_not_in_group">Bạn phải là thành viên của nhóm để thực hiện hành động này.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Mã hóa</string>
     <string name="profile_shared_chats">Cuộc trò chuyện được chia sẻ</string>
     <!-- deprecated, use string "contact" -->
@@ -489,8 +490,6 @@
     <string name="pref_outgoing_worse">Chất lượng kém hơn, kích thước nhỏ</string>
     <string name="pref_vibrate">Rung</string>
     <string name="pref_screen_security">Bảo mật màn hình</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Yêu cầu chặn ảnh chụp màn hình trong danh sách gần đây và bên trong ứng dụng</string>
     <string name="pref_screen_security_please_restart_hint">Để áp dụng cài đặt bảo mật màn hình, vui lòng khởi động lại ứng dụng.</string>
     <string name="pref_notifications">Thông báo</string>
     <string name="pref_notifications_show">Hiển thị</string>
@@ -679,7 +678,6 @@
     <string name="qrshow_join_contact_title">Mã mời QR</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Quét để trò chuyện với %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Không có kết nối internet, không thể thực hiện thiết lập mã QR.</string>
     <string name="qraccount_qr_code_cannot_be_used">Mã QR được quét không thể được sử dụng để thiết lập tài khoản mới.</string>
     <!-- first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter. -->
     <string name="secure_join_started">%1$s đã mời bạn tham gia nhóm này.\n\nĐang chờ thiết bị của %2$s trả lời…</string>

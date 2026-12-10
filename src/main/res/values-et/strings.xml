@@ -198,7 +198,7 @@
         <item quantity="other">Valitud: %d</item>
     </plurals>
     <string name="selected">Valitud</string>
-    <string name="self">Mina</string>
+    <string name="self">Sina</string>
     <string name="draft">Kavand</string>
     <string name="image">Polt</string>
     <!-- Used in summaries as "Draft: Reply", similar as "Draft: Image". Use a noun here, not a verb (not: "to reply") -->
@@ -342,9 +342,12 @@
     <string name="menu_message_details">Sõnumi teave</string>
     <string name="menu_copy_to_clipboard">Kopeeri lõikelauale.</string>
     <string name="share_invite_link">Jaga kutselinki</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Kellel iganes on see link, saab vaadata sinu profiili ja alustada sinuga vestlust. Jaga seda nendega, keda sa tõeliselt usaldad.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Jag vaid inimestega, keda sa tead</string>
     <string name="invite_friends">Kutsu sõptu</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Suhtle minuga Delta Chati abil:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopeeri valik</string>
     <string name="menu_copy_link_to_clipboard">Kopeeri link</string>
@@ -568,6 +571,21 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Jätka salvestamist</string>
 
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Kõik liikmed saavad lisada ja eemaldada teisi liikmeid.</string>
+    <string name="chat_card_channel_explain">Uue liikme lisamiseks saada talle kutse.</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Pole ühiseid vestlusi</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Te olete mõlemad „%1$s“ grupi liikmed</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Te olete mõlemad „%1$s“ grupi ja veel %2$d muu vestluse liikmed</item>
+        <item quantity="other">Te olete mõlemad „%1$s“ grupi ja veel %2$d muu vestluse liikmed</item>
+    </plurals>
+    <string name="chat_card_set_description">Lisa kirjeldus</string>
+    <string name="invite_via_link_or_qr_code">Saada kutse lingina või QR-koodina</string>
+
     <!-- mailing lists -->
     <string name="mailing_list">Postiloend</string>
 
@@ -608,6 +626,7 @@
     <string name="please_enter_chat_name">Palun sisesta nimi</string>
     <string name="group_add_members">Lisa liikmeid</string>
     <string name="group_self_not_in_group">Selle tegevuse jaoks pead olemagrupi liige.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Krüptimine</string>
     <string name="profile_shared_chats">Ühised vestlused</string>
     <!-- Separator between the list of actual members and past members -->
@@ -803,8 +822,7 @@
     <string name="pref_outgoing_worse">Kõige kehvem kvaliteet, aga väikseim maht</string>
     <string name="pref_vibrate">Väristamine</string>
     <string name="pref_screen_security">Ekraani turvalisus</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Palu, et operatsioonisüsteem keelaks ekraanitõmmiste tegemise hiljutiste sõnumite loendis ja rakenduse sees, kuid palun arvesta, et see ei pruugi olla alati tagatud</string>
+    <string name="pref_screen_security_explain">Blokeeri ekraanitõmmiste tegemine ja takista tavalistel tehisaru abilistel sõnumite lugemine/skaneerimine</string>
     <string name="pref_screen_security_please_restart_hint">Ekraaniturvalisusega seotud seadistuste kasutamisele võtmiseks palun käivita rakendus uuesti.</string>
     <string name="pref_notifications">Teavitused</string>
     <string name="pref_mention_notifications">Mainimised</string>
@@ -1055,7 +1073,8 @@
     <string name="qrshow_join_contact_title">Kutse QR-koodina</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Skaneeri vestlemaks kasutajaga „%1$s“</string>
-    <string name="qrshow_join_contact_no_connection_toast">Internetiühendus puudub ja QR-koodil põhinevat seadistamist kasutada ei saa.</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">Kas koodi skaneerimine ei õnnestu?</string>
     <string name="set_name_and_avatar_explain">Vali nimi, mida sinu kontaktid ära tunnevad. Saad ka lisada profiili tunnuspildi.</string>
     <string name="please_enter_name">Palun sisesta nimi.</string>
     <string name="qraccount_qr_code_cannot_be_used">Selle skaneeritud QR-koodi abil ei saa uut profiili kasutusele võtta.</string>
@@ -1140,6 +1159,8 @@
     <string name="global_menu_help_about_desktop">Rakenduse teave: Delta Chat</string>
     <string name="global_menu_file_open_desktop">Ava Delta Chat</string>
     <string name="global_menu_minimize_to_tray">Minimeeri</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Tõsta taustale</string>
     <string name="no_account_selected">Vali olemasolev profiil või loo uus profiil</string>
     <string name="no_chat_selected_suggestion_desktop">Vali olemasolev vestlus või liitu uuega</string>
     <string name="write_message_desktop">Koosta sõnum</string>
@@ -1156,6 +1177,8 @@
     <string name="export_backup_desktop">Ekspordi varukoopia</string>
     <string name="message_detail_sent_desktop">saadetud</string>
     <string name="message_detail_received_desktop">vastuvõetud</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Viimati uuendatud</string>
     <string name="menu.view.developer.open.log.folder">Ava logifailide kaust</string>
     <string name="menu.view.developer.open.current.log.file">Ava praegune logifail</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Kuna Delta Chat juba käivitati --minimized argumendiga, siis süsteemisalve ikooni ei saa välja lülitada.</string>
