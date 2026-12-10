@@ -170,6 +170,7 @@
     <!-- create/edit groups, contact/group profile -->
     <string name="group_name">குழுவின் பெயர்</string>
     <string name="group_add_members">உறுப்பினர்களை சேர்க்க</string>
+    <!-- deprecated -->
     <string name="profile_encryption">மறைகுறியாக்கம்</string>
     <!-- deprecated, use string "contact" -->
     <string name="tab_contact">தொடர்பு</string>
@@ -188,8 +189,6 @@
     <string name="pref_enter_sends">\"enter\" மூலம் அனுப்பவும்</string>
     <string name="pref_vibrate">அதிர்வு உண்டாக்கு</string>
     <string name="pref_screen_security">திரை பாதுகாப்பு</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">அண்மை பட்டியல் மற்றும் மென்பொருளுக்கு உள்ளே திரையை படம் எடுப்பதை தடுக்கவும்</string>
     <string name="pref_notifications">அறிவிப்புகள்</string>
     <string name="pref_notifications_show">காட்டு</string>
     <string name="pref_notifications_priority">முன்னுரிமை</string>

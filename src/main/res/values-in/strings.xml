@@ -326,6 +326,7 @@
     <string name="group_create_button">Buat grup</string>
     <string name="group_add_members">Tambah anggota</string>
     <string name="group_self_not_in_group">Anda harus menjadi anggota grup untuk melakukan tindakan ini.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Enkripsi</string>
     <string name="profile_shared_chats">Obrolan terbagi</string>
     <!-- deprecated, use string "contact" -->
@@ -387,8 +388,6 @@
     <string name="pref_outgoing_worse">Kualitas rendah, ukuran kecil</string>
     <string name="pref_vibrate">Bergetar</string>
     <string name="pref_screen_security">Keamanan layar</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Permintaan untuk memblok screenshot di daftar terbaru dan di dalam aplikasi</string>
     <string name="pref_screen_security_please_restart_hint">Untuk menjalankan fungsi keamanan layar mohon aplikasi dibuka ulang.</string>
     <string name="pref_notifications">Notifikasi</string>
     <string name="pref_notifications_show">Menunjukkan</string>
@@ -494,7 +493,6 @@
     <string name="qrshow_join_contact_title">Kode undangan QR</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Pindai ini untuk mengatur kontak dengan%1$s.</string>
-    <string name="qrshow_join_contact_no_connection_toast">Tidak ada koneksi internet, tidak bisa menjalankan kode pengaturan QR.</string>
     <string name="qraccount_qr_code_cannot_be_used">Kode QR yang dipindai tidak dapat digunakan untuk mengatur akun baru.</string>
     <string name="contact_verified">%1$sdiverifikasi.</string>
     <!-- notifications -->

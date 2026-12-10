@@ -384,6 +384,7 @@
     <string name="group_create_button">Създаване на група</string>
     <string name="group_add_members">Добавяне на членове</string>
     <string name="group_self_not_in_group">Трябва да сте член на групата, за да изпълните това действие.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Криптиране</string>
     <string name="profile_shared_chats">Споделени чатове</string>
     <!-- deprecated, use string "contact" -->
@@ -469,7 +470,6 @@
     <string name="instant_onboarding_confirm_group">Искате ли да създадете нов профил и да се присъедините към чат групата \"%1$s\"?</string>
 
     <string name="welcome_chat_over_email">Защитен децентрализиран чат</string>
-    <string name="scan_invitation_code">Сканиране на код за покана</string>
     <string name="login_inbox">Входящи</string>
     <string name="login_imap_login"> Име за влизане на IMAP</string>
     <string name="login_imap_server">IMAP сървър</string>
@@ -525,8 +525,6 @@
     <string name="pref_outgoing_worse">По-ниско качество, малък размер</string>
     <string name="pref_vibrate">Вибриране</string>
     <string name="pref_screen_security">Сигурност на екрана</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Да се изиска да бъдат блокирани екранните снимки в списъка със скорошни приложения и вътре в приложението</string>
     <string name="pref_screen_security_please_restart_hint">За да приложите настройката за сигурност на екрана, моля рестартирайте приложението.</string>
     <string name="pref_notifications">Уведомления</string>
     <string name="pref_notifications_show">Показване</string>
@@ -727,7 +725,6 @@
     <string name="qrshow_join_contact_title">QR код за покана</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Сканирайте, за да чатите с %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Няма връзка към Интернет, не може да бъде извършена настройка чрез QR код.</string>
     <string name="set_name_and_avatar_explain">Задайте име, което Вашите контакти ще разпознават. Можете също да установите изображение за профил.</string>
     <string name="please_enter_name">Моля, въведете име.</string>
     <string name="qraccount_qr_code_cannot_be_used">Не може да бъде създаден нов акаунт със сканирания QR код.</string>
