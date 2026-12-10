@@ -56,6 +56,8 @@
     <string name="muted">Isilarazia</string>
     <string name="ephemeral_messages">Mezuen desagerpena</string>
     <string name="ephemeral_messages_hint">Txat honetako kide guztiei aplikatzen zaie; mezuak kopiatu, gorde eta birbidali ahal izango dituzte oraindik ere.</string>
+    <!-- Apply setting as "Disappearing Messages" for everyone -->
+    <string name="set_for_everyone">Guztientzat ezarrita</string>
     <string name="save">Gorde</string>
     <string name="chat">Txata</string>
     <string name="media">Multimedia</string>
@@ -340,9 +342,10 @@
     <string name="menu_message_details">Mezuaren xehetasunak</string>
     <string name="menu_copy_to_clipboard">Kopiatu arbelera</string>
     <string name="share_invite_link">Partekatu gonbidapen esteka</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Esteka hau duen edonork ikus dezake zure profila eta txat bat hasi zurekin. Partekatu konfiantzazko pertsonekin bakarrik.</string>
     <string name="invite_friends">Gonbidatu lagunak</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Jarri nirekin harremanetan Delta Chat bidez:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopiatu hautaketa</string>
     <string name="menu_copy_link_to_clipboard">Kopiatu esteka</string>
@@ -606,6 +609,7 @@
     <string name="please_enter_chat_name">Mesedez, sartu izen bat.</string>
     <string name="group_add_members">Gehitu kideak</string>
     <string name="group_self_not_in_group">Taldeko kidea izan behar zara ekintza hau burutzeko.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Zifratzea</string>
     <string name="profile_shared_chats">Partekatutako txatak</string>
     <!-- Separator between the list of actual members and past members -->
@@ -801,8 +805,6 @@
     <string name="pref_outgoing_worse">Kalitate txarragoa, tamaina txikia</string>
     <string name="pref_vibrate">Bibratu</string>
     <string name="pref_screen_security">Pantaila-segurtasuna</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Eskatu pantaila-argazkiak blokeatzea azkenen zerrendan eta aplikazio barruan.</string>
     <string name="pref_screen_security_please_restart_hint">Pantailaren segurtasun-ezarpenak aplikatzeko berrabiarazi aplikazioa.</string>
     <string name="pref_notifications">Jakinarazpenak</string>
     <string name="pref_mention_notifications">Aipamenak</string>
@@ -1053,7 +1055,6 @@
     <string name="qrshow_join_contact_title">QR gonbidapen-kodea</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Eskaneatu hau %1$s erabiltzailearen kontaktua ezartzeko</string>
-    <string name="qrshow_join_contact_no_connection_toast">Ez dago Internet konexiorik, ezin da QR kode bidezko ezarpena aplikatu</string>
     <string name="set_name_and_avatar_explain">Ezarri zure kontaktuak ezagutuko duten izen bat. Abatar bat ere ezar dezakezu.</string>
     <string name="please_enter_name">Mesedez, sartu izen bat.</string>
     <string name="qraccount_qr_code_cannot_be_used">Eskaneatutako QR kodea ezin da kontu berri bat ezartzeko erabili.</string>
@@ -1154,6 +1155,8 @@
     <string name="export_backup_desktop">Esportatu babeskopia</string>
     <string name="message_detail_sent_desktop">bidalita</string>
     <string name="message_detail_received_desktop">jasota</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Azken eguneratua</string>
     <string name="menu.view.developer.open.log.folder">Ireki egunkarien karpeta</string>
     <string name="menu.view.developer.open.current.log.file">Ireki uneko egunkari-fitxategia</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Erretiluko ikonoa ezin da desgaitu, Delta Chat --minimized aukerarekin abiarazi baita.</string>

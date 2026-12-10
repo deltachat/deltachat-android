@@ -293,9 +293,10 @@
     <string name="menu_message_details">Išsamesnė žinutės informacija</string>
     <string name="menu_copy_to_clipboard">Kopijuoti į iškarpinę</string>
     <string name="share_invite_link">Bendrinti pakvietimo nuorodą</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Kiekvienas, turintis šią nuorodą, gali peržiūrėti jūsų profilį ar pradėti su jumis pokalbį. Bendrinkite ją tik su žmonėmis, kuriais pasitikite.</string>
     <string name="invite_friends">Pakviesti draugus</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Susisiekite su manimi Delta Chat programoje:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopijuoti žymėjimą</string>
     <string name="menu_copy_link_to_clipboard">Kopijuoti nuorodą</string>
@@ -509,6 +510,7 @@
     <string name="please_enter_chat_name">Įrašykite pavadinimą.</string>
     <string name="group_add_members">Pridėti dalyvius</string>
     <string name="group_self_not_in_group">Norėdami atlikti šį veiksmą, privalote būti grupės dalyviu.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Šifravimas</string>
     <string name="profile_shared_chats">Bendrinami pokalbiai</string>
     <!-- Separator between the list of actual members and past members -->
@@ -688,8 +690,6 @@
     <string name="pref_outgoing_worse">Blogesnė kokybė, mažas dydis</string>
     <string name="pref_vibrate">Vibruoti</string>
     <string name="pref_screen_security">Ekrano saugumas</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Prašyti blokuoti ekrano kopijas paskiausiųjų sąraše ir programėlės viduje</string>
     <string name="pref_screen_security_please_restart_hint">Norėdami pritaikyti ekrano saugumo nustatymą, paleiskite programėlę iš naujo.</string>
     <string name="pref_notifications">Pranešimai</string>
     <string name="pref_mention_notifications">Paminėjimai</string>
@@ -902,7 +902,6 @@
     <string name="qrshow_join_contact_title">QR pakvietimo kodas</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Nuskenuokite norėdami pradėti pokalbį su %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Nėra interneto ryšio, nepavyksta atlikti QR kodo sąrankos.</string>
     <string name="set_name_and_avatar_explain">Nusistatykite vardą, kurį jūsų adresatai atpažins. Taip pat galite nusistatyti profilio nuotrauką.</string>
     <string name="please_enter_name">Įrašykite vardą.</string>
     <string name="qraccount_qr_code_cannot_be_used">Nuskenuotas QR kodas negali būti naudojamas naujos paskyros nustatymui.</string>

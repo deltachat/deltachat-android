@@ -342,9 +342,12 @@
     <string name="menu_message_details">Berichtinformatie</string>
     <string name="menu_copy_to_clipboard">Kopiëren naar klembord</string>
     <string name="share_invite_link">Uitnodigingslink versturen</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Iedereen die deze link ontvangt kan je profiel bekijken en een gesprek met je starten. Deel hem daarom alleen met mensen die je vertrouwt.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Alleen delen met personen die je kent</string>
     <string name="invite_friends">Vrienden uitnodigen</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Neem contact met me op via Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Selectie kopiëren</string>
     <string name="menu_copy_link_to_clipboard">Link kopiëren</string>
@@ -568,6 +571,21 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Opname vergrendelen</string>
 
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Alle deelnemers kunnen anderen toevoegen en verwijderen.</string>
+    <string name="chat_card_channel_explain">Voeg deelnemers toe door ze een uitnodiging te sturen.</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Er zijn geen gemeenschappelijke gesprekken</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Jullie nemen beiden deel aan ‘%1$s’</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Jullie nemen beiden deel aan ‘%1$s’ en %2$d ander gesprek</item>
+        <item quantity="other">Jullie nemen beiden deel aan ‘%1$s’ en %2$d andere gesprekken</item>
+    </plurals>
+    <string name="chat_card_set_description">Beschrijving toevoegen</string>
+    <string name="invite_via_link_or_qr_code">Uitnodigen met link of QR-code</string>
+
     <!-- mailing lists -->
     <string name="mailing_list">Mailinglijst</string>
 
@@ -608,6 +626,7 @@
     <string name="please_enter_chat_name">Voer een naam in.</string>
     <string name="group_add_members">Deelnemers toevoegen</string>
     <string name="group_self_not_in_group">Om deze actie uit te kunnen voeren moet je deelnemen aan de groep.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Versleuteling</string>
     <string name="profile_shared_chats">Gemeenschappelijke gesprekken</string>
     <!-- Separator between the list of actual members and past members -->
@@ -803,8 +822,7 @@
     <string name="pref_outgoing_worse">Lagere kwaliteit, kleinere bestanden</string>
     <string name="pref_vibrate">Trillen</string>
     <string name="pref_screen_security">Schermbeveiliging</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Geen schermfoto\'s tonen op de ‘recent’-lijst en binnen de app</string>
+    <string name="pref_screen_security_explain">Schermfoto\'s blokkeren en voorkomen dan AI-assistenten je berichten uitlezen</string>
     <string name="pref_screen_security_please_restart_hint">Herstart de app om de wijzigingen toe te passen.</string>
     <string name="pref_notifications">Meldingen</string>
     <string name="pref_mention_notifications">Vermeldingen</string>
@@ -1055,7 +1073,8 @@
     <string name="qrshow_join_contact_title">QR-uitnodigingscode</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Scan dit om een gesprek te beginnen met %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Geen internetverbinding; kan QR-codes niet instellen.</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">Lukt het niet om de code te scannen?</string>
     <string name="set_name_and_avatar_explain">Kies een naam die herkenbaar is voor je contactpersonen en, desgewenst, een profielfoto.</string>
     <string name="please_enter_name">Voer een naam in.</string>
     <string name="qraccount_qr_code_cannot_be_used">De gescande QR-code kan niet worden gebruikt om een nieuw account in te stellen.</string>
@@ -1140,6 +1159,8 @@
     <string name="global_menu_help_about_desktop">Over Delta Chat</string>
     <string name="global_menu_file_open_desktop">Delta Chat openen</string>
     <string name="global_menu_minimize_to_tray">Minimaliseren</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Op achtergrond draaien</string>
     <string name="no_account_selected">Kies een profiel of maak een nieuw profiel aan</string>
     <string name="no_chat_selected_suggestion_desktop">Kies een gesprek of begin een gesprek</string>
     <string name="write_message_desktop">Schrijf een bericht</string>
@@ -1156,6 +1177,8 @@
     <string name="export_backup_desktop">Reservekopie exporteren</string>
     <string name="message_detail_sent_desktop">Verstuurd</string>
     <string name="message_detail_received_desktop">Ontvangen</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Laatst bijgewerkt</string>
     <string name="menu.view.developer.open.log.folder">Map met logbestanden openen</string>
     <string name="menu.view.developer.open.current.log.file">Huidig logbestand openen</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Het systeemvakpictogram is uitgeschakeld omdat Delta Chat is gestart met de optie --minimized</string>

@@ -342,6 +342,7 @@
     <string name="group_create_button">그룹 만들기</string>
     <string name="group_add_members">대화상대 추가</string>
     <string name="group_self_not_in_group">실행을 위해선 그룹의 멤버가 되어야 합니다.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">암호화</string>
     <string name="profile_shared_chats">공유 채팅</string>
     <!-- deprecated, use string "contact" -->
@@ -432,8 +433,6 @@
     <string name="pref_outgoing_worse">저화질, 작은 크기</string>
     <string name="pref_vibrate">진동</string>
     <string name="pref_screen_security">화면 보안</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">최근 사용 목록/개요 및 앱 안에서 스크린샷 차단</string>
     <string name="pref_screen_security_please_restart_hint">화면 보안 설정을 적용하려면 앱을 다시 시작하십시오.</string>
     <string name="pref_notifications">알림</string>
     <string name="pref_notifications_show">보이기</string>
@@ -603,7 +602,6 @@
     <string name="qrshow_join_contact_title">QR 초대 코드</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">%1$s과 채팅을 하려면 스캔하시오</string>
-    <string name="qrshow_join_contact_no_connection_toast">인터넷에 연결되어 있지 않아 QR 코드 설정을 수행할 수 없습니다.</string>
     <string name="qraccount_qr_code_cannot_be_used">스캔한 QR 코드를 사용하여 새 계정을 설정할 수 없습니다.</string>
     <!-- first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter. -->
     <string name="secure_join_started">%1$s이 그룹에 가입하도록 초대했습니다.\n\n%2$s의 장치가 응답하기를 기다리는 중입니다...</string>

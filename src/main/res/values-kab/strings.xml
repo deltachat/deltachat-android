@@ -284,9 +284,10 @@
     <string name="menu_message_details">Talɣut n yizen</string>
     <string name="menu_copy_to_clipboard">Nɣel ɣer tecfawt</string>
     <string name="share_invite_link">Bḍu aseɣwen n tinnubga</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Yal yiwen s useɣwen-a yezmer ad iwali amaɣnu-ik·im daɣen ad yebdu adiwenni yid-k·m. Bḍu-t kan d wid i tettamneḍ.</string>
     <string name="invite_friends">Snubeg imeddukal</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Nermes-iyi-d deg Delta:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Nɣel afran</string>
     <string name="menu_copy_link_to_clipboard">Nɣel aseɣwen</string>
@@ -509,6 +510,7 @@
     <string name="group_create_button">Rnu agraw</string>
     <string name="group_add_members">Rnu imttekkiyen</string>
     <string name="group_self_not_in_group">Issefk ad tiliḍ d aɛeggal deg ugraw akken ad tgeḍ tigawt-a.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Awgelhen </string>
     <string name="profile_shared_chats">Idiwenniyen s wudem ucrik</string>
     <!-- Separator between the list of actual members and past members -->
@@ -687,8 +689,6 @@
     <string name="pref_outgoing_worse">Taɣara n diri, tiddi tameẓyant</string>
     <string name="pref_vibrate">Argagi</string>
     <string name="pref_screen_security">Taɣellist n ugdil</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Suter asewḥel n tuṭṭfiwin n ugdil deg tebdart tineggura akked daxel n usnas</string>
     <string name="pref_screen_security_please_restart_hint">Akken ad tesneseḍ tawila n tɣellist n ugdil, ales asenker n usnas. </string>
     <string name="pref_notifications">Ilɣa</string>
     <string name="pref_mention_notifications">Tibdarin</string>
@@ -928,7 +928,6 @@
     <string name="qrshow_join_contact_title">Tangalt QR n tinubga</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Ḍumm iwakken ad tmeslayeḍ d %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Ulac tuqqna internet, ur izmir ara ad isebded tangalt QR.</string>
     <string name="set_name_and_avatar_explain">Sbadu isem ara ɛeqlen inermisen-ik·im. Tzemreḍ daɣen ad tesbaduḍ tugna n umaɣnu.</string>
     <string name="please_enter_name">Ma ulac aɣilif, sekcem isem.</string>
     <string name="qraccount_qr_code_cannot_be_used">Tangalt QR tettwaḍummen ur tezmir ara ad tettwaseqdec i usebded n umaɣnu amaynut. </string>

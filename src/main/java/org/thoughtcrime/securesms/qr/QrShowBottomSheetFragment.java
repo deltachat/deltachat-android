@@ -1,20 +1,18 @@
 package org.thoughtcrime.securesms.qr;
 
-import android.content.res.ColorStateList;
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
-import com.google.android.material.shape.CornerFamily;
-import com.google.android.material.shape.MaterialShapeDrawable;
 import org.thoughtcrime.securesms.R;
-import org.thoughtcrime.securesms.util.ViewUtil;
+import org.thoughtcrime.securesms.util.Util;
 
 public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
 
@@ -57,6 +55,25 @@ public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
     QrShowView.setBrightness(requireDialog().getWindow());
     qrShowView.bind(chatId, this::dismiss);
     qrShowView.activate();
+    view.findViewById(R.id.menu_button).setOnClickListener(this::showMenu);
+  }
+
+  private void showMenu(View anchor) {
+    PopupMenu popup = new PopupMenu(anchor.getContext(), anchor);
+    Menu menu = popup.getMenu();
+    menu.add(Menu.NONE, R.id.copy, Menu.NONE, R.string.menu_copy_to_clipboard);
+    menu.add(Menu.NONE, R.id.withdraw, Menu.NONE, R.string.withdraw_qr_code);
+    Util.redMenuItem(menu, R.id.withdraw);
+    popup.setOnMenuItemClickListener(
+        item -> {
+          if (item.getItemId() == R.id.copy) {
+            qrShowView.copyQrData();
+          } else {
+            qrShowView.withdrawQr();
+          }
+          return true;
+        });
+    popup.show();
   }
 
   @Override
@@ -108,24 +125,7 @@ public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
           });
     }
 
-    MaterialShapeDrawable shapeDrawable = new MaterialShapeDrawable();
-    shapeDrawable.setShapeAppearanceModel(
-        shapeDrawable.getShapeAppearanceModel().toBuilder()
-            .setTopLeftCorner(CornerFamily.ROUNDED, ViewUtil.dpToPx(18))
-            .setTopRightCorner(CornerFamily.ROUNDED, ViewUtil.dpToPx(18))
-            .build());
-
-    TypedValue typedValue = new TypedValue();
-    if (requireContext()
-        .getTheme()
-        .resolveAttribute(R.attr.dialog_background_color, typedValue, true)) {
-      shapeDrawable.setFillColor(ColorStateList.valueOf(typedValue.data));
-    } else {
-      shapeDrawable.setFillColor(
-          ColorStateList.valueOf(getResources().getColor(R.color.background_material_light)));
-    }
-
-    bottomSheet.setBackground(shapeDrawable);
+    bottomSheet.setBackground(QrShowView.createBackground(requireContext()));
     bottomSheet.setClipToOutline(true);
   }
 

@@ -141,6 +141,7 @@
     <!-- create/edit groups, contact/group profile -->
     <string name="group_name">సమూహం పేరు</string>
     <string name="group_add_members">సభ్యుడిని జత చేయి</string>
+    <!-- deprecated -->
     <string name="profile_encryption">ఎన్క్రిప్షన్</string>
     <string name="profile_shared_chats">భాగస్వామ్య చాట్‌లు</string>
     <!-- deprecated, use string "contact" -->
@@ -157,8 +158,6 @@
     <string name="pref_enter_sends">\"ఎంటర్\" నొక్కితే పంపు</string>
     <string name="pref_vibrate">వైబ్రేషన్</string>
     <string name="pref_screen_security">స్క్రీన్ భద్రత</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">నిరోధించు స్క్రీన్షాట్లు లో ది ఇటీవలి జాబితా మరియు లోపల ది అనువర్తనం</string>
     <string name="pref_notifications">నోటిఫికేషన్లు</string>
     <string name="pref_notifications_show">కనబర్చు</string>
     <string name="pref_notifications_priority">ప్రాధాన్యత</string>

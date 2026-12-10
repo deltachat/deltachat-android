@@ -3,10 +3,11 @@ package org.thoughtcrime.securesms.qr;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
-import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,6 +33,7 @@ import com.google.android.material.shape.MaterialShapeDrawable;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
+import org.thoughtcrime.securesms.util.ThemeUtil;
 import org.thoughtcrime.securesms.util.Util;
 import org.thoughtcrime.securesms.util.ViewUtil;
 
@@ -73,10 +75,20 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     LayoutInflater.from(getContext()).inflate(R.layout.qr_show_view, this, true);
 
     qrImageView = findViewById(R.id.qrImage);
+    GradientDrawable qrShape = new GradientDrawable();
+    qrShape.setCornerRadius(ViewUtil.dpToPx(16));
+    qrImageView.setBackground(qrShape);
+    qrImageView.setClipToOutline(true);
     instructionView = findViewById(R.id.qr_show_instruction);
 
-    findViewById(R.id.share_link_button).setOnClickListener(v -> showInviteLinkDialog());
+    findViewById(R.id.share_link_button).setOnClickListener(v -> shareInviteURL());
 
+    setBackground(createBackground(getContext()));
+    setClipToOutline(true);
+    setElevation(ViewUtil.dpToPx(4));
+  }
+
+  public static MaterialShapeDrawable createBackground(@NonNull Context context) {
     MaterialShapeDrawable shapeDrawable = new MaterialShapeDrawable();
     shapeDrawable.setShapeAppearanceModel(
         shapeDrawable.getShapeAppearanceModel().toBuilder()
@@ -84,19 +96,10 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
             .setTopRightCorner(CornerFamily.ROUNDED, ViewUtil.dpToPx(18))
             .build());
 
-    TypedValue typedValue = new TypedValue();
-    if (getContext()
-        .getTheme()
-        .resolveAttribute(R.attr.dialog_background_color, typedValue, true)) {
-      shapeDrawable.setFillColor(ColorStateList.valueOf(typedValue.data));
-    } else {
-      shapeDrawable.setFillColor(
-          ColorStateList.valueOf(getResources().getColor(R.color.background_material_light)));
-    }
-
-    setBackground(shapeDrawable);
-    setClipToOutline(true);
-    setElevation(ViewUtil.dpToPx(4));
+    // in light mode, use a darker background so that the white QR code stands out
+    int bgColor = ThemeUtil.isDarkTheme(context) ? R.color.background_material_dark : R.color.gray5;
+    shapeDrawable.setFillColor(ColorStateList.valueOf(context.getResources().getColor(bgColor)));
+    return shapeDrawable;
   }
 
   public void bind(int chatId, @NonNull CloseListener closeListener) {
@@ -191,24 +194,11 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
     instructionView.setText(getResources().getString(instructionRes, name));
   }
 
-  public void showInviteLinkDialog() {
-    if (inviteUrl == null) return;
-
-    View view = View.inflate(getContext(), R.layout.dialog_share_invite_link, null);
-    ((TextView) view.findViewById(R.id.invite_link)).setText(inviteUrl);
-
-    new AlertDialog.Builder(getContext())
-        .setView(view)
-        .setNegativeButton(R.string.cancel, null)
-        .setNeutralButton(R.string.menu_copy_to_clipboard, (d, b) -> copyQrData())
-        .setPositiveButton(R.string.menu_share, (d, b) -> shareInviteURL())
-        .create()
-        .show();
-  }
-
   public void setHiddenHeight(int hiddenHeight) {
     NestedScrollView scrollView = findViewById(R.id.qr_show_scroll);
     View content = findViewById(R.id.qr_show_content);
+    View topSpace = findViewById(R.id.qr_show_top_space);
+    View bottomSpace = findViewById(R.id.qr_show_bottom_space);
 
     int navigationBottom = 0;
     WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(this);
@@ -225,44 +215,51 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
 
     int viewportHeight = scrollView.getHeight() - bottom;
     int availableWidth = content.getWidth() - content.getPaddingLeft() - content.getPaddingRight();
-    int nonQrHeight = content.getHeight() - qrImageView.getHeight();
+    int nonQrHeight =
+        content.getHeight()
+            - qrImageView.getHeight()
+            - topSpace.getHeight()
+            - bottomSpace.getHeight();
     int size =
         Math.max(ViewUtil.dpToPx(240), Math.min(availableWidth, viewportHeight - nonQrHeight));
 
     ViewGroup.LayoutParams params = qrImageView.getLayoutParams();
     if (params.height != size) {
+      params.width = size;
       params.height = size;
       qrImageView.setLayoutParams(params);
     }
   }
 
   private void shareInviteURL() {
+    if (inviteUrl == null) return;
+
     try {
+      String hint = getResources().getString(R.string.share_invite_link_hint);
       Intent intent = new Intent(Intent.ACTION_SEND);
       intent.setType("text/plain");
       intent.putExtra(Intent.EXTRA_TEXT, inviteUrl);
-      getContext()
-          .startActivity(
-              Intent.createChooser(
-                  intent, getResources().getString(R.string.chat_share_with_title)));
+      if (Build.VERSION.SDK_INT < 35) { // SDK 35 = Android 15
+        intent.putExtra(Intent.EXTRA_TITLE, hint); // hint above the shared text, Android 10-14
+      }
+      Intent chooser =
+          Intent.createChooser(intent, hint); // hint in title, Android 5-9, ignored later
+      chooser.putExtra(Intent.EXTRA_METADATA_TEXT, hint); // hint in subtitle, Android 15+
+      getContext().startActivity(chooser);
     } catch (Exception e) {
       Log.e(TAG, "Failed to share invite URL", e);
     }
   }
 
-  private void copyQrData() {
+  public void copyQrData() {
     Util.writeTextToClipboard(getContext(), inviteUrl);
     Toast.makeText(getContext(), R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show();
   }
 
   public void withdrawQr() {
-    if (active) {
-      showWithdrawDialog(getContext(), chatId, this::requestClose);
-    }
-  }
+    if (!active) return;
 
-  public static void showWithdrawDialog(Context context, int chatId, Runnable onReset) {
-    DcContext dcContext = DcHelper.getContext(context);
+    Context context = getContext();
     String message;
 
     if (chatId == 0) {
@@ -283,9 +280,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
         R.string.reset,
         (dialog, which) -> {
           dcContext.setConfigFromQr(dcContext.getSecurejoinQr(chatId));
-          if (onReset != null) {
-            onReset.run();
-          }
+          requestClose();
         });
     builder.setNegativeButton(R.string.cancel, null);
 
