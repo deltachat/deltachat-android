@@ -5,7 +5,8 @@
 * Enable screen security by default to protect against leaking messages to AI assistants
 * Scan and show QR codes on one screen; QR codes now open directly in profiles
 * Screen brightness goes to max on QR code screens for easier scans
-* Improve registration screen
+* Onboarding: Easier scanning of invitations; relay lists are no longer needed
+  as onboarding is decentralized by default now and relay invites are easy to scan
 * Improve display of mini-apps in pinned messages banner
 * Improve chat list appearance: remove list divider
 * Replace "Me" with "You" for self-contact in chat summary, media viewer, contact list, etc
