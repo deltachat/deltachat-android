@@ -11,6 +11,7 @@
 * Improve chat list appearance: remove list divider
 * Replace "Me" with "You" for self-contact in chat summary, media viewer, contact list, etc
 * Disable high-pitch "BEEP!!!" sound when scanning QR
+* Allow to click dcaccount:// and dclogin:// links in messages
 * Fix: avoid crashes for some notifications if the contact is unnamed
 * Fix: don't say "set for everyone" when changing disappearing messages timer in "Saved Messages" chat
 * Fix: don't show white splash screen in dark theme
