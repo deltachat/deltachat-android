@@ -7,7 +7,6 @@ public class DcChat {
   public static final int DC_CHAT_TYPE_UNDEFINED = 0;
   public static final int DC_CHAT_TYPE_SINGLE = 100;
   public static final int DC_CHAT_TYPE_GROUP = 120;
-  public static final int DC_CHAT_TYPE_MAILINGLIST = 140;
   public static final int DC_CHAT_TYPE_OUT_BROADCAST = 160;
   public static final int DC_CHAT_TYPE_IN_BROADCAST = 165;
 
@@ -45,8 +44,6 @@ public class DcChat {
   public native int getVisibility();
 
   public native String getName();
-
-  public native String getMailinglistAddr();
 
   public native String getProfileImage();
 
