@@ -13,8 +13,10 @@ public class Linkifier {
 
   private static final Pattern CMD_PATTERN =
       Pattern.compile("(?<=^|\\s)/[a-zA-Z][a-zA-Z@\\d_/.-]{0,254}");
+  private static final Pattern CUSTOM_PATTERN =
+      Pattern.compile("(?<=^|\\s)(openpgp4fpr|dclogin|dcaccount):\\S+", Pattern.CASE_INSENSITIVE);
   private static final Pattern PROXY_PATTERN =
-      Pattern.compile("(?<=^|\\s)(SOCKS5|socks5|ss|SS):[^ \\n]+");
+      Pattern.compile("(?<=^|\\s)(socks5|ss):\\S+", Pattern.CASE_INSENSITIVE);
   private static final Pattern PHONE_PATTERN =
       Pattern.compile( // sdd = space, dot, or dash
           "(?<=^|\\s|\\.|\\()" // no letter at start
@@ -107,6 +109,10 @@ public class Linkifier {
 
     if (Linkify.addLinks(messageBody, PROXY_PATTERN, null, null, null)) {
       // replace URLSpan so that it is not removed on the next addLinks() call
+      replaceURLSpan(messageBody, true, clickable);
+    }
+
+    if (Linkify.addLinks(messageBody, CUSTOM_PATTERN, null, null, null)) {
       replaceURLSpan(messageBody, true, clickable);
     }
 
