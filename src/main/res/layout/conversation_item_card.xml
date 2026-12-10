@@ -51,9 +51,23 @@
             android:fontFamily="sans-serif"
             android:textSize="14sp"
             android:textColor="?android:attr/textColorSecondary"
-            tools:text="3 members" />
+            tools:text="Group · 3 members" />
 
     </org.thoughtcrime.securesms.ProfileAvatarItem>
+
+    <TextView
+        android:id="@+id/shared_chats"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorSecondary"
+        android:visibility="gone"
+        tools:visibility="visible"
+        tools:text="@string/chat_card_no_shared_chats" />
 
     <TextView
         android:id="@+id/set_description"
@@ -86,7 +100,7 @@
         tools:text="Group description" />
 
     <TextView
-        android:id="@+id/shared_chats"
+        android:id="@+id/explanation"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -96,7 +110,8 @@
         android:textSize="14sp"
         android:textColor="?android:attr/textColorSecondary"
         android:visibility="gone"
-        tools:visibility="visible" />
+        tools:visibility="visible"
+        tools:text="@string/chat_card_group_explain" />
 
     <LinearLayout
         android:id="@+id/actions"
@@ -116,6 +131,7 @@
             android:layout_height="40dp"
             android:layout_marginTop="8dp"
             android:text="@string/group_add_members"
+            android:textAllCaps="false"
             android:visibility="gone"
             tools:visibility="visible" />
 
@@ -125,7 +141,8 @@
             android:layout_width="match_parent"
             android:layout_height="40dp"
             android:layout_marginTop="8dp"
-            android:text="@string/qrshow_title"
+            android:text="@string/invite_via_link_or_qr_code"
+            android:textAllCaps="false"
             android:visibility="gone"
             tools:visibility="visible" />
 

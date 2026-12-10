@@ -136,6 +136,8 @@ public class ConversationFragment extends MessageSelectorFragment
     eventCenter.addObserver(DcContext.DC_EVENT_MSG_FAILED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_CHAT_MODIFIED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_PINNED_MESSAGES_CHANGED, this);
+    eventCenter.addObserver(DcContext.DC_EVENT_CHAT_DELETED, this);
+    eventCenter.addObserver(DcContext.DC_EVENT_CONTACTS_CHANGED, this);
 
     pickContactLauncher =
         registerForActivityResult(
@@ -151,7 +153,7 @@ public class ConversationFragment extends MessageSelectorFragment
 
     markseenDebouncer = new Debouncer(800);
     reloadTimer = new Timer("reloadTimer", false);
-    reloadTimer.scheduleAtFixedRate(
+    reloadTimer.schedule(
         new TimerTask() {
           @Override
           public void run() {
@@ -340,6 +342,7 @@ public class ConversationFragment extends MessageSelectorFragment
 
     if (isPaused) {
       isPaused = false;
+      reloadCard(false);
       markseenDebouncer.publish(() -> manageMessageSeenState());
     }
   }
@@ -851,10 +854,8 @@ public class ConversationFragment extends MessageSelectorFragment
           .scrollToPositionWithOffset(newIndex, pixelOffset);
     }
 
-    boolean showCard =
-        updateCard(dcContext, msgs, wasFirstLoad || chatModified || msgs.length != prevMsgCount);
-    boolean hideNoMessageText = showCard && !ConversationCard.KEEP_NO_MESSAGE_TEXT;
-    if (!adapter.isActive() && !hideNoMessageText) {
+    boolean showCard = updateCard(wasFirstLoad || chatModified || msgs.length != prevMsgCount);
+    if (!adapter.isActive() && !showCard) {
       setNoMessageText();
       noMessageTextView.setVisibility(View.VISIBLE);
     } else {
@@ -866,17 +867,27 @@ public class ConversationFragment extends MessageSelectorFragment
     }
   }
 
-  private boolean updateCard(DcContext dcContext, int[] msgIds, boolean contentMayHaveChanged) {
+  private boolean updateCard(boolean contentMayChanged) {
     if (cardAdapter == null || messageAdapter == null) {
       return false;
     }
-    boolean show = ConversationCard.shouldShow(dcContext, messageAdapter.getChat(), msgIds);
+    boolean show = ConversationCard.shouldShow(messageAdapter.getChat());
     if (!show) {
       cardAdapter.clear();
-    } else if (contentMayHaveChanged || !cardAdapter.hasCard()) {
-      cardAdapter.load((int) chatId, msgIds.length);
+    } else if (contentMayChanged || !cardAdapter.hasCard()) {
+      cardAdapter.load((int) chatId);
     }
     return show;
+  }
+
+  private void reloadCard(boolean oneToOne) {
+    if (cardAdapter == null || messageAdapter == null || !cardAdapter.hasCard()) {
+      return;
+    }
+    if (oneToOne && messageAdapter.getChat().isMultiUser()) {
+      return;
+    }
+    cardAdapter.load((int) chatId);
   }
 
   @Override
@@ -1356,7 +1367,17 @@ public class ConversationFragment extends MessageSelectorFragment
         if (event.getData1Int() == chatId) {
           updateLocationButton();
           reloadList(true);
+        } else {
+          reloadCard(true);
         }
+        break;
+
+      case DcContext.DC_EVENT_CHAT_DELETED:
+        reloadCard(true);
+        break;
+
+      case DcContext.DC_EVENT_CONTACTS_CHANGED:
+        reloadCard(false);
         break;
 
       case DcContext.DC_EVENT_PINNED_MESSAGES_CHANGED:

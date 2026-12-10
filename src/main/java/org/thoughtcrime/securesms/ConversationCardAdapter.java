@@ -44,12 +44,12 @@ public class ConversationCardAdapter
     return card != null;
   }
 
-  public void load(int chatId, int msgCount) {
+  public void load(int chatId) {
     final int generation = ++loadGeneration;
     final Context appContext = context.getApplicationContext();
     Util.runOnAnyBackgroundThread(
         () -> {
-          ConversationCard newCard = ConversationCard.build(appContext, chatId, msgCount);
+          ConversationCard newCard = ConversationCard.build(appContext, chatId);
           Util.runOnMain(
               () -> {
                 if (generation == loadGeneration) {
@@ -108,9 +108,11 @@ public class ConversationCardAdapter
 
   static class CardViewHolder extends RecyclerView.ViewHolder {
     private final ProfileAvatarItem header;
+    private final TextView subtitle;
+    private final TextView sharedChats;
     private final View setDescription;
     private final TextView description;
-    private final TextView sharedChats;
+    private final TextView explanation;
     private final View actions;
     private final View addMembers;
     private final View qrInvite;
@@ -118,9 +120,11 @@ public class ConversationCardAdapter
     CardViewHolder(@NonNull View itemView) {
       super(itemView);
       header = itemView.findViewById(R.id.header);
+      subtitle = itemView.findViewById(R.id.subtitle);
       setDescription = itemView.findViewById(R.id.set_description);
       description = itemView.findViewById(R.id.description);
       sharedChats = itemView.findViewById(R.id.shared_chats);
+      explanation = itemView.findViewById(R.id.explanation);
       actions = itemView.findViewById(R.id.actions);
       addMembers = itemView.findViewById(R.id.add_members);
       qrInvite = itemView.findViewById(R.id.qr_invite);
@@ -133,11 +137,16 @@ public class ConversationCardAdapter
       unbind(glideRequests);
       header.set(glideRequests, card.chat, card.contact, card.members);
       header.setAvatarClickListener(v -> listener.onProfileClicked());
+      if (card.subtitle != null) {
+        subtitle.setText(card.subtitle);
+        subtitle.setVisibility(View.VISIBLE);
+      }
 
+      setTextOrHide(sharedChats, card.sharedChats);
       setDescription.setVisibility(card.showSetDescription ? View.VISIBLE : View.GONE);
       setDescription.setOnClickListener(v -> listener.onSetDescriptionClicked());
       setTextOrHide(description, card.description);
-      setTextOrHide(sharedChats, card.sharedChats);
+      setTextOrHide(explanation, card.explanation);
 
       addMembers.setVisibility(card.showAddMembers ? View.VISIBLE : View.GONE);
       addMembers.setOnClickListener(v -> listener.onAddMemberClicked());

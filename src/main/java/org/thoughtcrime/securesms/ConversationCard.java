@@ -1,7 +1,6 @@
 package org.thoughtcrime.securesms;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -12,26 +11,19 @@ import com.b44t.messenger.DcChat;
 import com.b44t.messenger.DcChatlist;
 import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
-import java.util.ArrayList;
-import java.util.List;
 import org.thoughtcrime.securesms.connect.DcHelper;
+import org.thoughtcrime.securesms.util.Util;
 
 final class ConversationCard {
   private static final String TAG = "ConversationCard";
 
-  static final boolean ONE_TO_ONE_FIRST_CONTACT_ONLY = false;
-  static final boolean KEEP_NO_MESSAGE_TEXT = false;
-  static final boolean ACTIONS_NEW_CHAT_ONLY = true;
-
-  private static final int FIRST_CONTACT_MAX_MSGS = 10;
-  private static final int NEW_CHAT_MAX_MSGS = 10;
-  private static final int MAX_SHARED_CHAT_NAMES = 2;
-
   final @NonNull DcChat chat;
   final @Nullable DcContact contact;
   final @Nullable int[] members;
+  final @Nullable String subtitle;
   final @NonNull String description;
   final @NonNull String sharedChats;
+  final @NonNull String explanation;
   final boolean showAddMembers;
   final boolean showSetDescription;
   final boolean showQrInvite;
@@ -40,58 +32,42 @@ final class ConversationCard {
       @NonNull DcChat chat,
       @Nullable DcContact contact,
       @Nullable int[] members,
+      @Nullable String subtitle,
       @NonNull String description,
       @NonNull String sharedChats,
+      @NonNull String explanation,
       boolean showAddMembers,
       boolean showSetDescription,
       boolean showQrInvite) {
     this.chat = chat;
     this.contact = contact;
     this.members = members;
+    this.subtitle = subtitle;
     this.description = description;
     this.sharedChats = sharedChats;
+    this.explanation = explanation;
     this.showAddMembers = showAddMembers;
     this.showSetDescription = showSetDescription;
     this.showQrInvite = showQrInvite;
   }
 
-  static boolean shouldShow(
-      @NonNull DcContext dcContext, @NonNull DcChat chat, @NonNull int[] msgIds) {
+  static boolean shouldShow(@NonNull DcChat chat) {
     if (!chat.isEncrypted() || chat.isSelfTalk() || chat.isDeviceTalk()) {
       return false;
     }
     switch (chat.getType()) {
+      case DcChat.DC_CHAT_TYPE_SINGLE:
       case DcChat.DC_CHAT_TYPE_GROUP:
       case DcChat.DC_CHAT_TYPE_OUT_BROADCAST:
       case DcChat.DC_CHAT_TYPE_IN_BROADCAST:
         return true;
-      case DcChat.DC_CHAT_TYPE_SINGLE:
-        return !ONE_TO_ONE_FIRST_CONTACT_ONLY
-            || chat.isContactRequest()
-            || hasOnlyInfoMessages(dcContext, msgIds);
       default:
         return false;
     }
   }
 
-  private static boolean hasOnlyInfoMessages(@NonNull DcContext dcContext, @NonNull int[] msgIds) {
-    if (msgIds.length > FIRST_CONTACT_MAX_MSGS) {
-      return false;
-    }
-    for (int msgId : msgIds) {
-      if (!dcContext.getMsg(msgId).isInfo()) {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  private static boolean isNewChat(@NonNull DcChat chat, int msgCount) {
-    return !ACTIONS_NEW_CHAT_ONLY || chat.isUnpromoted() || msgCount <= NEW_CHAT_MAX_MSGS;
-  }
-
   @WorkerThread
-  static @Nullable ConversationCard build(@NonNull Context context, int chatId, int msgCount) {
+  static @Nullable ConversationCard build(@NonNull Context context, int chatId) {
     DcContext dcContext = DcHelper.getContext(context);
     DcChat chat = dcContext.getChat(chatId);
     if (chat.getId() == 0) {
@@ -99,29 +75,40 @@ final class ConversationCard {
     }
     switch (chat.getType()) {
       case DcChat.DC_CHAT_TYPE_GROUP:
-        return buildGroup(context, dcContext, chat, msgCount);
+        return buildGroup(context, dcContext, chat);
       case DcChat.DC_CHAT_TYPE_SINGLE:
         return buildOneToOne(context, dcContext, chat);
       case DcChat.DC_CHAT_TYPE_OUT_BROADCAST:
       case DcChat.DC_CHAT_TYPE_IN_BROADCAST:
-        return buildChannel(context, dcContext, chat, msgCount);
+        return buildChannel(context, dcContext, chat);
       default:
         return null;
     }
   }
 
   private static ConversationCard buildGroup(
-      @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat, int msgCount) {
+      @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat) {
     int[] members = dcContext.getChatContacts(chat.getId());
-    boolean showActions = chat.canSend() && chat.isEncrypted() && isNewChat(chat, msgCount);
+    boolean showActions = chat.canSend() && chat.isEncrypted();
     String description = loadDescription(context, dcContext, chat);
+
+    String subtitle = context.getString(R.string.tab_group);
+    if (members.length > 1 || Util.contains(members, DcContact.DC_CONTACT_ID_SELF)) {
+      subtitle +=
+          " · "
+              + context
+                  .getResources()
+                  .getQuantityString(R.plurals.n_members, members.length, members.length);
+    }
 
     return new ConversationCard(
         chat,
         null,
         members,
+        subtitle,
         description,
         "",
+        context.getString(R.string.chat_card_group_explain),
         showActions,
         showActions && description.isEmpty(),
         showActions);
@@ -140,25 +127,41 @@ final class ConversationCard {
         chat,
         contact,
         null,
+        null,
         status != null ? status.trim() : "",
         loadSharedChats(context, dcContext, chat.getId(), contact.getId()),
+        "",
         false,
         false,
         false);
   }
 
   private static ConversationCard buildChannel(
-      @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat, int msgCount) {
-    boolean showActions = chat.isOutBroadcast() && chat.canSend() && isNewChat(chat, msgCount);
-    int[] members = chat.isOutBroadcast() ? dcContext.getChatContacts(chat.getId()) : null;
+      @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat) {
     String description = loadDescription(context, dcContext, chat);
+    String subtitle = context.getString(R.string.channel);
+
+    if (!chat.isOutBroadcast()) {
+      return new ConversationCard(
+          chat, null, null, subtitle, description, "", "", false, false, false);
+    }
+
+    int[] members = dcContext.getChatContacts(chat.getId());
+    boolean showActions = chat.canSend();
+    subtitle +=
+        " · "
+            + context
+                .getResources()
+                .getQuantityString(R.plurals.n_recipients, members.length, members.length);
 
     return new ConversationCard(
         chat,
         null,
         members,
+        subtitle,
         description,
         "",
+        context.getString(R.string.chat_card_channel_explain),
         false,
         showActions && description.isEmpty(),
         showActions);
@@ -179,29 +182,28 @@ final class ConversationCard {
   private static @NonNull String loadSharedChats(
       @NonNull Context context, @NonNull DcContext dcContext, int currentChatId, int contactId) {
     DcChatlist chatlist = dcContext.getChatlist(0, null, contactId);
-    List<String> names = new ArrayList<>();
+    String firstName = null;
     int total = 0;
     for (int i = 0; i < chatlist.getCnt(); i++) {
       int sharedChatId = chatlist.getChatId(i);
       if (sharedChatId == currentChatId) {
         continue;
       }
-      total++;
-      if (names.size() < MAX_SHARED_CHAT_NAMES) {
-        names.add(dcContext.getChat(sharedChatId).getName());
+      if (firstName == null) {
+        firstName = dcContext.getChat(sharedChatId).getName();
       }
+      total++;
     }
 
-    if (total == 0) {
+    if (firstName == null) {
       return context.getString(R.string.chat_card_no_shared_chats);
     }
-    String joined = TextUtils.join(", ", names);
-    int more = total - names.size();
+    int more = total - 1;
     if (more == 0) {
-      return context.getString(R.string.chat_card_shared_chats, joined);
+      return context.getString(R.string.chat_card_shared_chats, firstName);
     }
     return context
         .getResources()
-        .getQuantityString(R.plurals.chat_card_shared_chats_and_more, more, joined, more);
+        .getQuantityString(R.plurals.chat_card_shared_chats_and_more, more, firstName, more);
   }
 }
