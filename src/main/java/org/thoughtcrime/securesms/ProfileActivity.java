@@ -305,11 +305,13 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
     String title;
     Uri profileImageUri;
     boolean enlargeAvatar = true;
+    boolean canEdit = chatIsMultiUser;
     if (chatId != 0) {
       DcChat dcChat = dcContext.getChat(chatId);
       profileImagePath = dcChat.getProfileImage();
       title = dcChat.getName();
       enlargeAvatar = !dcChat.isSelfTalk() && !dcChat.isDeviceTalk();
+      canEdit = canEdit && dcChat.canSend();
     } else {
       DcContact dcContact = dcContext.getContact(contactId);
       profileImagePath = dcContact.getProfileImage();
@@ -325,9 +327,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
       Intent intent = new Intent(this, MediaPreviewActivity.class);
       intent.setDataAndType(profileImageUri, type);
       intent.putExtra(MediaPreviewActivity.ACTIVITY_TITLE_EXTRA, title);
-      intent.putExtra( // show edit-button, if the user is allowed to edit the name/avatar
-          MediaPreviewActivity.EDIT_AVATAR_CHAT_ID,
-          (chatIsMultiUser && !chatIsInBroadcast) ? chatId : 0);
+      intent.putExtra(MediaPreviewActivity.EDIT_AVATAR_CHAT_ID, canEdit ? chatId : 0);
       startActivity(intent);
     } else if (chatIsMultiUser) {
       onEditName();
