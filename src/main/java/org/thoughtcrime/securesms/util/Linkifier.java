@@ -14,8 +14,7 @@ public class Linkifier {
   private static final Pattern CMD_PATTERN =
       Pattern.compile("(?<=^|\\s)/[a-zA-Z][a-zA-Z@\\d_/.-]{0,254}");
   private static final Pattern CUSTOM_PATTERN =
-      Pattern.compile(
-          "(?<=^|\\s)(openpgp4fpr|dclogin|dcaccount):\\S+", Pattern.CASE_INSENSITIVE);
+      Pattern.compile("(?<=^|\\s)(openpgp4fpr|dclogin|dcaccount):\\S+", Pattern.CASE_INSENSITIVE);
   private static final Pattern PROXY_PATTERN =
       Pattern.compile("(?<=^|\\s)(socks5|ss):\\S+", Pattern.CASE_INSENSITIVE);
   private static final Pattern PHONE_PATTERN =
