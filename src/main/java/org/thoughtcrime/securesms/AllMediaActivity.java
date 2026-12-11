@@ -47,7 +47,6 @@ public class AllMediaActivity extends PassphraseRequiredActionBarActivity
 
   public static final String CHAT_ID_EXTRA = "chat_id";
   public static final String CONTACT_ID_EXTRA = "contact_id";
-  public static final String FORCE_GALLERY = "force_gallery";
 
   static class TabData {
     final int title;
@@ -143,9 +142,6 @@ public class AllMediaActivity extends PassphraseRequiredActionBarActivity
             this.viewPager,
             (tab, position) -> tab.setText(getString(tabs.get(position).title)))
         .attach();
-    if (getIntent().getBooleanExtra(FORCE_GALLERY, false)) {
-      this.viewPager.setCurrentItem(1, false);
-    }
 
     DcEventCenter eventCenter = DcHelper.getEventCenter(this);
     eventCenter.addObserver(DcContext.DC_EVENT_CHAT_MODIFIED, this);
