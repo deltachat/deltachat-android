@@ -201,8 +201,6 @@ public class DcContext {
 
   public native boolean deleteContact(int id);
 
-  public native int addAddressBook(String adrbook);
-
   public DcChatlist getChatlist(int listflags, String query, int queryId) {
     return new DcChatlist(getAccountId(), getChatlistCPtr(listflags, query, queryId));
   }
