@@ -1219,15 +1219,6 @@ JNIEXPORT jstring Java_com_b44t_messenger_DcChat_getName(JNIEnv *env, jobject ob
 }
 
 
-JNIEXPORT jstring Java_com_b44t_messenger_DcChat_getMailinglistAddr(JNIEnv *env, jobject obj)
-{
-    char* temp = dc_chat_get_mailinglist_addr(get_dc_chat(env, obj));
-        jstring ret = JSTRING_NEW(temp);
-    dc_str_unref(temp);
-    return ret;
-}
-
-
 JNIEXPORT jstring Java_com_b44t_messenger_DcChat_getProfileImage(JNIEnv *env, jobject obj)
 {
     char* temp = dc_chat_get_profile_image(get_dc_chat(env, obj));
@@ -1240,12 +1231,6 @@ JNIEXPORT jstring Java_com_b44t_messenger_DcChat_getProfileImage(JNIEnv *env, jo
 JNIEXPORT jint Java_com_b44t_messenger_DcChat_getColor(JNIEnv *env, jobject obj)
 {
     return dc_chat_get_color(get_dc_chat(env, obj));
-}
-
-
-JNIEXPORT jboolean Java_com_b44t_messenger_DcChat_isEncrypted(JNIEnv *env, jobject obj)
-{
-    return dc_chat_is_encrypted(get_dc_chat(env, obj))!=0;
 }
 
 
@@ -1516,12 +1501,6 @@ JNIEXPORT jstring Java_com_b44t_messenger_DcMsg_getOverrideSenderName(JNIEnv *en
         }
     dc_str_unref(temp);
     return ret; // null if there is no override-sender-name
-}
-
-
-JNIEXPORT jint Java_com_b44t_messenger_DcMsg_showPadlock(JNIEnv *env, jobject obj)
-{
-    return dc_msg_get_showpadlock(get_dc_msg(env, obj));
 }
 
 

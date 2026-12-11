@@ -30,7 +30,6 @@ public class DcMsg {
   public static final int DC_INFO_LOCATION_ONLY = 9;
   public static final int DC_INFO_EPHEMERAL_TIMER_CHANGED = 10;
   public static final int DC_INFO_PROTECTION_ENABLED = 11;
-  public static final int DC_INFO_INVALID_UNENCRYPTED_MAIL = 13;
   public static final int DC_INFO_WEBXDC_INFO_MESSAGE = 32;
   public static final int DC_INFO_CHAT_E2EE = 50;
   public static final int DC_INFO_CHAT_DESCRIPTION_CHANGED = 70;
@@ -150,8 +149,6 @@ public class DcMsg {
   }
 
   public native String getSummaryText(boolean addForwarded, boolean addTypeEmoji, int approxChars);
-
-  public native int showPadlock();
 
   public boolean hasFile() {
     String file = getFile();
@@ -279,10 +276,6 @@ public class DcMsg {
 
   public boolean isPreparing() {
     return getState() == DC_STATE_OUT_PREPARING;
-  }
-
-  public boolean isSecure() {
-    return showPadlock() != 0;
   }
 
   public boolean isPending() {

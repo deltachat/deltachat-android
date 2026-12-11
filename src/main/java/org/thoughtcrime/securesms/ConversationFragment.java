@@ -258,8 +258,6 @@ public class ConversationFragment extends MessageSelectorFragment {
       noMessageTextView.setText(R.string.saved_messages_explain);
     } else if (dcChat.isDeviceTalk()) {
       noMessageTextView.setText(R.string.device_talk_explain);
-    } else if (!dcChat.isEncrypted()) {
-      noMessageTextView.setText(R.string.chat_unencrypted_explanation);
     } else {
       String message = getString(R.string.chat_new_one_to_one_hint, dcChat.getName());
       noMessageTextView.setText(message);
@@ -475,8 +473,7 @@ public class ConversationFragment extends MessageSelectorFragment {
       menu.findItem(R.id.menu_context_share).setVisible(messageRecord.hasFile());
       boolean canReply = canReplyToMsg(messageRecord);
       menu.findItem(R.id.menu_context_reply).setVisible(chat.canSend() && canReply);
-      menu.findItem(R.id.menu_context_edit)
-          .setVisible(chat.isEncrypted() && chat.canSend() && canEditMsg(messageRecord));
+      menu.findItem(R.id.menu_context_edit).setVisible(chat.canSend() && canEditMsg(messageRecord));
       boolean showReplyPrivately = chat.isMultiUser() && !messageRecord.isOutgoing() && canReply;
       menu.findItem(R.id.menu_context_reply_privately).setVisible(showReplyPrivately);
       menu.findItem(R.id.menu_add_to_home_screen)
@@ -490,7 +487,7 @@ public class ConversationFragment extends MessageSelectorFragment {
       toggleSave.setTitle(saved ? R.string.unsave : R.string.save);
 
       MenuItem togglePin = menu.findItem(R.id.menu_toggle_pin);
-      togglePin.setVisible(chat.isEncrypted() && chat.canSend() && !messageRecord.isInfo());
+      togglePin.setVisible(chat.canSend() && !messageRecord.isInfo());
       togglePin.setTitle(messageRecord.isPinned() ? R.string.unpin : R.string.pin);
     }
 

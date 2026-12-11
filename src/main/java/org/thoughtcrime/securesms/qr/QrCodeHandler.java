@@ -10,7 +10,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import chat.delta.rpc.Rpc;
 import chat.delta.rpc.RpcException;
@@ -108,11 +107,6 @@ public class QrCodeHandler {
               dcContext.setConfigFromQr(rawString);
             });
         builder.setPositiveButton(R.string.ok, null);
-        break;
-
-      case DcContext.DC_QR_FPR_OK:
-      case DcContext.DC_QR_ADDR:
-        showFingerprintOrQrSuccess(builder, qrParsed, name);
         break;
 
       default:
@@ -346,34 +340,6 @@ public class QrCodeHandler {
 
   private void showDoneToast() {
     Toast.makeText(activity, activity.getString(R.string.done), Toast.LENGTH_SHORT).show();
-  }
-
-  private void showFingerprintOrQrSuccess(
-      AlertDialog.Builder builder, DcLot qrParsed, String name) {
-    if (qrParsed.getState() == DcContext.DC_QR_ADDR
-        && dcContext.getConfigInt(DcHelper.CONFIG_FORCE_ENCRYPTION) == 1) {
-      DcHelper.prepareInvalidUnencryptedDialog(activity, builder);
-      return;
-    }
-
-    @StringRes
-    int resId =
-        qrParsed.getState() == DcContext.DC_QR_ADDR
-            ? R.string.ask_start_chat_with
-            : R.string.qrshow_x_verified;
-    builder.setMessage(activity.getString(resId, name));
-    builder.setPositiveButton(
-        R.string.start_chat,
-        (dialogInterface, i) -> {
-          int chatId = dcContext.createChatByContactId(qrParsed.getId());
-          Intent intent = new Intent(activity, ConversationActivity.class);
-          intent.putExtra(ConversationActivity.CHAT_ID_EXTRA, chatId);
-          if (qrParsed.getText1Meaning() == DcLot.DC_TEXT1_DRAFT) {
-            intent.putExtra(ConversationActivity.TEXT_EXTRA, qrParsed.getText1());
-          }
-          activity.startActivity(intent);
-        });
-    builder.setNegativeButton(android.R.string.cancel, null);
   }
 
   private void showVerifyContactOrGroup(

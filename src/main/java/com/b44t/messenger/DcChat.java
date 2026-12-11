@@ -7,7 +7,6 @@ public class DcChat {
   public static final int DC_CHAT_TYPE_UNDEFINED = 0;
   public static final int DC_CHAT_TYPE_SINGLE = 100;
   public static final int DC_CHAT_TYPE_GROUP = 120;
-  public static final int DC_CHAT_TYPE_MAILINGLIST = 140;
   public static final int DC_CHAT_TYPE_OUT_BROADCAST = 160;
   public static final int DC_CHAT_TYPE_IN_BROADCAST = 165;
 
@@ -46,13 +45,9 @@ public class DcChat {
 
   public native String getName();
 
-  public native String getMailinglistAddr();
-
   public native String getProfileImage();
 
   public native int getColor();
-
-  public native boolean isEncrypted();
 
   public native boolean isUnpromoted();
 
@@ -79,14 +74,10 @@ public class DcChat {
     if (isInBroadcast()) {
       final int[] members = dcContext.getChatContacts(getId());
       return Util.contains(members, DcContact.DC_CONTACT_ID_SELF);
-    } else if (isMultiUser() && isEncrypted() && canSend() && !isOutBroadcast()) {
+    } else if (isMultiUser() && canSend() && !isOutBroadcast()) {
       return true;
     }
     return false;
-  }
-
-  public boolean isMailingList() {
-    return getType() == DC_CHAT_TYPE_MAILINGLIST;
   }
 
   public boolean isInBroadcast() {
