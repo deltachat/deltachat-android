@@ -997,15 +997,6 @@ JNIEXPORT jboolean Java_com_b44t_messenger_DcContext_receiveBackup(JNIEnv *env, 
 }
 
 
-JNIEXPORT jint Java_com_b44t_messenger_DcContext_addAddressBook(JNIEnv *env, jobject obj, jstring adrbook)
-{
-    CHAR_REF(adrbook);
-        int modify_count = dc_add_address_book(get_dc_context(env, obj), adrbookPtr);
-    CHAR_UNREF(adrbook);
-    return modify_count;
-}
-
-
 JNIEXPORT void Java_com_b44t_messenger_DcContext_sendLocationsToChat(JNIEnv *env, jobject obj, jint chat_id, jint seconds)
 {
     dc_send_locations_to_chat(get_dc_context(env, obj), chat_id, seconds);
