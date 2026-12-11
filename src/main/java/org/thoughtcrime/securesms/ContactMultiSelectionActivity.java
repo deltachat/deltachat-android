@@ -16,13 +16,16 @@
  */
 package org.thoughtcrime.securesms;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import com.b44t.messenger.DcContext;
 import java.util.ArrayList;
 import java.util.List;
+import org.thoughtcrime.securesms.util.Util;
 
 /**
  * Activity container for selecting a list of contacts.
@@ -33,6 +36,43 @@ public class ContactMultiSelectionActivity extends ContactSelectionActivity {
 
   public static final String CONTACTS_EXTRA = "contacts_extra";
   public static final String DESELECTED_CONTACTS_EXTRA = "deselected_contacts_extra";
+
+  public static Intent newAddMembersIntent(Context context, DcContext dcContext, int chatId) {
+    Intent intent = new Intent(context, ContactMultiSelectionActivity.class);
+    ArrayList<Integer> preselectedContacts = new ArrayList<>();
+    for (int memberId : dcContext.getChatContacts(chatId)) {
+      preselectedContacts.add(memberId);
+    }
+    intent.putExtra(ContactSelectionListFragment.PRESELECTED_CONTACTS, preselectedContacts);
+    return intent;
+  }
+
+  public static void applyMemberChanges(DcContext dcContext, int chatId, Intent data) {
+    List<Integer> selected = data.getIntegerArrayListExtra(CONTACTS_EXTRA);
+    List<Integer> deselected = data.getIntegerArrayListExtra(DESELECTED_CONTACTS_EXTRA);
+    Util.runOnAnyBackgroundThread(
+        () -> {
+          if (deselected != null) {
+            int[] members = dcContext.getChatContacts(chatId);
+            for (int contactId : deselected) {
+              for (int memberId : members) {
+                if (memberId == contactId) {
+                  dcContext.removeContactFromChat(chatId, memberId);
+                  break;
+                }
+              }
+            }
+          }
+
+          if (selected != null) {
+            for (Integer contactId : selected) {
+              if (contactId != null) {
+                dcContext.addContactToChat(chatId, contactId);
+              }
+            }
+          }
+        });
+  }
 
   @Override
   protected void onCreate(Bundle icicle, boolean ready) {

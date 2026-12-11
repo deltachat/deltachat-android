@@ -576,6 +576,8 @@
     <!-- For the "cards" shown atop of chats -->
     <string name="chat_card_group_explain">All members can add and remove others.</string>
     <string name="chat_card_channel_explain">Add members by sending them an invite.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
     <!-- For one-to-one chats, showing information about groups in common -->
     <string name="chat_card_no_shared_chats">No chats in common</string>
     <!-- The placeholder will be replaced by a group name -->

@@ -25,9 +25,7 @@ import com.b44t.messenger.DcChatlist;
 import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import com.b44t.messenger.DcEvent;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.mms.GlideApp;
@@ -70,35 +68,7 @@ public class ProfileFragment extends Fragment
                       + ", data="
                       + data);
               if (result.getResultCode() == Activity.RESULT_OK && data != null) {
-                List<Integer> selected =
-                    data.getIntegerArrayListExtra(ContactMultiSelectionActivity.CONTACTS_EXTRA);
-                List<Integer> deselected =
-                    data.getIntegerArrayListExtra(
-                        ContactMultiSelectionActivity.DESELECTED_CONTACTS_EXTRA);
-                Util.runOnAnyBackgroundThread(
-                    () -> {
-                      if (deselected != null) { // Remove members that were deselected
-                        Log.i(TAG, deselected.size() + " members removed");
-                        int[] members = dcContext.getChatContacts(chatId);
-                        for (int contactId : deselected) {
-                          for (int memberId : members) {
-                            if (memberId == contactId) {
-                              dcContext.removeContactFromChat(chatId, memberId);
-                              break;
-                            }
-                          }
-                        }
-                      }
-
-                      if (selected != null) { // Add new members
-                        Log.i(TAG, selected.size() + " members added");
-                        for (Integer contactId : selected) {
-                          if (contactId != null) {
-                            dcContext.addContactToChat(chatId, contactId);
-                          }
-                        }
-                      }
-                    });
+                ContactMultiSelectionActivity.applyMemberChanges(dcContext, chatId, data);
               }
             });
   }
@@ -245,14 +215,8 @@ public class ProfileFragment extends Fragment
   }
 
   public void onAddMember() {
-    DcChat dcChat = dcContext.getChat(chatId);
-    Intent intent = new Intent(getContext(), ContactMultiSelectionActivity.class);
-    ArrayList<Integer> preselectedContacts = new ArrayList<>();
-    for (int memberId : dcContext.getChatContacts(chatId)) {
-      preselectedContacts.add(memberId);
-    }
-    intent.putExtra(ContactSelectionListFragment.PRESELECTED_CONTACTS, preselectedContacts);
-    pickContactLauncher.launch(intent);
+    pickContactLauncher.launch(
+        ContactMultiSelectionActivity.newAddMembersIntent(requireContext(), dcContext, chatId));
   }
 
   public void onQrInvite() {
