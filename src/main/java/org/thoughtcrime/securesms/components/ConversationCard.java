@@ -1,4 +1,4 @@
-package org.thoughtcrime.securesms;
+package org.thoughtcrime.securesms.components;
 
 import android.content.Context;
 import android.util.Log;
@@ -11,22 +11,23 @@ import com.b44t.messenger.DcChat;
 import com.b44t.messenger.DcChatlist;
 import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
+import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.util.Util;
 
-final class ConversationCard {
+public final class ConversationCard {
   private static final String TAG = "ConversationCard";
 
-  final @NonNull DcChat chat;
-  final @Nullable DcContact contact;
-  final @Nullable int[] members;
-  final @Nullable String subtitle;
-  final @NonNull String description;
-  final @NonNull String sharedChats;
-  final @NonNull String explanation;
-  final boolean showAddMembers;
-  final boolean showSetDescription;
-  final boolean showQrInvite;
+  public final @NonNull DcChat chat;
+  public final @Nullable DcContact contact;
+  public final @Nullable int[] members;
+  public final @Nullable String subtitle;
+  public final @NonNull String description;
+  public final @NonNull String sharedChats;
+  public final @NonNull String explanation;
+  public final boolean showAddMembers;
+  public final boolean showSetDescription;
+  public final boolean showQrInvite;
 
   private ConversationCard(
       @NonNull DcChat chat,
@@ -51,8 +52,8 @@ final class ConversationCard {
     this.showQrInvite = showQrInvite;
   }
 
-  static boolean shouldShow(@NonNull DcChat chat) {
-    if (!chat.isEncrypted() || chat.isSelfTalk() || chat.isDeviceTalk()) {
+  public static boolean shouldShow(@NonNull DcChat chat) {
+    if (chat.isSelfTalk() || chat.isDeviceTalk()) {
       return false;
     }
     switch (chat.getType()) {
@@ -67,7 +68,7 @@ final class ConversationCard {
   }
 
   @WorkerThread
-  static @Nullable ConversationCard build(@NonNull Context context, int chatId) {
+  public static @Nullable ConversationCard build(@NonNull Context context, int chatId) {
     DcContext dcContext = DcHelper.getContext(context);
     DcChat chat = dcContext.getChat(chatId);
     if (chat.getId() == 0) {
@@ -89,16 +90,18 @@ final class ConversationCard {
   private static ConversationCard buildGroup(
       @NonNull Context context, @NonNull DcContext dcContext, @NonNull DcChat chat) {
     int[] members = dcContext.getChatContacts(chat.getId());
-    boolean showActions = chat.canSend() && chat.isEncrypted();
+    boolean showActions = chat.canSend();
     String description = loadDescription(context, dcContext, chat);
 
     String subtitle = context.getString(R.string.tab_group);
     if (members.length > 1 || Util.contains(members, DcContact.DC_CONTACT_ID_SELF)) {
-      subtitle +=
-          " · "
-              + context
+      subtitle =
+          context.getString(
+              R.string.chat_card_subtitle,
+              subtitle,
+              context
                   .getResources()
-                  .getQuantityString(R.plurals.n_members, members.length, members.length);
+                  .getQuantityString(R.plurals.n_members, members.length, members.length));
     }
 
     return new ConversationCard(
@@ -148,11 +151,13 @@ final class ConversationCard {
 
     int[] members = dcContext.getChatContacts(chat.getId());
     boolean showActions = chat.canSend();
-    subtitle +=
-        " · "
-            + context
+    subtitle =
+        context.getString(
+            R.string.chat_card_subtitle,
+            subtitle,
+            context
                 .getResources()
-                .getQuantityString(R.plurals.n_recipients, members.length, members.length);
+                .getQuantityString(R.plurals.n_recipients, members.length, members.length));
 
     return new ConversationCard(
         chat,

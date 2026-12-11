@@ -64,6 +64,7 @@ import java.util.Set;
 import java.util.Timer;
 import java.util.TimerTask;
 import org.thoughtcrime.securesms.ConversationAdapter.ItemClickListener;
+import org.thoughtcrime.securesms.components.ConversationCard;
 import org.thoughtcrime.securesms.components.PinnedMessagesBanner;
 import org.thoughtcrime.securesms.components.audioplay.AudioPlaybackViewModel;
 import org.thoughtcrime.securesms.components.reminder.DozeReminder;
@@ -114,7 +115,6 @@ public class ConversationFragment extends MessageSelectorFragment
   private @Nullable ConversationAdapter messageAdapter;
   private @Nullable ConversationCardAdapter cardAdapter;
   private ActivityResultLauncher<Intent> pickContactLauncher;
-  private int pickContactChatId;
   private ConversationScrollListener scrollListener;
 
   public boolean isPaused;
@@ -136,7 +136,6 @@ public class ConversationFragment extends MessageSelectorFragment
     eventCenter.addObserver(DcContext.DC_EVENT_MSG_FAILED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_CHAT_MODIFIED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_PINNED_MESSAGES_CHANGED, this);
-    eventCenter.addObserver(DcContext.DC_EVENT_CHAT_DELETED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_CONTACTS_CHANGED, this);
 
     pickContactLauncher =
@@ -147,7 +146,7 @@ public class ConversationFragment extends MessageSelectorFragment
                   && result.getData() != null
                   && getContext() != null) {
                 ContactMultiSelectionActivity.applyMemberChanges(
-                    DcHelper.getContext(getContext()), pickContactChatId, result.getData());
+                    DcHelper.getContext(getContext()), (int) chatId, result.getData());
               }
             });
 
@@ -342,7 +341,6 @@ public class ConversationFragment extends MessageSelectorFragment
 
     if (isPaused) {
       isPaused = false;
-      reloadCard(false);
       markseenDebouncer.publish(() -> manageMessageSeenState());
     }
   }
@@ -880,11 +878,8 @@ public class ConversationFragment extends MessageSelectorFragment
     return show;
   }
 
-  private void reloadCard(boolean oneToOne) {
+  private void reloadCard() {
     if (cardAdapter == null || messageAdapter == null || !cardAdapter.hasCard()) {
-      return;
-    }
-    if (oneToOne && messageAdapter.getChat().isMultiUser()) {
       return;
     }
     cardAdapter.load((int) chatId);
@@ -894,7 +889,6 @@ public class ConversationFragment extends MessageSelectorFragment
   public void onAddMemberClicked() {
     Context context = getContext();
     if (context == null) return;
-    pickContactChatId = (int) chatId;
     pickContactLauncher.launch(
         ContactMultiSelectionActivity.newAddMembersIntent(
             context, DcHelper.getContext(context), (int) chatId));
@@ -1367,17 +1361,11 @@ public class ConversationFragment extends MessageSelectorFragment
         if (event.getData1Int() == chatId) {
           updateLocationButton();
           reloadList(true);
-        } else {
-          reloadCard(true);
         }
         break;
 
-      case DcContext.DC_EVENT_CHAT_DELETED:
-        reloadCard(true);
-        break;
-
       case DcContext.DC_EVENT_CONTACTS_CHANGED:
-        reloadCard(false);
+        reloadCard();
         break;
 
       case DcContext.DC_EVENT_PINNED_MESSAGES_CHANGED:
