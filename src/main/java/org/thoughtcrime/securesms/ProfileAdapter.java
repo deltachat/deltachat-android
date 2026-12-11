@@ -317,7 +317,7 @@ public class ProfileAdapter extends RecyclerView.Adapter {
         new ItemData(
             ITEM_ALL_MEDIA_BUTTON,
             context.getString(R.string.apps_and_media),
-            R.drawable.ic_apps_24));
+            R.drawable.ic_media_gallery_24));
 
     if (dcContact != null && !isDeviceTalk && !isSelfTalk) {
       itemData.add(
