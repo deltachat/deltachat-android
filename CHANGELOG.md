@@ -17,6 +17,7 @@
 * Fix: don't show white splash screen in dark theme
 * Fix: don't show "Draft" in media viewer when viewing profile images
 * Message details now open in a clean, scrollable bottom sheet
+* Support UnifiedPush with the FOSS flavor
 
 ## v2.69.0
 2026-11
