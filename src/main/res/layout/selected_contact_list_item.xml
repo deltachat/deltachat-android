@@ -19,41 +19,22 @@
         tools:src="@color/blue_600"
         android:contentDescription="@null" />
 
-    <LinearLayout
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_toRightOf="@+id/contact_photo_image"
         android:layout_toEndOf="@+id/contact_photo_image"
         android:layout_toLeftOf="@+id/delete"
         android:layout_toStartOf="@+id/delete"
-        android:layout_marginLeft="16dp"
         android:layout_marginStart="16dp"
-        android:paddingRight="16dp"
-        android:paddingEnd="16dp"
         android:layout_centerVertical="true"
-        android:orientation="vertical">
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:drawablePadding="5dp"
-            android:ellipsize="marquee"
-            android:singleLine="true"
-            android:fontFamily="sans-serif"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/phone"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:singleLine="true"
-            android:ellipsize="marquee"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textSize="14sp"
-            android:fontFamily="sans-serif-light" />
-
-    </LinearLayout>
+        android:paddingEnd="16dp"
+        android:drawablePadding="5dp"
+        android:ellipsize="marquee"
+        android:singleLine="true"
+        android:fontFamily="sans-serif"
+        android:textSize="16sp" />
 
     <ImageButton
         android:id="@+id/delete"

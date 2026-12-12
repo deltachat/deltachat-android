@@ -56,8 +56,6 @@ public class DcContact {
 
   public native String getDisplayName();
 
-  public native String getAddr();
-
   public native String getProfileImage();
 
   public native int getColor();
@@ -69,8 +67,6 @@ public class DcContact {
   public native int getFreshness();
 
   public native boolean isBlocked();
-
-  public native boolean isKeyContact();
 
   public native boolean isBot();
 
