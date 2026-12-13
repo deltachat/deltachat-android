@@ -75,7 +75,16 @@ window.webxdc = (() => {
   window.__webxdcUpdate = () => {
     var updates = JSON.parse(InternalJSApi.getStatusUpdates(last_serial));
     updates.forEach((update) => {
-        update_listener(update);
+        try {
+          update_listener(update);
+        } catch (e) {
+          reportError(
+            new Error('status update callback threw', {
+              cause: e,
+            })
+          )
+        }
+
         last_serial = update.serial;
     });
     if (setUpdateListenerPromise) {
