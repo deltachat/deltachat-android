@@ -135,6 +135,7 @@
     <string name="group_avatar">الصورة المصغّرة للفريق</string>
     <string name="group_create_button">إنشاء فريق</string>
     <string name="group_add_members">إضافة أعضاء</string>
+    <!-- deprecated -->
     <string name="profile_encryption">التعمية</string>
     <!-- deprecated, use string "contact" -->
     <string name="tab_contact">للاتصال</string>

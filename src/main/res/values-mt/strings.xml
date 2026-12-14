@@ -56,6 +56,8 @@
     <string name="muted">Imsikkta</string>
     <string name="ephemeral_messages">Messaġġi li jisparixxu</string>
     <string name="ephemeral_messages_hint">Jgħoddu għall-membri kollha ta\' dit-taħdita; xorta jistgħu jikkuppjaw, jerfgħu u jgħaddu l-messaġġi.</string>
+    <!-- Apply setting as "Disappearing Messages" for everyone -->
+    <string name="set_for_everyone">Qegħedhom għal kulħadd</string>
     <string name="save">Erfa\'</string>
     <string name="chat">Taħdita</string>
     <string name="media">Midja</string>
@@ -366,9 +368,10 @@
     <string name="menu_message_details">Tagħrif dwar il-messaġġ</string>
     <string name="menu_copy_to_clipboard">Ikkopja dil-ħaġa fil-memorja temporanja</string>
     <string name="share_invite_link">Aqsam il-ħolqa tal-istedina</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Kull min ikollu din il-ħolqa jista\' jiftaħ il-profil tiegħek u jibda taħdita miegħek. Taqsamhiex ma\' dawk li ma tafdahomx.</string>
     <string name="invite_friends">Stieden lil sħabek</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Ejja nitkellmu fuq Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Ikkopja l-għażla</string>
     <string name="menu_copy_link_to_clipboard">Ikkopja l-ħolqa</string>
@@ -648,10 +651,13 @@
     <string name="please_enter_chat_name">Jekk jogħġbok ikteb isem.</string>
     <string name="group_add_members">Żid il-membri</string>
     <string name="group_self_not_in_group">Ma tistax twettaq dal-għemil jekk m\'intix membru tal-grupp.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Kodifikazzjoni</string>
     <string name="profile_shared_chats">Taħditiet li tinsabu fihom it-tnejn li intom</string>
     <!-- Separator between the list of actual members and past members -->
     <string name="past_members">Membri tal-imgħoddi</string>
+    <!-- deprecated, use string "contact" -->
+    <string name="tab_contact">Kuntatt</string>
     <string name="tab_group">Grupp</string>
     <string name="tab_gallery">Gallerija</string>
     <string name="tab_links">Ħoloq</string>
@@ -740,6 +746,7 @@
     <string name="team_name">Isem it-tim</string>
     <string name="create_team_profile">Oħloq profil tat-tim</string>
 
+    <string name="welcome_chat_over_email">Taħditiet Mifruxa Siguri</string>
     <string name="scan_invitation_code">Aqra l-kodiċi tal-istedina</string>
     <string name="login_advanced_hint">Dawn id-dettalji qegħdin hemm biss għall-utenti li jafu x\'inhuma jagħmlu.\n\nTużax indirizz li qed tuża f\'xi app oħra.</string>
     <string name="login_inbox">Kaxxa tal-ittri</string>
@@ -840,15 +847,46 @@
     <string name="pref_outgoing_worse">Kwalità agħar, iffranka l-internet</string>
     <string name="pref_vibrate">Ivvibra</string>
     <string name="pref_screen_security">Sigurtà tal-iskrin</string>
+    <string name="pref_screen_security_please_restart_hint">Jekk jogħġbok agħlaq u erġa\' iftaħ l-app biex iddaħħal l-għażla tas-sigurtà tal-iskrin fis-seħħ.</string>
     <string name="pref_notifications">Notifikazzjonijiet</string>
     <string name="pref_mention_notifications">Tismijiet</string>
+    <string name="pref_mention_notifications_explain">Għall-gruppi msikkta, tella\' notifikazzjoni meta xi ħadd iwieġeb messaġġ tiegħek jew iżid reazzjoni</string>
     <!-- Title for the "Calls" notification setting. This is a plural noun, not a verb. -->
     <string name="pref_calls">Sejħiet</string>
+    <!-- Details about what the "Calls" notification setting does -->
+    <string name="pref_calls_explain">Uri l-paġna tas-sejħiet għall-kuntatti milqugħin</string>
     <string name="pref_notifications_show">Uri</string>
     <string name="pref_notifications_priority">Prijorità</string>
+    <string name="pref_notifications_explain">Ixgħel in-notifikazzjonijiet tas-sistema għall-messaġġi l-ġodda</string>
+    <string name="pref_show_notification_content">Uri l-kontenut tal-messaġġ fin-notifikazzjoni</string>
     <string name="pref_led_color">Lewn l-LED</string>
     <string name="pref_sound">Ħoss</string>
+    <string name="pref_silent">Sieket</string>
     <string name="pref_system_default">Standard tas-sistema</string>
+    <!-- Translators: as in "opposite of dark" -->
+    <string name="pref_light_theme">Imdawla</string>
+    <string name="pref_dark_theme">Mudlama</string>
+    <string name="pref_appearance">Dehra</string>
+    <string name="pref_theme">Tema</string>
+    <string name="pref_language">lsien</string>
+    <string name="pref_use_system_ui_font">Uża t-tipa tas-sistema</string>
+    <string name="pref_incognito_keyboard">Tastiera Mistura</string>
+    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
+    <string name="pref_incognito_keyboard_explain">Itlob lit-tastiera biex, jekk tista\', ma titgħallimx il-kliem li tikteb</string>
+    <string name="pref_read_receipts">Irċevuti tal-qari</string>
+    <string name="pref_read_receipts_explain">Mhux se tkun tista\' tikseb l-irċevuti tal-qari mingħand l-oħrajn jekk titfihom.</string>
+    <!-- Title above a list of contacts who read a message -->
+    <string name="read_by">Inqara minn</string>
+    <string name="pref_server">Server</string>
+    <string name="pref_chats">Taħditiet</string>
+    <string name="pref_in_chat_sounds">Ħsejjes tat-taħditiet</string>
+    <string name="pref_view_log">Iftaħ ir-reġistru</string>
+    <string name="pref_saved_log">Erfajna r-reġistru fil-fowlder \"Tniżżil\"</string>
+    <string name="pref_save_log_failed">Ma stajniex nerfgħu r-reġistru</string>
+    <string name="pref_log_header">Reġistru</string>
+    <!-- "left" in the meaning of "exited". -->
+    <string name="channel_left_by_you">Ħallejt l-istazzjon.</string>
+    <string name="you_joined_the_channel">Inktibt mal-istazzjon.</string>
     <!-- "left" in the meaning of "exited"; %1$s will be replaced by name of the contact leaving the group -->
     <string name="group_left_by_other">L-utent \"%1$s\" ħalla l-grupp.</string>
     <string name="group_image_deleted_by_you">Ħassart l-istampa tal-grupp.</string>
@@ -860,6 +898,35 @@
     <string name="ephemeral_timer_disabled_by_you">Tfejt l-arloġġ tal-messaġġi li jixparixxu.</string>
     <!-- %1$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_disabled_by_other">L-utent \"%1$s\" tefa l-arloġġ tal-messaġġi li jisparixxu.</string>
+    <string name="chat_unencrypted_explanation">Il-messaġġi f\'dit-taħdita juża l-emails klassiċi u mhux kodifikati minn tarf għall-ieħor.</string>
+    <string name="messages_are_e2ee">Il-messaġġi kodifikati minn tarf għall-ieħor.</string>
+    <string name="chat_protection_enabled_tap_to_learn_more">Il-messaġġi kodifikati minn tarf għall-ieħor. Agħfas biex issir taf iktar.</string>
+    <string name="chat_protection_enabled_explanation">Kull messaġġ f\'dit-taħdita kodifikat minn tarf għall-ieħor.\n\nIl-kodifikazzjoni minn tarf għall-ieħor tiżgura li l-messaġġi bejnek u bejn sħabek jinżammu privati. Is-servers, l-operaturi u l-messaġġiera ma jistgħux jaqrawhom.</string>
+    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s teħtieġ il-kodifikazzjoni minn tarf għall-ieħor li għadha ma tħejjietx għal dit-taħdita. Agħfas biex issir taf iktar.</string>
+    <string name="learn_more">Sir af iktar</string>
+
+    <string name="devicemsg_self_deleted">Ħassar it-taħdita \"Messaġġi merfugħa\".\n\nℹ️ Oħloq taħdita miegħek innifsek biex terġa\' tuża l-faċilità \"Messaġġi merfugħa\".</string>
+    <!-- %1%s will be replaced by date and time in some human-readable format -->
+    <string name="devicemsg_bad_time">⚠️ Milli jidher id-data jew il-ħin tat-tagħmir tiegħek mhux tajbin (%1$s).\n\nSewwi l-arloġġ ⏰🔧 biex tiżgura li l-messaġġi jaslulek kif suppost.</string>
+    <string name="devicemsg_update_reminder">⚠️ Taf qed tuża verżjoni qadima ta\' Delta Chat.\n\nBilli sħabek qed jużaw verżjoni iġded, dil-ħaġa taf toħloq xi problema - u lanqas ma tista\' tuża l-faċilitajiet il-ġodda 😳\nGħall-verżjoni l-ġdida żur https://get.delta.chat jew il-ħanut tal-apps tiegħek.</string>
+
+    <!-- Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup". -->
+    <string name="enter_system_secret_to_continue">Iftaħ biex tkompli</string>
+
+    <!-- qr code stuff -->
+    <string name="qr_code">Kodiċi QR</string>
+    <string name="load_qr_code_as_image">Tella\' l-kodiċi QR bħala stampa</string>
+    <string name="qrscan_title">Aqra l-kodiċi QR</string>
+    <string name="qrscan_hint">Ipponta l-kamera lejn il-kodiċi QR</string>
+    <string name="qrscan_hint_desktop">Qiegħed iil-kodiċi QR quddiem il-kamera</string>
+    <string name="qrscan_failed">Ma stajniex naqraw il-kodiċi QR</string>
+    <string name="qrscan_ask_join_group">Tixtieq tinkiteb mal-grupp \"%1$s\"?</string>
+    <string name="qrscan_ask_join_channel">Tixtieq tinkiteb mal-istazzjon \"%1$s\"?</string>
+    <string name="qrscan_contains_text">Il-kitba li slitna mill-kodiċi QR:\n\n%1$s</string>
+    <string name="qrscan_contains_url">L-indirizz li slitna mill-kodiċi QR:\n\n%1$s</string>
+    <string name="withdraw_verifycontact_explain">Ħaddieħor jista\' jaqra dal-kodiċi QR biex jiktiblek.\n\nTista\' tibdlu biex il-kodiċi QR jew il-ħolqa tal-istedina li qed jintużaw għalik bħalissa ma jibqgħux jaħdmu.</string>
+    <string name="withdraw_qr_code">Ibdel il-kodiċi QR</string>
+    <string name="revive_verifycontact_explain">Dal-kodiċi QR m\'għadux jaħdem għax inbidel.</string>
     <string name="revive_qr_code">Ixgħel il-kodiċi QR</string>
     <string name="qrshow_title">Il-kodiċi QR tal-istedina</string>
     <string name="qrshow_x_joining">Ingħaqad l-utent %1$s.</string>
@@ -870,7 +937,17 @@
     <string name="qrshow_join_contact_title">Il-kodiċi QR tal-istedina</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Aqrah biex titħaddet ma\' %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">L-ebda konnessjoni mal-internet, ma tistax tħejji l-kodiċi QR.</string>
+    <string name="set_name_and_avatar_explain">Qiegħed isem li l-kuntatti tiegħek se jagħrfuh. Tista\' tqiegħed ritratt tal-profil ukoll.</string>
+    <string name="please_enter_name">Jekk jogħġbok ikteb isem.</string>
+    <string name="qraccount_qr_code_cannot_be_used">Ma tistax tuża l-kodiċi QR li qrajt biex toħloq profil ġdid.</string>
+    <!-- the placeholder will be replaced by a domain that is preferred for relaying messages. smth as "Using foo.example.org" -->
+    <string name="relay_login_hint">Qed tuża %1$s</string>
+    <!-- first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter. -->
+    <string name="secure_join_started">Għandek stedina mingħand %1$s biex tingħaqad ma\' dal-grupp.\n\nStenna t-tweġiba tat-tagħmir ta\' %2$s…</string>
+    <!-- first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter. -->
+    <string name="secure_join_channel_started">Għandek stedina mingħand %1$s biex tingħaqad ma\' dal-istazzjon.\n\nStenna t-tweġiba tat-tagħmir ta\' %2$s…</string>
+    <!-- placeholder will be replaced by the name of the inviter. -->
+    <string name="secure_join_replies">Għandek tweġiba mingħand %1$s, qed tistenna biex tiżdied mal-grupp…</string>
     <string name="secure_join_wait">Qed jaqbad, jekk jogħġbok stenna…</string>
     <string name="contact_blocked">Imblukkajt lill-kuntatt</string>
     <string name="mailto_dialog_header_select_chat">Agħżel it-taħdita fejn tixtieq tibgħat il-messaġġ</string>
@@ -884,6 +961,8 @@
     <string name="notify_reply_button">Wieġeb</string>
     <string name="notify_new_message">Messaġġ ġdid</string>
     <string name="notify_background_connection_enabled">Xgħelt il-konnessjoni fl-isfond</string>
+    <string name="notify_priority_high">Għolja</string>
+    <string name="notify_priority_max">L-ogħla</string>
     <string name="notify_name_and_message">L-isem u l-messaġġ</string>
     <string name="notify_name_only">L-isem biss</string>
     <string name="notify_no_name_or_message">Turix l-isem u lanqas il-messaġġ</string>
@@ -941,6 +1020,8 @@
     <string name="global_menu_help_about_desktop">Dwar Delta Chat</string>
     <string name="global_menu_file_open_desktop">Iftaħ Delta Chat</string>
     <string name="global_menu_minimize_to_tray">Ċekken</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Mexxi dil-ħaġa lura</string>
     <string name="no_account_selected">Agħżel profil jew oħloq profil ġdid</string>
     <string name="no_chat_selected_suggestion_desktop">Agħżel taħdita jew oħloq taħdita ġdida</string>
     <string name="write_message_desktop">Ikteb messaġġ</string>
@@ -957,12 +1038,16 @@
     <string name="export_backup_desktop">Oħroġ kopja tal-kopja maħżuna</string>
     <string name="message_detail_sent_desktop">Mibgħut</string>
     <string name="message_detail_received_desktop">Miksub</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">L-iġded bidla</string>
     <string name="menu.view.developer.open.log.folder">Iftaħ il-fowlder tar-reġistri</string>
     <string name="menu.view.developer.open.current.log.file">Iftaħ il-fajl tar-reġistri</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Ma tistax tneħħi l-ikona ta\' qiegħ l-iskrin għax ftaħt Delta Chat bl-għażla --minimized.</string>
     <string name="show_window">Uri t-tieqa</string>
     <string name="data_found_other_installation_message">Ma tistax tuża l-profili tiegħek minn installazzjoni ta\' Delta Chat oħra - kull installazzjoni taħżen id-dejta tagħha fi mkien differenti.\n\nBiex ma titlifx il-profili li għandek bħalissa:\n1. Agħlaq l-app issa\n2. Iftaħ id-Delta Chat l-oħra - tista\' tinstallaha minn hawn %1$s jekk teħtieġ\n3. Aħżen kopja ta\' kull profil minn \"Għażliet/Taħditiet\"\n4. Erġa\' iftaħ dil-verżjoni\n5. Ikseb il-kopji maħżuna minn \"Diġà għandi profil\"\n\nTixtieq tkompli mingħajr il-profili li kellek qabel?</string>
 
+    <!-- title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used) -->
+    <string name="keybindings">Mossi qosra</string>
     <!-- subtitle in the "keybindings" dialog -->
     <string name="navigation_shortcut_section">Navigazzjoni</string>
     <!-- subtitle in the "keybindings" dialog -->

@@ -272,9 +272,10 @@
     <string name="menu_message_details">訊息詳細內容</string>
     <string name="menu_copy_to_clipboard">複製至剪貼簿</string>
     <string name="share_invite_link">分享邀請連結</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">任何擁有此連結的人都可以查看您的個人資料並與您開始聊天。僅與您信任的人分享。</string>
     <string name="invite_friends">邀請朋友</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">在 Delta Chat 上與我聯繫：\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">複製選取範圍</string>
     <string name="menu_copy_link_to_clipboard">複製連結</string>
@@ -491,6 +492,7 @@
     <string name="group_create_button">建立群組</string>
     <string name="group_add_members">新增成員</string>
     <string name="group_self_not_in_group">你必須先加入群組，才能執行本功能。</string>
+    <!-- deprecated -->
     <string name="profile_encryption">加密</string>
     <string name="profile_shared_chats">共享的對話</string>
     <!-- Separator between the list of actual members and past members -->
@@ -669,8 +671,6 @@
     <string name="pref_outgoing_worse">低品質</string>
     <string name="pref_vibrate">振動</string>
     <string name="pref_screen_security">螢幕安全性</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">要求系統在本通訊軟體中及應用程式列表中禁止擷圖</string>
     <string name="pref_screen_security_please_restart_hint">請重新啟動本 app 以啟用螢幕安全設定。</string>
     <string name="pref_notifications">通知設定</string>
     <string name="pref_mention_notifications">提到</string>
@@ -909,7 +909,6 @@
     <string name="qrshow_join_contact_title">QR 圖碼邀請碼</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">掃描 QRCode 以新增 %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">沒有互聯網連接，無法執行QR碼設置。</string>
     <string name="set_name_and_avatar_explain">設置聯絡人可以識別的名稱。您還可以設置大頭貼。</string>
     <string name="please_enter_name">請輸入名稱。</string>
     <string name="qraccount_qr_code_cannot_be_used">掃描的 QR 碼不能用於建立新賬戶。</string>

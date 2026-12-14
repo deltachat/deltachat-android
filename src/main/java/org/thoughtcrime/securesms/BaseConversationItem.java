@@ -78,8 +78,7 @@ public abstract class BaseConversationItem extends LinearLayout
     return batchSelected.isEmpty()
         && (messageRecord.isFailed()
             || messageRecord.getInfoType() == DcMsg.DC_INFO_CHAT_E2EE
-            || messageRecord.getInfoType() == DcMsg.DC_INFO_PROTECTION_ENABLED
-            || messageRecord.getInfoType() == DcMsg.DC_INFO_INVALID_UNENCRYPTED_MAIL);
+            || messageRecord.getInfoType() == DcMsg.DC_INFO_PROTECTION_ENABLED);
   }
 
   protected void onAccessibilityClick() {}
@@ -132,8 +131,6 @@ public abstract class BaseConversationItem extends LinearLayout
       } else if (messageRecord.getInfoType() == DcMsg.DC_INFO_CHAT_E2EE
           || messageRecord.getInfoType() == DcMsg.DC_INFO_PROTECTION_ENABLED) {
         DcHelper.showProtectionEnabledDialog(context);
-      } else if (messageRecord.getInfoType() == DcMsg.DC_INFO_INVALID_UNENCRYPTED_MAIL) {
-        DcHelper.showInvalidUnencryptedDialog(context);
       }
     }
   }

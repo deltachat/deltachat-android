@@ -282,6 +282,7 @@
     <string name="group_create_button">کۆڕێک درووست بکە</string>
     <string name="group_add_members">ئەندام زیاد بکە</string>
     <string name="group_self_not_in_group">بۆ ئەم کردارە دەبێت ئەندامی کۆڕەکە بیت.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">شفرەکردن</string>
     <string name="profile_shared_chats">وتووێژە هاوبەشکراوەکان</string>
     <!-- deprecated, use string "contact" -->
@@ -433,7 +434,6 @@
     <string name="qrshow_join_contact_title">کۆدی QRی بانگهێشت کردن</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">بۆ ڕێکخستنی پێوەندی لەگەڵ %1$s، ئەم کۆدە سکان بکە. </string>
-    <string name="qrshow_join_contact_no_connection_toast">هێڵی ئینتەرنێت بەردەست نییە، ڕێکخستنی کۆدی QR جێبەجێ ناکرێ.</string>
     <string name="qraccount_qr_code_cannot_be_used">ناتوانی لە کۆدی QRە سکان کراوەکە کەڵک بگریت بۆ پێکهێنانی هەژمارێکی نوێ.</string>
     <string name="contact_verified">%1$s پشتڕاست کرایەوە</string>
     <!-- notifications -->

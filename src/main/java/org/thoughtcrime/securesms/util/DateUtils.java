@@ -148,8 +148,6 @@ public class DateUtils extends android.text.format.DateUtils {
       return null;
     } else if (contact.isBlocked()) {
       return context.getString(R.string.contact_blocked);
-    } else if (!contact.isKeyContact()) {
-      return contact.getAddr();
     } else if (contact.isBot()) {
       return context.getString(R.string.bot);
     } else if (contact.wasSeenRecently()) {

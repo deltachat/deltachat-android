@@ -1,6 +1,5 @@
 package org.thoughtcrime.securesms.preferences;
 
-import static android.app.Activity.RESULT_OK;
 import static android.text.InputType.TYPE_TEXT_VARIATION_URI;
 import static org.thoughtcrime.securesms.connect.DcHelper.CONFIG_BCC_SELF;
 import static org.thoughtcrime.securesms.connect.DcHelper.CONFIG_STATS_SENDING;
@@ -14,8 +13,6 @@ import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -44,20 +41,13 @@ public class AdvancedPreferenceFragment extends ListSummaryPreferenceFragment
 
   CheckBoxPreference selfReportingCheckbox;
   CheckBoxPreference multiDeviceCheckbox;
-  private ActivityResultLauncher<Intent> screenLockLauncher;
+  private ScreenLockUtil.AuthorizedRunner authorizedRunner;
 
   @Override
   public void onCreate(Bundle paramBundle) {
     super.onCreate(paramBundle);
 
-    screenLockLauncher =
-        registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-              if (result.getResultCode() == RESULT_OK) {
-                openRelayListActivity();
-              }
-            });
+    authorizedRunner = new ScreenLockUtil.AuthorizedRunner(this, requireActivity());
 
     multiDeviceCheckbox = (CheckBoxPreference) this.findPreference("pref_bcc_self");
     if (multiDeviceCheckbox != null) {
@@ -149,15 +139,10 @@ public class AdvancedPreferenceFragment extends ListSummaryPreferenceFragment
     if (relayListBtn != null) {
       relayListBtn.setOnPreferenceClickListener(
           ((preference) -> {
-            boolean result =
-                ScreenLockUtil.applyScreenLock(
-                    requireActivity(),
-                    getString(R.string.transports),
-                    getString(R.string.enter_system_secret_to_continue),
-                    screenLockLauncher);
-            if (!result) {
-              openRelayListActivity();
-            }
+            authorizedRunner.run(
+                getString(R.string.transports),
+                getString(R.string.enter_system_secret_to_continue),
+                () -> openRelayListActivity());
             return true;
           }));
     }

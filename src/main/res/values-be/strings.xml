@@ -8,7 +8,7 @@
     <!-- a noun, used on a button, short for "show link" -->
     <string name="link">Спасылка</string>
     <!-- "scan" in the meaning of "scan QR code" -->
-    <string name="scan">Сканаваць</string>
+    <string name="scan">Адсканаваць</string>
     <string name="yes">Так</string>
     <string name="no">Не</string>
     <string name="select">Выбраць</string>
@@ -222,7 +222,7 @@
         <item quantity="other">%d выбрана</item>
     </plurals>
     <string name="selected">Выбрана</string>
-    <string name="self">Я</string>
+    <string name="self">Вы</string>
     <string name="draft">Чарнавік</string>
     <string name="image">Відарыс</string>
     <!-- Used in summaries as "Draft: Reply", similar as "Draft: Image". Use a noun here, not a verb (not: "to reply") -->
@@ -357,7 +357,7 @@
     <string name="menu_show_global_map">Усе месцазнаходжанні</string>
     <string name="menu_archive_chat">Архіваваць чат</string>
     <string name="menu_unarchive_chat">Вывесці чат з архіва</string>
-    <string name="menu_add_attachment">Далучыць файл</string>
+    <string name="menu_add_attachment">Далучыць</string>
     <string name="menu_leave_group">Выйсці з суполкі</string>
     <string name="menu_leave_channel">Выйсці з канала</string>
     <string name="menu_leave_and_delete">Выйсці і выдаліць для мяне</string>
@@ -368,9 +368,12 @@
     <string name="menu_message_details">Звесткі пра паведамленне</string>
     <string name="menu_copy_to_clipboard">Скапіяваць у буфер абмену</string>
     <string name="share_invite_link">Абагуліць запрашальную спасылку</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Кожны, хто мае гэтую спасылку, зможа паглядзець ваш профіль і напісаць вам. Абагульвайце яе толькі з тымі, каму давяраеце.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Абагульвайце яе толькі з тымі, каго ведаеце</string>
     <string name="invite_friends">Запрасіць сяброў</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Напішыце мне ў Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Скапіяваць выбранае</string>
     <string name="menu_copy_link_to_clipboard">Скапіяваць спасылку</string>
@@ -426,7 +429,7 @@
     <string name="device_talk">Паведамленні прылады</string>
     <string name="device_talk_subtitle">Паведамленні, створаныя прыладай</string>
     <string name="device_talk_explain">Паведамленні ў гэтым чаце ствараюцца на вашай прыладзе, каб інфармаваць вас пра абнаўленні праграмы і праблемы ў часе выкарыстання.</string>
-    <string name="device_talk_welcome_message2">Заставайцеся на сувязі!\n\n🙌 Націсніце «QR-код» на галоўным экране абедзвюх прылад. На адной прыладзе выберыце «Сканаваць QR-код» і накіруйце камеру на іншую прыладу.\n\n🌍 Калі прылады знаходзяцца ў розных месцах, адскануйце QR-код праз відэавыклік або абагуліце запрашальную спасылку з раздзела «Сканаваць QR-код»\n\nА потым: карыстайцеся перавагамі дэцэнтралізаванай праграмы абмену паведамленнямі. У адрозненне ад іншых папулярных праграм, яна не мае цэнтральнага вузла кіравання, не сочыць за вамі і не прадае вашыя даныя, даныя пра вашых сяброў, калег ці сямейнікаў буйным арганізацыям.</string>
+    <string name="device_talk_welcome_message2">Заставайцеся на сувязі!\n\n🙌 Націсніце «QR-код» на галоўным экране абедзвюх прылад. На адной прыладзе выберыце «Адсканаваць QR-код» і накіруйце камеру на іншую прыладу.\n\n🌍 Калі прылады знаходзяцца ў розных месцах, адскануйце QR-код праз відэавыклік або абагуліце запрашальную спасылку з раздзела «Адсканаваць QR-код»\n\nА потым: карыстайцеся перавагамі дэцэнтралізаванай праграмы абмену паведамленнямі. У адрозненне ад іншых папулярных праграм, яна не мае цэнтральнага вузла кіравання, не сочыць за вамі і не прадае вашыя даныя, даныя пра вашых сяброў, калег ці сямейнікаў буйным арганізацыям.</string>
     <string name="edit_contact">Рэдагаваць кантакт</string>
     <!-- Verb "to pin", making something sticky, not a noun or abbreviation for "pin number". -->
     <string name="pin_chat">Замацаваць чат</string>
@@ -562,10 +565,10 @@
         <item quantity="other">Архівавана %d чатаў</item>
     </plurals>
     <plurals name="chat_unarchived">
-        <item quantity="one">Выведзены з архіва %d чат</item>
-        <item quantity="few">Выведзены з архіва %d чаты</item>
-        <item quantity="many">Выведзена з архіва %d чатаў</item>
-        <item quantity="other">Выведзена з архіва %d чатаў</item>
+        <item quantity="one">Выведзены %d чат з архіва</item>
+        <item quantity="few">Выведзены %d чаты з архіва</item>
+        <item quantity="many">Выведзена %d чатаў з архіва</item>
+        <item quantity="other">Выведзена %d чатаў з архіва</item>
     </plurals>
     <string name="chat_archived_chats_title">Чаты ў архіве</string>
     <string name="chat_please_enter_message">Увядзіце паведамленне.</string>
@@ -610,6 +613,23 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Зафіксаваць запіс</string>
 
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Усе ўдзельнікі могуць дадаваць і выдаляць іншых.</string>
+    <string name="chat_card_channel_explain">Дадавайце ўдзельнікаў, дасылаючы ім запрашальную спасылку.</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Няма агульных чатаў</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Вы абодва — удзельнікі суполкі «%1$s»</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Вы абодва — удзельнікі суполкі «%1$s» і %2$d іншага чата</item>
+        <item quantity="few">Вы абодва — удзельнікі суполкі «%1$s» і %2$d іншых чатаў</item>
+        <item quantity="many">Вы абодва — удзельнікі суполкі «%1$s» і %2$d іншых чатаў</item>
+        <item quantity="other">Вы абодва — удзельнікі суполкі «%1$s» і %2$d іншых чатаў</item>
+    </plurals>
+    <string name="chat_card_set_description">Дадайце апісанне</string>
+    <string name="invite_via_link_or_qr_code">Запрасіце праз спасылку або QR-код</string>
+
     <!-- mailing lists -->
     <string name="mailing_list">Спіс рассылання</string>
 
@@ -650,8 +670,9 @@
     <string name="please_enter_chat_name">Увядзіце назву.</string>
     <string name="group_add_members">Дадаць удзельнікаў</string>
     <string name="group_self_not_in_group">Вы мусіце быць удзельнікам суполкі, каб выканаць гэтае дзеянне.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Шыфраванне</string>
-    <string name="profile_shared_chats">Чаты ў агульным</string>
+    <string name="profile_shared_chats">Агульныя чаты</string>
     <!-- Separator between the list of actual members and past members -->
     <string name="past_members">Былыя ўдзельнікі</string>
     <!-- deprecated, use string "contact" -->
@@ -682,7 +703,7 @@
     <!-- Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice" -->
     <string name="multidevice_qr_subtitle">Адскануйце, каб наладзіць другую прыладу (%1$s)</string>
     <string name="multidevice_receiver_title">Дадаць як другую прыладу</string>
-    <string name="multidevice_open_settings_on_other_device">На першай прыладзе запусціце Delta Chat, адкрыйце «Налады > Дадаць другую прыладу» і адскануйце код, які паказаны тут</string>
+    <string name="multidevice_open_settings_on_other_device">На першай прыладзе запусціце Delta Chat, адкрыйце «Налады > Дадаць другую прыладу» і адскануйце код, які там паказаны</string>
     <string name="multidevice_receiver_scanning_ask">Скапіяваць профіль з другой прылады на гэтую?</string>
     <string name="multidevice_receiver_needs_update">Профіль, які вы хочаце імпартаваць, з навейшай версіі Delta Chat.\n\nКаб працягнуць наладжванне другой прылады, абнавіце Delta Chat на гэтай прыладзе да апошняй версіі.</string>
     <string name="multidevice_abort">Перарваць наладжванне другой прылады?</string>
@@ -708,12 +729,12 @@
     <string name="connectivity_updating">Абнаўленне…</string>
     <!-- Shown in the setting if the app is "Connected" -->
     <string name="connectivity_connected">Злучана</string>
-    <string name="sending">Адпраўка…</string>
+    <string name="sending">Адпраўленне…</string>
     <string name="last_msg_sent_successfully">Апошняе паведамленне адпраўлена паспяхова.</string>
     <!-- Subtitle in quota context of "Connectivity" view. Should be be plural always, no number is prefixed. -->
     <string name="messages">Паведамленні</string>
     <!-- Used for describing resource usage, resulting string will be eg. "1.2 GiB of 3 GiB used" -->
-    <string name="part_of_total_used">%1$s з %2$s выкарыстана</string>
+    <string name="part_of_total_used">Выкарыстана %1$s з %2$s</string>
 
     <!-- welcome and profile creation -->
     <!-- Primary button on the welcome screen, allows to create an instant profile -->
@@ -745,7 +766,7 @@
     <string name="create_team_profile">Стварыць профіль групы</string>
 
     <string name="welcome_chat_over_email">Бяспечны дэцэнтралізаваны чат</string>
-    <string name="scan_invitation_code">Сканаваць запрашальны код</string>
+    <string name="scan_invitation_code">Адсканаваць запрашальны код</string>
     <string name="login_advanced_hint">Гэты ўваход для прасунутых карыстальнікаў.\n\nНе выкарыстоўвайце адрас, які выкарыстоўваецца ў іншай праграме.</string>
     <string name="login_inbox">Уваходныя</string>
     <string name="login_imap_login">Імя карыстальніка IMAP</string>
@@ -804,7 +825,7 @@
     <string name="move_to_top">Перамясціць наверх</string>
     <string name="delete_account">Выдаліць профіль</string>
     <string name="delete_account_ask">Выдаліць даныя профілю?</string>
-    <string name="delete_account_explain_with_name">Усе даныя профілю «%s» на гэтай прыладзе будуць выдаленыя, уключаючы налады скразнога шыфравання, кантакты, чаты, паведамленні і медыяфайлы. Гэтае дзеянне немагчыма адрабіць.</string>
+    <string name="delete_account_explain_with_name">Усе даныя профілю «%s» на гэтай прыладзе будуць выдалены, уключаючы налады скразнога шыфравання, кантакты, чаты, паведамленні і медыяфайлы. Гэтае дзеянне немагчыма адрабіць.</string>
     <string name="unconfigured_account">Несканфігураваны профіль</string>
     <string name="unconfigured_account_hint">Адкрыйце профіль, каб сканфігураваць яго.</string>
     <string name="try_connect_now">Паспрабуйце злучыцца зараз</string>
@@ -843,14 +864,13 @@
     <string name="pref_outgoing_media_quality_hint">Каб адправіць у зыходнай якасці, далучыце медыя як «Файл». Гэта выкарыстае значна больш даных у вас і ў атрымальнікаў.</string>
     <string name="pref_outgoing_balanced">Збалансаваная</string>
     <string name="pref_outgoing_worse">Горшая якасць, захоўвае даныя</string>
-    <string name="pref_vibrate">Вібраваць</string>
+    <string name="pref_vibrate">Вібрацыя</string>
     <string name="pref_screen_security">Абарона экрана</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Запытаць блакаванне здымкаў экрана ў спісе нядаўніх праграм і ў самой праграме</string>
-    <string name="pref_screen_security_please_restart_hint">Каб ужыць наладу абароны экрана, перазапусціце праграму.</string>
+    <string name="pref_screen_security_explain">Блакаваць магчымасць рабіць здымкі экрана і перашкаджаць тыповым памочнікам са штучным інтэлектам сканаваць паведамленні</string>
+    <string name="pref_screen_security_please_restart_hint">Каб дастасаваць наладу абароны экрана, перазапусціце праграму.</string>
     <string name="pref_notifications">Апавяшчэнні</string>
-    <string name="pref_mention_notifications">Згадванні</string>
-    <string name="pref_mention_notifications_explain">У суполках з адключанымі апавяшчэннямі, паведамленні-апавяшчэнні накіроўваюцца вам, напрыклад, адказы або рэакцыі</string>
+    <string name="pref_mention_notifications">Упамінанні</string>
+    <string name="pref_mention_notifications_explain">Апавяшчаць пра паведамленні, якія адрасаваны вам у суполках без апавяшчэнняў, напрыклад пра адказы або рэакцыі</string>
     <!-- Title for the "Calls" notification setting. This is a plural noun, not a verb. -->
     <string name="pref_calls">Выклікі</string>
     <!-- Details about what the "Calls" notification setting does -->
@@ -895,7 +915,7 @@
     <string name="pref_backup_export_start_button">Пачаць рэзервовае капіяванне</string>
     <string name="pref_backup_written_to_x">Рэзервовая копія запісана ў «%1$s».</string>
     <!-- No need to translate "Wallpaper" literally. Chose what is common in your language for a "Wallpaper" or a "Background". Avoid adding the term "image" here, as the "Wallpaper" may also be just a single color. -->
-    <string name="pref_background">Шпалеры</string>
+    <string name="pref_background">Фон</string>
     <string name="pref_background_btn_default">Выкарыстоўваць прадвызначаны відарыс</string>
     <string name="pref_background_btn_gallery">Выбраць з галерэі</string>
     <!-- No need to be literal here, you can also use "Use Multiple Devices", "Support Multiple Devices" or other fitting terms. However, it should fit to the wording or your language at https://delta.chat/help -->
@@ -916,9 +936,9 @@
     <!-- "All" as an option for "Auto-Download Messages", meaning that "all messages will be downloaded" -->
     <string name="all">Усе</string>
     <!-- %1$s will be replaced by a human-readable number of bytes, eg. 32 KiB, 1 MiB -->
-    <string name="up_to_x">Не больш за %1$s</string>
-    <string name="up_to_x_most_worse_quality_images">Не больш за %1$s, найгоршая якасць відарысаў</string>
-    <string name="up_to_x_most_balanced_quality_images">Не больш за %1$s, найбольш збалансаваная якасць відарысаў</string>
+    <string name="up_to_x">Да %1$s</string>
+    <string name="up_to_x_most_worse_quality_images">Да %1$s, найгоршая якасць відарысаў</string>
+    <string name="up_to_x_most_balanced_quality_images">Да %1$s, найбольш збалансаваная якасць відарысаў</string>
     <string name="download_failed">Не ўдалося спампаваць</string>
     <string name="profile_image_select">Выбраць відарыс профілю</string>
     <string name="select_your_new_profile_image">Выберыце новы відарыс профілю</string>
@@ -954,13 +974,13 @@
     <!-- %1$s will be replaced by an emoji. %2$s will be replaced by message summary (the summary is often long and whole string gets truncated; words after %2$s will often not being visible). Eg. 'You reacted 👍 to "Found my suitcase"'. Use less than 20 characters, otherwise the string will be truncated too soon and too few information are shown. Do not try to translate "reacted to" too strict. Depending on the language, "added 👍 to" or "gave 👍 to" or just "👍 to" may be shorter and/or clearer and work as well. -->
     <string name="reaction_by_you">Вы дадалі рэакцыю «%1$s» на «%2$s»</string>
     <!-- %1$s will be replaced a name. %2$s will be replaced by an emoji. %3$s will be replaced by message summary (the summary is often long and whole string gets truncated; words after %3$s will often not being visible). Eg. 'Alice reacted 👍 to "Nice photos"'. Use less than 20 characters, otherwise the string will be truncated too soon and too few information are shown. Do not try to translate "reacted to" too strict. Depending on the language, "added 👍 to" or "gave 👍 to" or just "👍 to" may be shorter and/or clearer work as well. -->
-    <string name="reaction_by_other">%1$s дадаў(-ла) рэакцыю «%2$s» на «%3$s»</string>
+    <string name="reaction_by_other">%1$s дадаў(-ла) «%2$s» на «%3$s»</string>
 
     <!-- automatically delete message -->
-    <string name="delete_old_messages">Выдаляць старыя паведамленні</string>
+    <string name="delete_old_messages">Выдаленне старых паведамленняў</string>
     <string name="autodel_device_title">Выдаляць паведамленні з прылады</string>
     <!-- %1$d will be replaced by the number of messages, you can assume plural/lots here. %2$s will be replaced by a timespan option. -->
-    <string name="autodel_device_ask">Выдаліць паведамленні (%1$d шт.) зараз і ўсе новыя паведамленні у будучыні%2$s?\n\n— Гэта ўключае ўсе медыяфайлы\n\n— Паведамленні будуць выдалены ва ўсякім разе: прагледжаныя яны ці не.\n\n— «Захаваныя паведамленні» не будуць выдалены</string>
+    <string name="autodel_device_ask">Выдаліць паведамленні (%1$d шт.) зараз і выдаляць усе новыя паведамленні ў будучыні %2$s?\n\n— Гэта ўключае ўсе медыяфайлы\n\n— Паведамленні будуць выдалены ва ўсякім разе: прагледжаныя яны ці не.\n\n— «Захаваныя паведамленні» не будуць выдалены</string>
     <string name="autodel_confirm">Я разумею, выдаліць усе гэтыя паведамленні</string>
     <!-- "At once" in the meaning of "Immediately", without any intervening time. -->
     <string name="autodel_at_once">Адразу пасля спампавання</string>
@@ -1054,9 +1074,9 @@
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">Таймер самазнішчэння паведамленняў зададзены на %1$s тыд карыстальнікам %2$s.</string>
     <string name="chat_unencrypted_explanation">Паведамленні ў гэтым чаце адпраўляюцца па звычайнай эл. пошце і без скразнога шыфравання.</string>
-    <string name="messages_are_e2ee">Паведамленні са скразным шыфраваннем.</string>
-    <string name="chat_protection_enabled_tap_to_learn_more">Паведамленні са скразным шыфраваннем. Націсніце, каб даведацца больш.</string>
-    <string name="chat_protection_enabled_explanation">Усе паведамленні ў гэтым чаце са скразным шыфраваннем.\n\nСкразное шыфраванне захоўвае паведамленні паміж вамі і вашымі суразмоўцамі прыватнымі. Нават серверы або пастаўшчыкі не могуць прачытаць іх.</string>
+    <string name="messages_are_e2ee">Паведамленні зашыфраваныя.</string>
+    <string name="chat_protection_enabled_tap_to_learn_more">Паведамленні зашыфраваныя. Націсніце, каб даведацца больш.</string>
+    <string name="chat_protection_enabled_explanation">Усе паведамленні ў гэтым чаце зашыфраваныя.\n\nСкразное шыфраванне захоўвае паведамленні паміж вамі і вашымі суразмоўцамі прыватнымі. Нават серверы або пастаўшчыкі не могуць прачытаць іх.</string>
     <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s патрабуе скразное шыфраванне, якое яшчэ не наладжана для гэтага чата. Націсніце, каб даведацца больш.</string>
     <string name="invalid_unencrypted_explanation">Каб устанавіць скразное шыфраванне, вы можаце сустрэцца з кантактамі асабіста і адсканаваць іхны QR-код, каб спраўдзіць іхныя асобы.</string>
     <string name="learn_more">Даведацца больш</string>
@@ -1096,8 +1116,9 @@
     <string name="qrshow_join_channel_hint">Адскануйце, каб далучыцца да канала «%1$s»</string>
     <string name="qrshow_join_contact_title">Запрашальны QR-код</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
-    <string name="qrshow_join_contact_hint">Адскануйце, каб перапісвацца з %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Няма злучэння з сецівам, немагчыма выканаць наладжванне па QR-кодзе.</string>
+    <string name="qrshow_join_contact_hint">Адскануйце, каб перапісвацца з карыстальнікам %1$s</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">Не можа адсканаваць?</string>
     <string name="set_name_and_avatar_explain">Задайце імя, якое вашыя кантакты пазнаюць. Вы таксама можаце задаць відарыс профілю.</string>
     <string name="please_enter_name">Увядзіце імя.</string>
     <string name="qraccount_qr_code_cannot_be_used">Адсканаваны QR-код не можа быць выкарыстаны для таго, каб наладзіць новы профіль.</string>
@@ -1182,6 +1203,8 @@
     <string name="global_menu_help_about_desktop">Пра Delta Chat</string>
     <string name="global_menu_file_open_desktop">Адкрыць Delta Chat</string>
     <string name="global_menu_minimize_to_tray">Згарнуць</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Згарнуць</string>
     <string name="no_account_selected">Выберыце профіль або стварыце новы</string>
     <string name="no_chat_selected_suggestion_desktop">Выберыце чат або стварыце новы</string>
     <string name="write_message_desktop">Напішыце паведамленне</string>
@@ -1198,6 +1221,8 @@
     <string name="export_backup_desktop">Экспартаваць рэзервовую копію</string>
     <string name="message_detail_sent_desktop">Адпраўлена</string>
     <string name="message_detail_received_desktop">Атрымана</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Апошняе абнаўленне</string>
     <string name="menu.view.developer.open.log.folder">Адкрыць папку журнала</string>
     <string name="menu.view.developer.open.current.log.file">Адкрыць цяперашні файл журнала</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Немагчыма адключыць значок у вобласці апавяшчэнняў, бо Delta Chat запушчаны з параметрам «--minimized».</string>
@@ -1223,7 +1248,7 @@
 
     <!-- accessibility, the general idea is to use the normal strings for accessibility hints wherever possible -->
     <string name="a11y_delivery_status_error">Стан дастаўкі: памылка</string>
-    <string name="a11y_delivery_status_sending">Стан дастаўкі: адпраўка</string>
+    <string name="a11y_delivery_status_sending">Стан дастаўкі: адпраўленне</string>
     <string name="a11y_delivery_status_draft">Стан дастаўкі: чарнавік</string>
     <string name="a11y_delivery_status_delivered">Стан дастаўкі: дастаўлена</string>
     <string name="a11y_delivery_status_read">Стан дастаўкі: прачытана</string>
@@ -1271,7 +1296,7 @@
     <string name="pref_background_notifications">Выкарыстоўваць фонавае злучэнне</string>
     <string name="pref_background_notifications_explain">Патрабуецца адключэнне аптымізацыі расходу зарада акумулятара, выкарыстоўвайце, калі апавяшчэнні не прыходзяць своечасова</string>
     <string name="pref_reliable_service">Прымусовае фонавае злучэнне</string>
-    <string name="pref_reliable_service_explain">Выклікае пастаяннае апавяшчэнне</string>
+    <string name="pref_reliable_service_explain">У панэлі апавяшчэнняў будзе паказвацца пастаяннае апавяшчэнне</string>
 
     <string name="pref_background_notifications_rationale">Каб захоўваць злучэнне і атрымліваць паведамленні ў фонавым рэжыме, адключыце аптымізацыю расходу зарада акумулятара ў наступным кроку.\n\nDelta Chat выкарыстоўвае мала рэсурсаў і стараецца не разраджаць акумулятар хутка.</string>
     <!-- disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable -->

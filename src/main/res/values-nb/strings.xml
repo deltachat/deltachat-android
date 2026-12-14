@@ -290,9 +290,10 @@
     <string name="menu_message_details">Meldingsdetaljer</string>
     <string name="menu_copy_to_clipboard">Kopier til utklippstavle</string>
     <string name="share_invite_link">Del invitasjonslenke</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Alle som har denne lenken kan se profilen din og starte en chat med deg. Den bør bare deles med folk du stoler på.</string>
     <string name="invite_friends">Inviter venner</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Ta kontakt på Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopier utvalg</string>
     <string name="menu_copy_link_to_clipboard">Kopier lenge</string>
@@ -521,6 +522,7 @@
     <string name="please_enter_chat_name">Skriv inn et navn.</string>
     <string name="group_add_members">Legg til medlem</string>
     <string name="group_self_not_in_group">Du må være medlem av gruppen for å utføre denne handlingen.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Kryptering</string>
     <string name="profile_shared_chats">Delte chatter</string>
     <!-- Separator between the list of actual members and past members -->
@@ -574,8 +576,6 @@
     <string name="pref_enter_sends">Send med \"Enter\"</string>
     <string name="pref_vibrate">Vibrer</string>
     <string name="pref_screen_security">Skjermsikkerhet</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Blokker skjermbilder i sist brukte-liste og i programmet</string>
     <string name="pref_notifications">Merknader</string>
     <string name="pref_notifications_show">Vis</string>
     <string name="pref_notifications_priority">Prioritet</string>

@@ -56,6 +56,8 @@
     <string name="muted">Stlmené</string>
     <string name="ephemeral_messages">Miznúce správy</string>
     <string name="ephemeral_messages_hint">Platí pre všetkých členov tejto konverzácie, ktorí si však stále môžu správy ukladať, kopírovať alebo preposlať.</string>
+    <!-- Apply setting as "Disappearing Messages" for everyone -->
+    <string name="set_for_everyone">Nastaviť pre všetkých</string>
     <string name="save">Uložiť</string>
     <string name="chat">Konverzácia</string>
     <string name="media">Médiá</string>
@@ -366,9 +368,10 @@
     <string name="menu_message_details">Podrobnosti správy</string>
     <string name="menu_copy_to_clipboard">Skopírovať do schránky</string>
     <string name="share_invite_link">Zdieľať pozývací odkaz</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Každý, kto má tento odkaz, môže nájsť váš účet a začať s vami konverzáciu. Zdieľajte ho len s ľuďmi, ktorým dôverujete.</string>
     <string name="invite_friends">Pozvať priateľov</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Kontaktujte ma cez aplikáciu Delta Chat: %1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopírovať výber</string>
     <string name="menu_copy_link_to_clipboard">Skopírovať odkaz</string>
@@ -648,6 +651,7 @@
     <string name="please_enter_chat_name">Prosím zadajte názov.</string>
     <string name="group_add_members">Pridať členov</string>
     <string name="group_self_not_in_group">Ak chcete vykonať túto akciu, musíte byť členom skupiny.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Šifrovanie</string>
     <string name="profile_shared_chats">Spoločné konverzácie</string>
     <!-- Separator between the list of actual members and past members -->
@@ -843,8 +847,6 @@
     <string name="pref_outgoing_worse">Horšia kvalita, šetrenie údajov</string>
     <string name="pref_vibrate">Vibrovať</string>
     <string name="pref_screen_security">Zabezpečenie obrazovky</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Požiadať o blokovanie snímok obrazovky v zozname posledných položiek aj v aplikácii</string>
     <string name="pref_screen_security_please_restart_hint">Ak chcete použiť nastavenie zabezpečenia obrazovky, reštartujte aplikáciu.</string>
     <string name="pref_notifications">Oznámenia</string>
     <string name="pref_mention_notifications">Zmienky</string>
@@ -1095,7 +1097,6 @@
     <string name="qrshow_join_contact_title">QR pozývací kód</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Naskenujte a konverzujte s %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Žiadne pripojenie na internet, Nie je možné vykonať nastavenie QR kódom.</string>
     <string name="set_name_and_avatar_explain">Zadajte meno, pod ktorým vás budú poznať ostatní. Môžete si tiež nastaviť profilový obrázok.</string>
     <string name="please_enter_name">Prosím, zadajte meno.</string>
     <string name="qraccount_qr_code_cannot_be_used">Naskenovaný QR kód nie je možné použiť na nastavenie nového účtu.</string>
@@ -1196,6 +1197,8 @@
     <string name="export_backup_desktop">Exportovať zálohu</string>
     <string name="message_detail_sent_desktop">odoslané</string>
     <string name="message_detail_received_desktop">prijaté</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Posledná aktualizácia</string>
     <string name="menu.view.developer.open.log.folder">Otvoriť priečinok so záznamom</string>
     <string name="menu.view.developer.open.current.log.file">Otvoriť aktuálny súbor so záznamom</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Ikonu v systémovej lište nie je možné deaktivovať, pretože Delta Chat bol spustený s prepínačom --minimized.</string>

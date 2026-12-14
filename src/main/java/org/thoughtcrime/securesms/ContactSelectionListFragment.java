@@ -18,7 +18,6 @@ package org.thoughtcrime.securesms;
 
 import static org.thoughtcrime.securesms.util.ShareUtil.isRelayingMessageContent;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -30,8 +29,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -54,7 +51,6 @@ import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.ContactSelectionListAdapter;
 import org.thoughtcrime.securesms.contacts.ContactSelectionListItem;
-import org.thoughtcrime.securesms.contacts.NewContactActivity;
 import org.thoughtcrime.securesms.mms.GlideApp;
 import org.thoughtcrime.securesms.permissions.Permissions;
 import org.thoughtcrime.securesms.search.QrInviteData;
@@ -71,7 +67,6 @@ public class ContactSelectionListFragment extends Fragment
   private static final String TAG = "ContactSelectionListFragment";
 
   public static final String MULTI_SELECT = "multi_select";
-  public static final String SELECT_UNENCRYPTED_EXTRA = "select_unencrypted_extra";
   public static final String ALLOW_CREATION = "allow_creation";
   public static final String DETECT_INVITE_LINK = "detect_invite_link";
   public static final String PRESELECTED_CONTACTS = "preselected_contacts";
@@ -86,28 +81,12 @@ public class ContactSelectionListFragment extends Fragment
   private TextView emptyView;
   private ActionMode actionMode;
   private ActionMode.Callback actionModeCallback;
-  private ActivityResultLauncher<Intent> newContactLauncher;
 
   @Override
   public void onCreate(Bundle paramBundle) {
     super.onCreate(paramBundle);
 
     dcContext = DcHelper.getContext(requireContext());
-    newContactLauncher =
-        registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-              if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
-                int contactId =
-                    result.getData().getIntExtra(NewContactActivity.CONTACT_ID_EXTRA, 0);
-                if (contactId != 0) {
-                  selectedContacts.add(contactId);
-                  deselectedContacts.remove(contactId);
-                }
-                LoaderManager.getInstance(this)
-                    .restartLoader(0, null, ContactSelectionListFragment.this);
-              }
-            });
   }
 
   @Override
@@ -264,10 +243,6 @@ public class ContactSelectionListFragment extends Fragment
     return getActivity().getIntent().getBooleanExtra(MULTI_SELECT, false);
   }
 
-  private boolean isUnencrypted() {
-    return getActivity().getIntent().getBooleanExtra(SELECT_UNENCRYPTED_EXTRA, false);
-  }
-
   private void initializeCursor() {
     ContactSelectionListAdapter adapter =
         new ContactSelectionListAdapter(
@@ -292,20 +267,16 @@ public class ContactSelectionListFragment extends Fragment
     final boolean allowCreation = getActivity().getIntent().getBooleanExtra(ALLOW_CREATION, true);
     final boolean detectInviteLink =
         getActivity().getIntent().getBooleanExtra(DETECT_INVITE_LINK, false);
-    final boolean addCreateContactLink = allowCreation && isUnencrypted();
     final boolean addCreateGroupLinks =
         allowCreation && !isRelayingMessageContent(getActivity()) && !isMulti();
     final boolean addScanQRLink = allowCreation && !isMulti();
 
-    final int listflags =
-        DcContext.DC_GCL_ADD_SELF | (isUnencrypted() ? DcContext.DC_GCL_ADDRESS : 0);
     return new DcContactsLoader(
         getActivity(),
-        listflags,
+        DcContext.DC_GCL_ADD_SELF,
         cursorFilter,
         detectInviteLink,
         addCreateGroupLinks,
-        addCreateContactLink,
         addScanQRLink,
         false);
   }
@@ -345,19 +316,6 @@ public class ContactSelectionListFragment extends Fragment
               getContactSelectionListAdapter().getQrInviteData());
         }
       } else if (!isMulti() || !selectedContacts.contains(contactId)) {
-        if (contactId == DcContact.DC_CONTACT_ID_NEW_CLASSIC_CONTACT) {
-          Intent intent = new Intent(getContext(), NewContactActivity.class);
-          if (dcContext.mayBeValidAddr(cursorFilter)) {
-            intent.putExtra(NewContactActivity.ADDR_EXTRA, cursorFilter);
-          }
-          if (isMulti()) {
-            newContactLauncher.launch(intent);
-          } else {
-            requireContext().startActivity(intent);
-          }
-          return;
-        }
-
         selectedContacts.add(contactId);
         deselectedContacts.remove(contactId);
         contact.setChecked(true);

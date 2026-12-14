@@ -24,7 +24,6 @@ public class ConversationItemFooter extends LinearLayout {
   private ImageView viewsIcon;
   private ImageView bookmarkIndicatorView;
   private ImageView pinIndicatorView;
-  private ImageView emailIndicatorView;
   private ImageView locationIndicatorView;
   private DeliveryStatusView deliveryStatusView;
   private Integer textColor = null;
@@ -57,7 +56,6 @@ public class ConversationItemFooter extends LinearLayout {
     viewsIcon = findViewById(R.id.footer_views_icon);
     bookmarkIndicatorView = findViewById(R.id.footer_bookmark_indicator);
     pinIndicatorView = findViewById(R.id.footer_pin_indicator);
-    emailIndicatorView = findViewById(R.id.footer_email_indicator);
     locationIndicatorView = findViewById(R.id.footer_location_indicator);
     deliveryStatusView = new DeliveryStatusView(findViewById(R.id.delivery_indicator));
 
@@ -80,16 +78,6 @@ public class ConversationItemFooter extends LinearLayout {
     bookmarkIndicatorView.setVisibility(bookmark ? View.VISIBLE : View.GONE);
     pinIndicatorView.setVisibility(messageRecord.isPinned() ? View.VISIBLE : View.GONE);
     editedView.setVisibility(messageRecord.isEdited() ? View.VISIBLE : View.GONE);
-
-    int downloadState = messageRecord.getDownloadState();
-    if (messageRecord.isSecure()
-        || downloadState == DcMsg.DC_DOWNLOAD_AVAILABLE
-        || downloadState == DcMsg.DC_DOWNLOAD_FAILURE
-        || downloadState == DcMsg.DC_DOWNLOAD_IN_PROGRESS) {
-      emailIndicatorView.setVisibility(View.GONE);
-    } else {
-      emailIndicatorView.setVisibility(View.VISIBLE);
-    }
 
     locationIndicatorView.setVisibility(messageRecord.hasLocation() ? View.VISIBLE : View.GONE);
 
@@ -122,7 +110,6 @@ public class ConversationItemFooter extends LinearLayout {
     viewsIcon.setColorFilter(color);
     bookmarkIndicatorView.setColorFilter(color);
     pinIndicatorView.setColorFilter(color);
-    emailIndicatorView.setColorFilter(color);
     locationIndicatorView.setColorFilter(color);
     deliveryStatusView.setTint(color);
   }

@@ -11,6 +11,7 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
@@ -49,15 +50,14 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
   private static final String TAG = "GroupCreateActivity";
   public static final String EDIT_GROUP_CHAT_ID = "edit_group_chat_id";
   public static final String CREATE_BROADCAST = "create_broadcast";
-  public static final String UNENCRYPTED = "unencrypted";
   public static final String CLONE_CHAT_EXTRA = "clone_chat";
+  public static final String FOCUS_DESCRIPTION_EXTRA = "focus_description";
 
   private static final int PICK_CONTACT = 1;
   private static final int REQUEST_CODE_AVATAR = 2759;
 
   private DcContext dcContext;
 
-  private boolean unencrypted;
   private boolean broadcast;
   private EditText groupName;
   private EditText chatDescription;
@@ -75,7 +75,6 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
     dcContext = DcHelper.getContext(this);
     setContentView(R.layout.group_create_activity);
     broadcast = getIntent().getBooleanExtra(CREATE_BROADCAST, false);
-    unencrypted = getIntent().getBooleanExtra(UNENCRYPTED, false);
     Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
     getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_close_white_24dp);
 
@@ -89,14 +88,12 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
       isEdit = true;
       DcChat dcChat = dcContext.getChat(groupChatId);
       broadcast = dcChat.isOutBroadcast();
-      unencrypted = !dcChat.isEncrypted();
     }
 
     int chatId = getIntent().getIntExtra(CLONE_CHAT_EXTRA, 0);
     if (chatId != 0) {
       DcChat dcChat = dcContext.getChat(chatId);
       broadcast = dcChat.isOutBroadcast();
-      unencrypted = !dcChat.isEncrypted();
     }
 
     initializeResources();
@@ -123,8 +120,6 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
       title = getString(R.string.global_menu_edit_desktop);
     } else if (broadcast) {
       title = getString(R.string.new_channel);
-    } else if (unencrypted) {
-      title = getString(R.string.new_email);
     } else {
       title = getString(R.string.menu_new_group);
     }
@@ -172,11 +167,6 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
     if (broadcast) {
       groupName.setHint(R.string.channel_name);
       chatHints.setVisibility(View.VISIBLE);
-    } else if (unencrypted) {
-      avatar.setVisibility(View.GONE);
-      groupName.setHint(R.string.subject);
-      findViewById(R.id.chat_description_container).setVisibility(View.GONE);
-      chatHints.setVisibility(View.GONE);
     } else {
       chatHints.setVisibility(View.GONE);
     }
@@ -191,6 +181,16 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
         chatDescription.setText(description);
       } catch (RpcException e) {
         Log.e(TAG, "RPC error", e);
+      }
+
+      if (getIntent().getBooleanExtra(FOCUS_DESCRIPTION_EXTRA, false)) {
+        chatDescription.requestFocus();
+        chatDescription.setSelection(chatDescription.length());
+        int adjustMode =
+            getWindow().getAttributes().softInputMode
+                & WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST;
+        getWindow()
+            .setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE | adjustMode);
       }
     }
   }
@@ -257,7 +257,6 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
   public void onItemClick(int contactId) {
     if (contactId == DcContact.DC_CONTACT_ID_ADD_MEMBER) {
       Intent intent = new Intent(this, ContactMultiSelectionActivity.class);
-      intent.putExtra(ContactSelectionListFragment.SELECT_UNENCRYPTED_EXTRA, unencrypted);
       ArrayList<Integer> preselectedContacts = new ArrayList<>(getAdapter().getContacts());
       intent.putExtra(ContactSelectionListFragment.PRESELECTED_CONTACTS, preselectedContacts);
       startActivityForResult(intent, PICK_CONTACT);
@@ -276,8 +275,6 @@ public class GroupCreateActivity extends PassphraseRequiredActionBarActivity
       accId = rpc.getSelectedAccountId();
       if (broadcast) {
         groupChatId = rpc.createBroadcast(accId, groupName);
-      } else if (unencrypted) {
-        groupChatId = rpc.createGroupChatUnencrypted(accId, groupName);
       } else {
         groupChatId = rpc.createGroupChat(accId, groupName, false);
       }

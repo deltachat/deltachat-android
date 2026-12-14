@@ -358,6 +358,7 @@
     <string name="group_create_button">Δημιουργία ομάδας</string>
     <string name="group_add_members">Προσθήκη μελών</string>
     <string name="group_self_not_in_group">Πρέπει να είστε μέλος της ομάδας για να εκτελέσετε αυτήν την ενέργεια.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Κρυπτογράφηση</string>
     <string name="profile_shared_chats">Κοινόχρηστες συνομιλίες</string>
     <!-- deprecated, use string "contact" -->
@@ -452,8 +453,6 @@
     <string name="pref_outgoing_worse">Χειρότερη ποιότητα, μικρό μέγεθος</string>
     <string name="pref_vibrate">Δόνηση</string>
     <string name="pref_screen_security">Ασφάλεια οθόνης</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Να μην επιτρέπεται η καταγραφή της οθόνης (screenshots) στη λίστα με τα πρόσφατα και μέσα στην εφαρμογή</string>
     <string name="pref_screen_security_please_restart_hint">Για να εφαρμόσετε τη ρύθμιση ασφάλειας οθόνης, επανεκκινήστε την εφαρμογή.</string>
     <string name="pref_notifications">Ειδοποιήσεις</string>
     <string name="pref_notifications_show">Εμφάνιση</string>
@@ -632,7 +631,6 @@
     <string name="qrshow_join_contact_title">Κωδικός Πρόσκλησης QR</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Σάρωση για συνομιλία με %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Δεν υπάρχει σύνδεση στο διαδίκτυο, δεν είναι δυνατή η ρύθμιση κωδικού QR.</string>
     <string name="qraccount_qr_code_cannot_be_used">Ο σαρωμένος κωδικός QR δεν μπορεί να χρησιμοποιηθεί για τη δημιουργία νέου λογαριασμού.</string>
     <!-- first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter. -->
     <string name="secure_join_started">%1$s σας προσκάλεσε να συμμετάσχετε σε αυτήν την ομάδα.\n\nΑναμονή για απάντηση από τη συσκευή του %2$s…</string>

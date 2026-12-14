@@ -224,6 +224,7 @@
     <string name="group_create_button">Qrup yarat</string>
     <string name="group_add_members">Üzv elavə et</string>
     <string name="group_self_not_in_group">Bunu etmək üçün qrupun üzvü olmalısan.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Şifrələmə</string>
     <string name="profile_shared_chats">Çatlar göndərildi</string>
     <!-- deprecated, use string "contact" -->
@@ -272,8 +273,6 @@
     <string name="pref_outgoing_worse">Daha pis keyfiyyət, kiçik ölçülü</string>
     <string name="pref_vibrate">Vibrasiya</string>
     <string name="pref_screen_security">Ekran təhlükəsizliyi</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Son proqramlar siyahısında və proqramın daxilində ekran çəkməyi qadağan etmə</string>
     <string name="pref_screen_security_please_restart_hint">Ekranın təhlükəsizlik tənzimləmələrini tətbiq etmək üçün proqramı yenidən başladın.</string>
     <string name="pref_notifications">Bildirişlər</string>
     <string name="pref_notifications_show">Göstərmək</string>
@@ -350,7 +349,6 @@
     <string name="qrshow_join_contact_title">Dəvət QR-kodu</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">%1$silə əlaqə qurmaq üçün bunu skan edin</string>
-    <string name="qrshow_join_contact_no_connection_toast">İnternet bağlantısı yoxdur, QR kodunu qura bilmir.</string>
     <string name="contact_verified">%1$s yoxlanıldı.</string>
     <!-- notifications -->
     <string name="notify_reply_button">Cavab ver</string>

@@ -281,9 +281,10 @@
     <string name="menu_message_details">မက်ဆေ့ချ်အချက်အလက်</string>
     <string name="menu_copy_to_clipboard">ကလစ်ဘုတ်သို့ ကူးယူပါ</string>
     <string name="share_invite_link">ဖိတ်ကြားချက်လင့်ခ်ကို မျှဝေပါ</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">ဤလင့်ခ်ရှိသူတိုင်းသည် သင့်ပရိုဖိုင်ကိုကြည့်ရှုနိုင်ပြီး သင်နှင့်ချတ်စတင်နိုင်ပါသည်။ သင်ယုံကြည်ရသူများနှင့်သာ မျှဝေပါ။</string>
     <string name="invite_friends">သူငယ်ချင်းများကို ဖိတ်ခေါ်ပါ</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">ဒယ်လ်တာချတ် မှာ ကျွန်တော့်ကို ဆက်သွယ်ပါ-\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">ရွေးချယ်မှုကို ကူးယူပါ</string>
     <string name="menu_copy_link_to_clipboard">လင့်ခ်ကို ကူးယူပါ</string>
@@ -518,6 +519,7 @@
     <string name="please_enter_chat_name">ကျေးဇူးပြု၍ ချတ်အမည်ကို ရိုက်ထည့်ပါ</string>
     <string name="group_add_members">အဖွဲ့ဝင်များ ထည့်ပါ</string>
     <string name="group_self_not_in_group">သင်သည် ဤအဖွဲ့တွင် မရှိပါ</string>
+    <!-- deprecated -->
     <string name="profile_encryption">ကုဒ်ဝှက်စနစ်</string>
     <string name="profile_shared_chats">မျှဝေထားသော ချတ်များ</string>
     <!-- Separator between the list of actual members and past members -->
@@ -696,8 +698,6 @@
     <string name="pref_outgoing_worse">အရည်အသွေးနိမ့်</string>
     <string name="pref_vibrate">တုန်ခါရန်</string>
     <string name="pref_screen_security">မျက်နှာပြင် လုံခြုံရေး</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">မကြာသေးမီက အသုံးပြုထားသော အက်ပ်များစာရင်းတွင် မျက်နှာပြင်ကို ဝှက်ထားပါ</string>
     <string name="pref_screen_security_please_restart_hint">အပြောင်းအလဲများ သက်ရောက်ရန် အက်ပ်ကို ပြန်လည်စတင်ပါ။</string>
     <string name="pref_notifications">အသိပေးချက်များ</string>
     <string name="pref_mention_notifications">မန်ရှင်း အသိပေးချက်များ</string>
@@ -942,7 +942,6 @@
     <string name="qrshow_join_contact_title">အဆက်အသွယ်အဖြစ် ဝင်ရောက်ရန်</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">%1$s နှင့် ချတ်လုပ်ရန် စကင်ဖတ်ပါ</string>
-    <string name="qrshow_join_contact_no_connection_toast">ချိတ်ဆက်မှု မရှိပါ</string>
     <string name="set_name_and_avatar_explain">အမည်နှင့် ရုပ်ပုံကို သတ်မှတ်ပါ</string>
     <string name="please_enter_name">ကျေးဇူးပြု၍ အမည်ကို ရိုက်ထည့်ပါ</string>
     <string name="qraccount_qr_code_cannot_be_used">ဤ QR ကုဒ်ကို အသုံးပြု၍ မရပါ</string>

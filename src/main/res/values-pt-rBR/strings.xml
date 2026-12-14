@@ -295,7 +295,7 @@
     <string name="menu_copy_to_clipboard">Copiar para a área de transferência</string>
     <string name="share_invite_link">Compartilhar link de convite</string>
     <string name="invite_friends">Convidar amigos</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Fale comigo no Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Copiar seleção</string>
     <string name="menu_copy_link_to_clipboard">Copiar link</string>
@@ -524,6 +524,7 @@
     <string name="group_create_button">Criar grupo</string>
     <string name="group_add_members">Adicionar participantes</string>
     <string name="group_self_not_in_group">É preciso ser um participante do grupo para fazer isso.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Criptografia</string>
     <string name="profile_shared_chats">Conversas compartilhadas</string>
     <!-- deprecated, use string "contact" -->
@@ -655,8 +656,6 @@
     <string name="pref_outgoing_worse">Pior qualidade, tamanho pequeno</string>
     <string name="pref_vibrate">Vibrar</string>
     <string name="pref_screen_security">Segurança da tela</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Não exibir capturas de tela na lista de recentes e no aplicativo</string>
     <string name="pref_screen_security_please_restart_hint">Para aplicar as configurações de segurança da tela, por favor, reinicie o aplicativo.</string>
     <string name="pref_notifications">Notificações</string>
     <string name="pref_notifications_show">Exibir</string>
@@ -837,7 +836,6 @@
     <string name="qrshow_join_contact_title">Código QR de convite</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Escanear para estabelecer contato com %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Sem conexão à rede não é possível realizar configuração por código QR.</string>
     <string name="qraccount_qr_code_cannot_be_used">O código QR lido não pode ser usado para configurar uma nova conta.</string>
     <!-- first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter. -->
     <string name="secure_join_started">%1$ste convidou para entrar neste grupo.\n\nEsperando o dispositivo de %2$s responder...</string>

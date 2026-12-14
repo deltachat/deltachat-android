@@ -262,6 +262,7 @@
     <string name="group_create_button">Crea unu grupu</string>
     <string name="group_add_members">Annanghe mambros</string>
     <string name="group_self_not_in_group">Depes èssre unu membru de su grupu pro fàghere cust\'atzione.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Tzifradura</string>
     <string name="profile_shared_chats">Tzarradas cumpartzidas</string>
     <!-- deprecated, use string "contact" -->
@@ -326,8 +327,6 @@
     <string name="pref_outgoing_worse">Calidade pègius, mannària minore</string>
     <string name="pref_vibrate">Vibratzione</string>
     <string name="pref_screen_security">Seguresa de s\'ischermu</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Pedi de blocare sas ischermadas in sa lista de sos reghentes e in intro de s\'aplicatzione</string>
     <string name="pref_screen_security_please_restart_hint">Pro aplicare s\'impostatzione de seguresa de s\'ischermu torra a allùghere s\'aplicatzione.</string>
     <string name="pref_notifications">Notìficas</string>
     <string name="pref_notifications_show">Ammustra</string>

@@ -222,7 +222,7 @@
         <item quantity="other">%d выбрано</item>
     </plurals>
     <string name="selected">Выбрано</string>
-    <string name="self">Я</string>
+    <string name="self">Вы</string>
     <string name="draft">Черновик</string>
     <string name="image">Изображение</string>
     <!-- Used in summaries as "Draft: Reply", similar as "Draft: Image". Use a noun here, not a verb (not: "to reply") -->
@@ -368,9 +368,10 @@
     <string name="menu_message_details">Информация о сообщении</string>
     <string name="menu_copy_to_clipboard">Копировать в буфер обмена</string>
     <string name="share_invite_link">Поделиться ссылкой-приглашением</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Кто угодно, у кого есть эта ссылка, сможет просмотреть ваш профиль и начать с вами беседу. Делитесь ею только с теми людьми, которым вы доверяете.</string>
     <string name="invite_friends">Пригласить друзей</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Свяжитесь со мной через Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Копировать выделенное</string>
     <string name="menu_copy_link_to_clipboard">Копировать ссылку</string>
@@ -445,7 +446,7 @@
     <string name="message_pinned_by_you">Вы закрепили сообщение</string>
     <string name="message_pinned_by_other">Сообщение закреплено %1$s</string>
     <string name="message_unpinned_by_you">Вы открепили сообщение</string>
-    <string name="message_unpinned_by_other">Сообщение откреплено %1$s</string>
+    <string name="message_unpinned_by_other">%1$s открепляет сообщение</string>
     <string name="ConversationFragment_quoted_message_not_found">Исходное сообщение не найдено</string>
     <string name="reply_privately">Ответить лично</string>
     <string name="source_code">Исходный код</string>
@@ -650,6 +651,7 @@
     <string name="please_enter_chat_name">Пожалуйста, введите имя.</string>
     <string name="group_add_members">Добавить участников</string>
     <string name="group_self_not_in_group">Вы должны быть участником группы, чтобы выполнить это действие.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Шифрование</string>
     <string name="profile_shared_chats">Общие чаты</string>
     <!-- Separator between the list of actual members and past members -->
@@ -819,10 +821,10 @@
     <string name="ask_send_files_to_chat">Отправить %1$d файла(ов) в \"%2$s\"?</string>
     <string name="ask_send_files_to_selected_chats">Отправить %1$d файл(ов) в %2$d чата(ов)?</string>
     <!-- Used in notifications when videos are being prepared before they are recoded -->
-    <string name="video_preparing">Подготовка медиа...</string>
+    <string name="video_preparing">Подготовка медиафайлов…</string>
     <!-- Used in notifications when videos are being recoded for smaller sizes before sending -->
-    <string name="video_compressing">Сжатие видео...</string>
-    <string name="video_recode_busy">Другое видео все еще обрабатывается, пожалуйста подождите.</string>
+    <string name="video_compressing">Сжатие видео…</string>
+    <string name="video_recode_busy">Другое видео ещё обрабатывается, пожалуйста, подождите.</string>
     <string name="share_text_multiple_chats">Отправить текст в %1$d чата(ов)?\n\n\"%2$s\"</string>
     <string name="share_abort">Общий доступ прерван из-за отсутствия необходимых разрешений.</string>
 
@@ -845,8 +847,6 @@
     <string name="pref_outgoing_worse">Низкое качество, экономия данных</string>
     <string name="pref_vibrate">Вибрация</string>
     <string name="pref_screen_security">Безопасность экрана</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Запрос на блокировку скриншотов в списке недавних и внутри приложения</string>
     <string name="pref_screen_security_please_restart_hint">Перезапустите приложение для применения настроек безопасности экрана.</string>
     <string name="pref_notifications">Уведомления</string>
     <string name="pref_mention_notifications">Упоминания</string>
@@ -888,9 +888,9 @@
     <string name="pref_backup">Резервное копирование</string>
     <string name="pref_backup_explain">Резервное копирование чатов на внешний носитель</string>
     <string name="pref_backup_export_explain">Резервная копия поможет вам восстановить данные на этом или на другом устройстве.\n\nРезервная копия содержит все сообщения, контакты и чаты, а также параметры сквозного шифрования Autocrypt. Храните файл резервной копии в безопасном месте или удалите его при первой возможности.</string>
-    <string name="pref_backup_export_this">Экспортировать профиль</string>
+    <string name="pref_backup_export_this">Экспортировать этот профиль</string>
     <!-- the placeholder will be replaced by the number of profiles to export; the number is always larger than 1 -->
-    <string name="pref_backup_export_all">Экспорт всех %1$d профилей</string>
+    <string name="pref_backup_export_all">Экспортировать все профили (%1$d)</string>
     <!-- deprecated, use pref_backup_export_this instead -->
     <string name="pref_backup_export_start_button">Начать резервное копирование</string>
     <string name="pref_backup_written_to_x">Резервная копия успешно записана в \"%1$s\".</string>
@@ -1097,7 +1097,6 @@
     <string name="qrshow_join_contact_title">QR-код приглашения</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Отсканируйте, чтобы начать чат с %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Нет соединения с интернетом, невозможно выполнить настройку QR-кода.</string>
     <string name="set_name_and_avatar_explain">Укажите имя, которое будут видеть ваши контакты. Вы также можете установить изображение профиля.</string>
     <string name="please_enter_name">Введите имя.</string>
     <string name="qraccount_qr_code_cannot_be_used">Отсканированный QR-код не может быть использован для создания нового профиля.</string>
@@ -1182,6 +1181,8 @@
     <string name="global_menu_help_about_desktop">О Delta Chat</string>
     <string name="global_menu_file_open_desktop">Открыть Delta Chat</string>
     <string name="global_menu_minimize_to_tray">Свернуть</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Свернуть</string>
     <string name="no_account_selected">Выберите или создайте новый профиль</string>
     <string name="no_chat_selected_suggestion_desktop">Выберите или создайте новый чат</string>
     <string name="write_message_desktop">Напишите сообщение</string>
@@ -1198,6 +1199,8 @@
     <string name="export_backup_desktop">Экспорт резервной копии</string>
     <string name="message_detail_sent_desktop">Отправлено</string>
     <string name="message_detail_received_desktop">Получено</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Последнее обновление</string>
     <string name="menu.view.developer.open.log.folder">Открыть папку журналов</string>
     <string name="menu.view.developer.open.current.log.file">Открыть текущий файл журнала</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Значок в системном трее нельзя отключить, поскольку Delta Chat был запущен с параметром --minimized.</string>

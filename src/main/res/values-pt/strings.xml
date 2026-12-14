@@ -360,6 +360,7 @@
     <string name="please_enter_chat_name">Por favor introduz um nome.</string>
     <string name="group_add_members">Adicionar membros</string>
     <string name="group_self_not_in_group">Tem de ser membro do grupo para realizar a ação.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Encriptação</string>
     <!-- deprecated, use string "contact" -->
     <string name="tab_contact">Contacto</string>
@@ -421,8 +422,6 @@
     <string name="pref_outgoing_worse">Pior qualidade, poupa em dados</string>
     <string name="pref_vibrate">Vibrar</string>
     <string name="pref_screen_security">Segurança do ecrã</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Bloquear capturas de ecrã na lista atualizada e no aplicativo</string>
     <string name="pref_screen_security_please_restart_hint">Para aplicar a configuração de segurança do ecrã, reinicie o aplicativo.</string>
     <string name="pref_notifications">Notificações</string>
     <!-- Title for the "Calls" notification setting. This is a plural noun, not a verb. -->

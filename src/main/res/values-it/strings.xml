@@ -56,6 +56,8 @@
     <string name="muted">Silenziato</string>
     <string name="ephemeral_messages">Messaggi a Scomparsa</string>
     <string name="ephemeral_messages_hint">Si applica a tutti i membri di questa chat; possono comunque copiare, salvare e inoltrare i messaggi.</string>
+    <!-- Apply setting as "Disappearing Messages" for everyone -->
+    <string name="set_for_everyone">Applica a Tutti</string>
     <string name="save">Salva</string>
     <string name="chat">Chat</string>
     <string name="media">Media</string>
@@ -353,9 +355,12 @@
     <string name="menu_message_details">Informazioni Messaggio</string>
     <string name="menu_copy_to_clipboard">Copia negli Appunti</string>
     <string name="share_invite_link">Condividi Collegamento D\'Invito</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Chiunque abbia questo collegamento può visualizzare il tuo profilo e iniziare una chat con te. Condividilo solo con persone di cui ti fidi.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Condividi solo con persone che conosci</string>
     <string name="invite_friends">Invita Amici</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Contattami su Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Copia Selezione</string>
     <string name="menu_copy_link_to_clipboard">Copia Collegamento</string>
@@ -587,6 +592,22 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Blocca Registrazione</string>
 
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Tutti i membri possono aggiungere e rimuovere altri utenti.</string>
+    <string name="chat_card_channel_explain">Aggiungi membri inviando loro un invito.</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Nessuna chat in comune</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Siete entrambi membri di \"%1$s\"</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Siete entrambi membri di \"%1$s\" e %2$d altra chat</item>
+        <item quantity="many">Siete entrambi membri di \"%1$s\" e %2$d altre chats</item>
+        <item quantity="other">Siete entrambi membri di \"%1$s\" e %2$d altre chats</item>
+    </plurals>
+    <string name="chat_card_set_description">Aggiungi descrizione</string>
+    <string name="invite_via_link_or_qr_code">Invita tramite Link o codice QR</string>
+
     <!-- mailing lists -->
     <string name="mailing_list">Elenco di Distribuzione</string>
 
@@ -627,6 +648,7 @@
     <string name="please_enter_chat_name">Inserisci un nome.</string>
     <string name="group_add_members">Aggiungi Membri</string>
     <string name="group_self_not_in_group">Devi essere un membro del gruppo per fare questa azione.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Crittografia</string>
     <string name="profile_shared_chats">Chat in Comune</string>
     <!-- Separator between the list of actual members and past members -->
@@ -822,8 +844,7 @@
     <string name="pref_outgoing_worse">Qualità peggiore, dimensione ridotta</string>
     <string name="pref_vibrate">Vibra</string>
     <string name="pref_screen_security">Sicurezza Schermo</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Richiesta blocco delle schermate nella lista recenti e all\'interno dell\'app</string>
+    <string name="pref_screen_security_explain">Blocca gli screenshot e impedisci ai comuni assistenti basati su IA di scansionare i tuoi messaggi</string>
     <string name="pref_screen_security_please_restart_hint">Per attivare la sicurezza dello schermo per piacere riavvia l\'app.</string>
     <string name="pref_notifications">Notifiche</string>
     <string name="pref_mention_notifications">Menzioni</string>
@@ -1074,7 +1095,8 @@
     <string name="qrshow_join_contact_title">Codice QR Invito</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Scansionalo per chattare con %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Nessuna connessione internet, impossibile effettuare l\'impostazione tramite codice QR.</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">Non riesci a scansionare il codice?</string>
     <string name="set_name_and_avatar_explain">Imposta un nome che i tuoi contatti riconosceranno. Puoi anche impostare un\'immagine del profilo.</string>
     <string name="please_enter_name">Per piacere inserisci un nome.</string>
     <string name="qraccount_qr_code_cannot_be_used">Il codice QR scansionato non può essere utilizzato per creare un nuovo profilo.</string>
@@ -1159,6 +1181,8 @@
     <string name="global_menu_help_about_desktop">Informazioni Delta Chat</string>
     <string name="global_menu_file_open_desktop">Apri Delta Chat</string>
     <string name="global_menu_minimize_to_tray">Minimizza</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Sposta in Secondo Piano</string>
     <string name="no_account_selected">Seleziona un profilo o creane uno nuovo</string>
     <string name="no_chat_selected_suggestion_desktop">Seleziona una chat o crea una nuova chat</string>
     <string name="write_message_desktop">Scrivi un messaggio</string>
@@ -1175,6 +1199,8 @@
     <string name="export_backup_desktop">Esporta Backup</string>
     <string name="message_detail_sent_desktop">inviato</string>
     <string name="message_detail_received_desktop">ricevuto</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Ultimo Aggiornamento</string>
     <string name="menu.view.developer.open.log.folder">Apri Cartella Registro</string>
     <string name="menu.view.developer.open.current.log.file">Apri File Registro Corrente</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">L\'icona nella barra delle applicazioni non può essere disabilitata poiché Delta Chat è stato avviato con l\'opzione --minimizzato.</string>

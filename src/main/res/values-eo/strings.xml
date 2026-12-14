@@ -56,6 +56,8 @@
     <string name="muted">Silentigita</string>
     <string name="ephemeral_messages">Memviŝontaj mesaĝoj</string>
     <string name="ephemeral_messages_hint">Aplikebla al ĉiuj anoj de tiu ĉi babilejo; ili ajnkaze povas kopii, konservi kaj plusendi mesaĝojn.</string>
+    <!-- Apply setting as "Disappearing Messages" for everyone -->
+    <string name="set_for_everyone">Agordu por ĉiuj</string>
     <string name="save">Konservi</string>
     <string name="chat">Babilo</string>
     <string name="media">Aŭdovidaĵoj</string>
@@ -252,6 +254,18 @@
     <string name="webxdc_store_url">Apelektila URL</string>
     <string name="webxdc_store_url_explain">Se agordata, la URL estos uzata kiel apelektilo anstataŭ la defaŭlta</string>
     <string name="webxdc_draft_hint">Tuŝeti \"Sendu\" por kunhavigi</string>
+    <!-- The placeholder is replaced by the name of a Mini App that wants to have microphone access. -->
+    <string name="webxdc_perm_ask_microphone">Ĉu permesi \"%1$s\" uzi vian mikrofonon?</string>
+    <!-- The placeholder is replaced by the name of a Mini App that wants to have camera access. -->
+    <string name="webxdc_perm_ask_camera">Ĉu permesi \"%1$s\" uzi vian kameraon? </string>
+    <!-- The placeholder is replaced by the name of a Mini App that wants to have camera and microphone access. -->
+    <string name="webxdc_perm_ask_camera_microphone">Ĉu permesi \"%1$s\" uzi vian kameraon kaj mikrofonon?</string>
+    <!-- The placeholder is replaced by the name of a Mini App that wants to have access to the current location. -->
+    <string name="webxdc_perm_ask_location">Ĉu permesi \"%1$s\" aliri vian lokiĝon?</string>
+    <!-- The placeholder is replaced by the name of a Mini App that wants to have access to motion/orientation sensors. -->
+    <string name="webxdc_perm_ask_sensors">Ĉu permesi \"%1$s\" aliri delokigajn sentilojn?</string>
+    <string name="webxdc_perm_denied_settings">Mankas permesojn por Delta Chat. Bonvole provizu la necesajn permesojn pri Delta Chat en la agordoj de Android.</string>
+    <string name="webxdc_perm_reset">Restarigu permesojn</string>
     <string name="home">Hejmo</string>
     <string name="games">Ludoj</string>
     <string name="tools">Iloj</string>
@@ -272,6 +286,9 @@
     <string name="purple">Purpura</string>
     <string name="magenta">Malva</string>
     <string name="white">Blanka</string>
+
+    <!-- Used to display some progress in percent. Placeholder will be replaced by a number, resulting in eg. "50%", which may be translated to "50 %" in French or "%50" in Turkish.  -->
+    <string name="progress_percent">%1$d%%</string>
 
     <string name="zoom">Grandeco</string>
     <string name="small">Malgranda</string>
@@ -303,6 +320,7 @@
         <item quantity="one">%d vido</item>
         <item quantity="other">%d vidoj</item>
     </plurals>
+    <string name="email">Retpoŝto</string>
     <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
     <string name="new_email">Nova retpoŝtmesaĝo </string>
     <!-- the "Subject" of an email, use the term common in classic email apps -->
@@ -324,9 +342,10 @@
     <string name="menu_message_details">Mesaĝ-detaloj</string>
     <string name="menu_copy_to_clipboard">Kopii al tondujo</string>
     <string name="share_invite_link">Kunhavigu invitigilon</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Ajnulo per tiu ligilo povas rigardi vian profilon kaj eki babiladon kun vi. Kunhavigu nur kun fidindaj homoj.</string>
     <string name="invite_friends">Invitu amikojn</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Kontaktu min per Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopii tion, kion vi elstarigis</string>
     <string name="menu_copy_link_to_clipboard">Kopii Ligilon</string>
@@ -347,6 +366,8 @@
     <string name="show_in_chat">Afiŝu en la babilejo</string>
     <string name="show_app_in_chat">Montru apon en la babilejo</string>
     <string name="menu_share">Kunhavigi</string>
+    <!-- "to allow," for example a permission -->
+    <string name="allow">Permesu</string>
     <!-- Verb "to block sth." usually a mailing list or a contact, not a noun -->
     <string name="block">Bloki</string>
     <string name="menu_block_contact">Bloki kontakton</string>
@@ -528,16 +549,43 @@
     <string name="chat_new_group_hint">Aliuloj vidos tiun ĉi grupon nur kiam vi estos sendita la unuan mesaĝon.</string>
     <string name="chat_record_slide_to_cancel">Gliti por nuligi</string>
     <string name="chat_record_explain">Tuŝadi por registri voĉan mesaĝon, maltuŝadi por sendi</string>
+    <string name="chat_no_chats_yet_title">Neniu babilo.\nPremu \"+\" por eki novan babilon.</string>
     <string name="chat_all_archived">Ĉiuj babiloj enarĥivigitaj.\nPremu \"+\" por komenci novan babilon.</string>
     <string name="chat_share_with_title">Kunhavigi kun</string>
     <!-- Noun, shown as a placeholder for the message input bar (so if the user has not typed a message yet) -->
     <string name="chat_input_placeholder">Mesaĝo</string>
     <string name="chat_archived_label">Enarĥivigitaj</string>
+    <string name="chat_request_label">Peto</string>
     <string name="chat_no_messages">Neniu mesaĝo.</string>
     <string name="chat_self_talk_subtitle">Mesaĝoj senditaj al mi mem</string>
+    <string name="archive_empty_hint">Enarkivitaj babilejoj aperos ĉi tie.</string>
     <!-- Action to add a message to "Saved Messages". The longer form (instead of "Save" only) is needed esp. on desktop to make clear this is not about saving a file to disk -->
     <string name="save_message">Konservi</string>
     <string name="saved_messages">Konservitaj mesaĝoj</string>
+    <string name="saved_messages_explain">Plusendu mesaĝojn ĉi tie por facila aliro\n\n• Prenu notojn aŭ voĉajn memorojn\n\n• Alkroĉu aŭdvidaĵojn por konservi ilin</string>
+    <!-- Should match "Saved" from "Saved messages" -->
+    <string name="saved">Konservita</string>
+    <string name="attachment_failed_to_load">La alkroĉaĵa ŝarĝo fiaskis</string>
+    <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
+    <string name="lock_recording">Fiksiĝemigu registradon</string>
+
+    <!-- mailing lists -->
+    <string name="mailing_list">Dissendolisto</string>
+
+    <!-- webxdc -->
+    <!-- "Start" button for an app -->
+    <string name="start_app">Lanĉu</string>
+    <!-- this is a warning that is shown when one tries to send something to a chat that is not yet accepted. -->
+    <string name="accept_request_first">Bonvole akceptu la babilan peton unue.</string>
+    <!-- title shown above a list of chats where one should be selected (eg. when sharing files from a webxdc). the placeholder will be replaced by a file name -->
+    <string name="send_file_to">Sendu \"%1$s\" al...</string>
+    <!-- title shown above a list contacts where one should be selected (eg. when a webxdc attempts to send a message to a chat) -->
+    <string name="send_message_to">Sendu mesaĝon al...</string>
+
+    <!-- punycode warning / labeled links -->
+    <string name="puny_code_warning_header">Suspektinda ligilo trovita</string>
+    <!-- placeholder contains the hostname converted to ascii -->
+    <string name="puny_code_warning_question">Ĉu vi certas viziti %1$s?</string>
     <!-- search -->
     <string name="search">Serĉi</string>
     <string name="search_explain">Serĉi babilojn, kontaktojn, kaj mesaĝojn</string>
@@ -548,6 +596,7 @@
     <string name="group_create_button">Krei grupon</string>
     <string name="group_add_members">Aldoni anojn</string>
     <string name="group_self_not_in_group">Vi devas esti grupano por fari tion.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Ĉifrado</string>
     <string name="profile_shared_chats">Kunhavigitaj babiloj</string>
     <!-- deprecated, use string "contact" -->
@@ -591,8 +640,6 @@
     <string name="pref_enter_sends_explain">Premado de la Eniga klavo sendos mesaĝojn</string>
     <string name="pref_vibrate">Vibrado</string>
     <string name="pref_screen_security">Ekrana sekureco</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Neebligi ekrankopiojn en la listo de ĵus uzitaj aplikaĵoj kaj ene de la aplikaĵo mem</string>
     <string name="pref_notifications">Sciigoj</string>
     <string name="pref_notifications_show">Montri</string>
     <string name="pref_notifications_priority">Prioritato</string>

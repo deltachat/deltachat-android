@@ -44,13 +44,7 @@ public class RelayListActivity extends BaseActionBarActivity
   private Rpc rpc;
   private int accId;
 
-  /**
-   * QR provided via Intent extras needs to be saved to pass it to QrCodeHandler when authorization
-   * finishes
-   */
-  private String qrData = null;
-
-  private ActivityResultLauncher<Intent> screenLockLauncher;
+  private ScreenLockUtil.AuthorizedRunner authorizedRunner;
   private ActivityResultLauncher<Intent> qrScannerLauncher;
 
   /** Relay selected for context menu via onRelayLongClick() */
@@ -61,6 +55,7 @@ public class RelayListActivity extends BaseActionBarActivity
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_relay_list);
 
+    authorizedRunner = new ScreenLockUtil.AuthorizedRunner(this);
     qrScannerLauncher =
         registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -69,21 +64,6 @@ public class RelayListActivity extends BaseActionBarActivity
                 IntentResult scanResult =
                     IntentIntegrator.parseActivityResult(result.getResultCode(), result.getData());
                 new QrCodeHandler(this).handleOnlyAddRelayQr(scanResult.getContents(), null);
-              }
-            });
-    screenLockLauncher =
-        registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-              if (result.getResultCode() != RESULT_OK) {
-                // if user canceled unlocking, then finish
-                finish();
-                return;
-              }
-              // user authorized, then proceed to handle the QR data
-              if (qrData != null) {
-                new QrCodeHandler(this).handleOnlyAddRelayQr(qrData, null);
-                qrData = null;
               }
             });
 
@@ -105,18 +85,14 @@ public class RelayListActivity extends BaseActionBarActivity
     // Apply insets to prevent fab from being covered by system bars
     ViewUtil.applyWindowInsetsAsMargin(fabAdd);
 
-    qrData = getIntent().getStringExtra(EXTRA_QR_DATA);
+    String qrData = getIntent().getStringExtra(EXTRA_QR_DATA);
     if (qrData != null) {
       // when the activity is opened with a QR data, we need to ask for authorization first
-      boolean result =
-          ScreenLockUtil.applyScreenLock(
-              this,
-              getString(R.string.add_transport),
-              getString(R.string.enter_system_secret_to_continue),
-              screenLockLauncher);
-      if (!result) {
-        new QrCodeHandler(this).handleOnlyAddRelayQr(qrData, null);
-      }
+      authorizedRunner.run(
+          getString(R.string.add_transport),
+          getString(R.string.enter_system_secret_to_continue),
+          () -> new QrCodeHandler(this).handleOnlyAddRelayQr(qrData, null),
+          this::finish);
     }
 
     fabAdd.setOnClickListener(

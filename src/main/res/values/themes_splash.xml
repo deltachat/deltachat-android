@@ -3,7 +3,7 @@
 <resources>
 
     <style
-        name="TextSecure.Splash"
+        name="TextSecure.DynamicTheme"
         parent="@style/TextSecure.LightNoActionBar">
     </style>
 

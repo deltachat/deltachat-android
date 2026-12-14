@@ -303,6 +303,7 @@
     <string name="group_create_button">Oprette gruppe</string>
     <string name="group_add_members">Tilføj medlemmer</string>
     <string name="group_self_not_in_group">Man skal være medlem af gruppen for at udføre denne handling.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Kryptering</string>
     <string name="profile_shared_chats">Delte samtaler</string>
     <!-- deprecated, use string "contact" -->
@@ -388,8 +389,6 @@
     <string name="pref_outgoing_worse">Dårligere kvalitet mindre størrelse</string>
     <string name="pref_vibrate">Vibrer</string>
     <string name="pref_screen_security">Skærmsikkerhed</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Forespørgsel om at blokere skærmbilleder i seneste liste og i programmet</string>
     <string name="pref_screen_security_please_restart_hint">Genstart programmet for at anvende skærm sikkerhed.</string>
     <string name="pref_notifications">Notifikationer</string>
     <string name="pref_notifications_show">Vis</string>
@@ -546,7 +545,6 @@
     <string name="qrshow_join_contact_title">QR-invitationskode</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Skan dette for at indstille kontakt med %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Ingen internet forbindelse, kan ikke udføre QR kode opsætning.</string>
     <string name="qraccount_qr_code_cannot_be_used">Den skannede QR-kode kan ikke bruges til at opsætte en ny konto.</string>
     <string name="contact_verified">%1$s bekræftet.</string>
     <!-- notifications -->

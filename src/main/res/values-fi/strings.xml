@@ -323,7 +323,7 @@
     <string name="menu_copy_to_clipboard">Kopioi leikepöydälle</string>
     <string name="share_invite_link">Jaa kutsulinkki</string>
     <string name="invite_friends">Kutsu kavereita</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Ota yhteys Delta Chatin kautta:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopioi valinta</string>
     <string name="menu_copy_link_to_clipboard">Kopioi linkki</string>
@@ -564,6 +564,7 @@
     <string name="please_enter_chat_name">Syötä nimi.</string>
     <string name="group_add_members">Lisää jäseniä</string>
     <string name="group_self_not_in_group">Sinun täytyy olla ryhmän jäsen suorittaaksesi tämän toiminnon.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Salaus</string>
     <string name="profile_shared_chats">Jaetut keskustelut</string>
     <!-- Separator between the list of actual members and past members -->
@@ -744,8 +745,6 @@
     <string name="pref_outgoing_worse">Huonompi laatu, pienempi koko</string>
     <string name="pref_vibrate">Värinä</string>
     <string name="pref_screen_security">Näytön turvallisuus</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Pyydä järjestelmää estämään näyttökuvien ottaminen sovelluksessa ja äskettäiset -näkymässä</string>
     <string name="pref_screen_security_please_restart_hint">Näyttölukon käyttöönotto vaatii sovelluksen uudelleenkäynnistyksen.</string>
     <string name="pref_notifications">Ilmoitukset</string>
     <string name="pref_mention_notifications">Maininnat</string>
@@ -984,7 +983,6 @@
     <string name="qrshow_join_contact_title">QR-kutsukoodi</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Skannaa aloittaaksesi keskustelun käyttäjän %1$s kanssa</string>
-    <string name="qrshow_join_contact_no_connection_toast">Ei internetyhteyttä, QR-koodin luominen ei onnistu.</string>
     <string name="set_name_and_avatar_explain">Aseta nimi jonka yhteystietosi tunnistavat. Voit myös asettaa profiilikuvan.</string>
     <string name="please_enter_name">Syötä nimi.</string>
     <string name="qraccount_qr_code_cannot_be_used">Uutta tiliä ei voida luoda skannatulla QR-koodilla.</string>

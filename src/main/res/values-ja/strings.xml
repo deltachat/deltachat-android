@@ -299,6 +299,7 @@
     <string name="group_create_button">グループ作成</string>
     <string name="group_add_members">メンバーを追加</string>
     <string name="group_self_not_in_group">グループのメンバーしかが実行されないアクションです。</string>
+    <!-- deprecated -->
     <string name="profile_encryption">暗号化</string>
     <string name="profile_shared_chats">共有チャット</string>
     <!-- deprecated, use string "contact" -->
@@ -373,8 +374,6 @@
     <string name="pref_outgoing_worse">低画質・サイズが小さい</string>
     <string name="pref_vibrate">振動</string>
     <string name="pref_screen_security">画面セキュリティ</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">アプリ内や「最近使ったアプリ」でスクリーンショットを禁止する</string>
     <string name="pref_screen_security_please_restart_hint">画面のセキュリティ設定を適用してアプリを再起動してください。</string>
     <string name="pref_notifications">通知</string>
     <string name="pref_notifications_show">表示</string>
@@ -529,7 +528,6 @@
     <string name="qrshow_join_contact_title">自分のQRｺｰﾄﾞ</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">スキャンして%1$sに連絡します。</string>
-    <string name="qrshow_join_contact_no_connection_toast">インターネットに接続されていないので、QRコードの設定ができません。</string>
     <string name="contact_verified">%1$sを確認しました。</string>
     <!-- notifications -->
     <string name="notify_reply_button">返信</string>
