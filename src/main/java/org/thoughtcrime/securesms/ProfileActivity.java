@@ -379,22 +379,17 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
 
   private void onShare() {
     Intent composeIntent = new Intent();
-    DcContact dcContact = dcContext.getContact(contactId);
-    if (dcContact.isKeyContact()) {
-      try {
-        byte[] vcard =
-            rpc.makeVcard(rpc.getSelectedAccountId(), Collections.singletonList(contactId))
-                .getBytes();
-        Uri vcardUri =
-            PersistentBlobProvider.getInstance().create(this, vcard, "text/vcard", "contact.vcf");
-        ArrayList<Uri> uris = new ArrayList<>();
-        uris.add(vcardUri);
-        ShareUtil.setSharedUris(composeIntent, uris);
-      } catch (RpcException e) {
-        Log.e(TAG, "Failed to create vCard for sharing contactId=" + contactId, e);
-      }
-    } else {
-      ShareUtil.setSharedText(composeIntent, dcContact.getAddr());
+    try {
+      byte[] vcard =
+          rpc.makeVcard(rpc.getSelectedAccountId(), Collections.singletonList(contactId))
+              .getBytes();
+      Uri vcardUri =
+          PersistentBlobProvider.getInstance().create(this, vcard, "text/vcard", "contact.vcf");
+      ArrayList<Uri> uris = new ArrayList<>();
+      uris.add(vcardUri);
+      ShareUtil.setSharedUris(composeIntent, uris);
+    } catch (RpcException e) {
+      Log.e(TAG, "Failed to create vCard for sharing contactId=" + contactId, e);
     }
     ConversationListRelayingActivity.start(this, composeIntent);
   }
