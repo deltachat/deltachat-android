@@ -86,6 +86,11 @@ public class MessageInfoDialogFragment extends BottomSheetDialogFragment
     return fragment;
   }
 
+  @Override
+  public int getTheme() {
+    return R.style.BottomSheetDialog;
+  }
+
   @Nullable
   @Override
   public View onCreateView(
