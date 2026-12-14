@@ -58,9 +58,7 @@ public class ProfileAvatarItem extends LinearLayout implements RecipientModified
       recipient = new Recipient(getContext(), dcChat);
       name = dcChat.getName();
 
-      if (dcChat.isMailingList()) {
-        subtitle = dcChat.getMailinglistAddr();
-      } else if (dcChat.isOutBroadcast()) {
+      if (dcChat.isOutBroadcast()) {
         subtitle =
             getContext()
                 .getResources()
