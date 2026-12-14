@@ -137,7 +137,7 @@ public class ConversationCardAdapter
         @NonNull Listener listener) {
       unbind(glideRequests);
       header.set(glideRequests, card.chat, card.contact, card.members);
-      header.setAvatarClickListener(v -> listener.onProfileClicked());
+      header.setOnClickListener(v -> listener.onProfileClicked());
       if (card.subtitle != null) {
         subtitle.setText(card.subtitle);
         subtitle.setVisibility(View.VISIBLE);
