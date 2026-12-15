@@ -150,9 +150,9 @@ public class ConversationCardAdapter
         header.hideBadge();
       }
       if (canEditAvatar) {
-	  header.setAvatarClickListener(v -> listener.onAvatarClicked());
+        header.setAvatarClickListener(v -> listener.onAvatarClicked());
       } else {
-	  header.setAvatarClickListener(v -> listener.onProfileClicked());
+        header.setAvatarClickListener(v -> listener.onProfileClicked());
       }
       if (card.subtitle != null) {
         subtitle.setText(card.subtitle);
