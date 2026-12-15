@@ -103,6 +103,10 @@ public class UnifiedPushService extends PushService {
       // => we ask the user to open the app to reconfigure push notifications (either select a new
       // distrib, or start foreground service)
       UnifiedPushNotifications.showAskToReconfigure(this);
+      // Until the push notif are reconfigured,
+      // we try to restore state as if push notifications were never configured
+      FetchWorker.enqueuePeriodic(this, FetchWorker.WITHOUT_PUSH_INTERVAL);
+      KeepAliveService.maybeStartSelf(this);
     }
   }
 
