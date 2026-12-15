@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -132,6 +133,8 @@
             android:layout_marginTop="8dp"
             android:text="@string/group_add_members"
             android:textAllCaps="false"
+            android:drawablePadding="8dp"
+            app:drawableStartCompat="@drawable/ic_person_add_alt_24"
             android:visibility="gone"
             tools:visibility="visible" />
 
@@ -143,6 +146,8 @@
             android:layout_marginTop="8dp"
             android:text="@string/invite_via_link_or_qr_code"
             android:textAllCaps="false"
+            android:drawablePadding="8dp"
+            app:drawableStartCompat="@drawable/ic_qr_code_24"
             android:visibility="gone"
             tools:visibility="visible" />
 
