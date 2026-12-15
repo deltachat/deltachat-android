@@ -8,7 +8,6 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.work.WorkManager;
 import org.thoughtcrime.securesms.connect.FetchWorker;
 import org.thoughtcrime.securesms.connect.KeepAliveService;
 import org.thoughtcrime.securesms.service.FetchForegroundService;
@@ -40,7 +39,7 @@ public class UnifiedPushService extends PushService {
     prefixedToken = token;
     getDcAccounts().setPushDeviceToken(token);
     KeepAliveService.maybeStopSelf(this);
-    WorkManager.getInstance(this).cancelUniqueWork(FetchWorker.periodicWorkTag);
+    FetchWorker.enqueuePeriodic(this, FetchWorker.WITH_PUSH_INTERVAL);
   }
 
   @Override

@@ -7,13 +7,16 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import androidx.work.Constraints;
+import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.ExistingWorkPolicy;
 import androidx.work.ForegroundInfo;
 import androidx.work.NetworkType;
 import androidx.work.OneTimeWorkRequest;
+import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
+import java.util.concurrent.TimeUnit;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.notifications.NotificationCenter;
 import org.thoughtcrime.securesms.service.FetchForegroundService;
@@ -24,8 +27,18 @@ public class FetchWorker extends Worker {
   private static final String TAG = "FetchWorker";
   private static final long SENDING_MAX_RUNTIME_MS = 5 * 60 * 1000;
 
+  /** With push notifications, use ~1h interval */
+  public static final long WITH_PUSH_INTERVAL =
+      PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS * 4;
+
+  /** Without push notifications, use ~15min interval */
+  public static final long WITHOUT_PUSH_INTERVAL =
+      PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS * 4;
+
   /** Tag used for the periodic worker if push isn't available */
-  public static final String periodicWorkTag = "FetchWorker";
+  private static final String periodicWorkTag = "FetchWorker";
+
+  private static volatile long periodicInterval;
 
   private final @NonNull Context context;
 
@@ -93,5 +106,32 @@ public class FetchWorker extends Worker {
         new OneTimeWorkRequest.Builder(FetchWorker.class).setConstraints(constraints).build();
     WorkManager.getInstance(context)
         .enqueueUniqueWork("SendFlushWorker", ExistingWorkPolicy.KEEP, flushWorkRequest);
+  }
+
+  public static void enqueuePeriodic(Context context, long interval) {
+    ExistingPeriodicWorkPolicy existingWorkPolicy;
+    // Update the FetchWorker only if the interval is different
+    if (FetchWorker.periodicInterval == interval) {
+      existingWorkPolicy = ExistingPeriodicWorkPolicy.KEEP;
+    } else {
+      existingWorkPolicy = ExistingPeriodicWorkPolicy.UPDATE;
+    }
+    FetchWorker.periodicInterval = interval;
+    Constraints constraints =
+        new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build();
+    PeriodicWorkRequest fetchWorkRequest =
+        new PeriodicWorkRequest.Builder(
+                FetchWorker.class,
+                interval, // usually 15 minutes
+                TimeUnit.MILLISECONDS,
+                PeriodicWorkRequest
+                    .MIN_PERIODIC_FLEX_MILLIS, // the start may be preferred by up to 5 minutes,
+                // so we run every 10-15 minutes
+                TimeUnit.MILLISECONDS)
+            .setConstraints(constraints)
+            .build();
+    WorkManager.getInstance(context)
+        .enqueueUniquePeriodicWork(
+            FetchWorker.periodicWorkTag, existingWorkPolicy, fetchWorkRequest);
   }
 }
