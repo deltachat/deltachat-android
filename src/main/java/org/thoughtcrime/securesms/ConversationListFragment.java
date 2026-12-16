@@ -266,9 +266,15 @@ public class ConversationListFragment extends BaseConversationListFragment
                   Prefs.resetReliableService(activity);
                   // This will wait for UnifiedPush to be registered
                   updateReminders();
-                  // If UnifiedPush registration timed out
-                  // A timeout may happen only for the first registration,
-                  // when we never received a single endpoint yet
+                  // We ask for the permission to run in the background without restriction
+                  // even if it shouldn't be needed:
+                  // - The permission doesn't lead to battery drain by itself.
+                  //   It's a protection to avoid some unwanted app to abuse some features
+                  //   that can lead to battery drain.
+                  // - It is mainly useful to be allowed to start a foreground service from the bg
+                  // - UnifiedPush already raise to the foreground the receiving app
+                  //   to allow it to start a foreground service without the permission
+                  //   but Conversations (and fork) doesn't implement it yet, but it's planned.
                   DozeReminder.maybeAskDirectly(activity);
                   break;
                 case HasPush:
