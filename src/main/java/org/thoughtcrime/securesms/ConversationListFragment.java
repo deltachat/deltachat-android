@@ -29,6 +29,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.core.content.PermissionChecker;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.b44t.messenger.DcChatlist;
@@ -44,6 +45,8 @@ import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.mms.GlideApp;
 import org.thoughtcrime.securesms.notifications.FcmReceiveService;
+import org.thoughtcrime.securesms.notifications.UnifiedPushUtils;
+import org.thoughtcrime.securesms.notifications.UnifiedPushUtilsCallback;
 import org.thoughtcrime.securesms.permissions.Permissions;
 import org.thoughtcrime.securesms.updater.AppUpdate;
 import org.thoughtcrime.securesms.util.Prefs;
@@ -85,6 +88,8 @@ public class ConversationListFragment extends BaseConversationListFragment
     eventCenter.addObserver(DcContext.DC_EVENT_REACTIONS_CHANGED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_CONNECTIVITY_CHANGED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_SELFAVATAR_CHANGED, this);
+
+    updateReminders(true);
   }
 
   @Override
@@ -138,8 +143,6 @@ public class ConversationListFragment extends BaseConversationListFragment
   public void onResume() {
     super.onResume();
 
-    updateReminders();
-
     if (requireActivity().getIntent().getIntExtra(RELOAD_LIST, 0) == 1 && !chatlistJustLoaded) {
       loadChatlist();
       reloadTimerInstantly = false;
@@ -181,10 +184,19 @@ public class ConversationListFragment extends BaseConversationListFragment
   }
 
   @SuppressLint({"StaticFieldLeak", "NewApi"})
-  private void updateReminders() {
+  private void updateReminders(boolean initialRun) {
     // by the time onPostExecute() is asynchronously run, getActivity() might return null, so get
     // the activity here:
-    Activity activity = requireActivity();
+    Activity activity = getActivity();
+    if (activity == null) {
+      // The activity has been lost: the theme may have been switched to dark mode
+      // or the language settings has changed
+      Log.w(
+          TAG,
+          "Can't update reminders without an activity."
+              + "Will run again next time the activity runs");
+      return;
+    }
     new AsyncTask<Context, Void, Void>() {
       @Override
       protected Void doInBackground(Context... params) {
@@ -196,6 +208,7 @@ public class ConversationListFragment extends BaseConversationListFragment
           AppUpdate.cleanupUpdated(context);
           AppUpdate.maybeCheckUpdate(context);
           FcmReceiveService.waitForRegisterFinished();
+          UnifiedPushUtils.waitForRegisterFinished(context);
         } catch (Exception e) {
           e.printStackTrace();
         }
@@ -213,7 +226,7 @@ public class ConversationListFragment extends BaseConversationListFragment
                 .ifNecessary()
                 .onAllGranted(
                     () -> {
-                      DozeReminder.maybeAskDirectly(activity);
+                      onPostNotificationsGranted();
                     })
                 .onAnyDenied(
                     () -> {
@@ -228,12 +241,58 @@ public class ConversationListFragment extends BaseConversationListFragment
                       dcContext.addDeviceMsg("android.notifications-disabled", msg);
                     })
                 .execute();
-          } else {
-            DozeReminder.maybeAskDirectly(activity);
+          } else if (PermissionChecker.checkSelfPermission(
+                  activity, Manifest.permission.POST_NOTIFICATIONS)
+              == PermissionChecker.PERMISSION_GRANTED) {
+            onPostNotificationsGranted();
           }
         } else {
-          DozeReminder.maybeAskDirectly(activity);
+          onPostNotificationsGranted();
         }
+      }
+
+      private void onPostNotificationsGranted() {
+        UnifiedPushUtilsCallback.InitCallback initCallback =
+            status -> {
+              switch (status) {
+                case NoPush:
+                  DozeReminder.maybeAskDirectly(activity);
+                  break;
+                case PushInit:
+                  // If reliable service is enabled while an UnifiedPush distributor is installed on
+                  // the
+                  // system, it disables UnifiedPush, and mayInitUnifiedPush always calls this
+                  // callback
+                  // with NoPush => we never enter this switch branch, and never
+                  // reset reliable service in this case.
+                  //
+                  // But, if reliableService was set before UnifiedPush support, or when the user
+                  // didn't
+                  // have any UnifiedPush service installed, then UnifiedPush isn't disabled.
+                  // So, if this callback is called with PushInit, it means the user now have a
+                  // distributor on their system, and we need to reset reliableService to the
+                  // default.
+                  Prefs.resetReliableService(activity);
+                  // This will wait for UnifiedPush to be registered
+                  updateReminders(false);
+                  // We ask for the permission to run in the background without restriction
+                  // even if it shouldn't be needed:
+                  // - The permission doesn't lead to battery drain by itself.
+                  //   It's a protection to avoid some unwanted app to abuse some features
+                  //   that can lead to battery drain.
+                  // - It is mainly useful to be allowed to start a foreground service from the bg
+                  // - UnifiedPush already raise to the foreground the receiving app
+                  //   to allow it to start a foreground service without the permission
+                  //   but Conversations (and fork) doesn't implement it yet, but it's planned.
+                  DozeReminder.maybeAskDirectly(activity);
+                  break;
+                case HasPush:
+                  // Do nothing
+                  break;
+              }
+            };
+
+        if (initialRun) UnifiedPushUtils.mayInitUnifiedPush(activity, initCallback);
       }
     }.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, activity);
   }
@@ -342,24 +401,25 @@ public class ConversationListFragment extends BaseConversationListFragment
 
   @Override
   public void handleEvent(@NonNull DcEvent event) {
+    Activity activity = getActivity();
+    if (activity == null) {
+      Log.w(TAG, "Tried to handle DcEvent but the activity has been lost.");
+      return;
+    }
     final int accId = event.getAccountId();
     if (event.getId() == DcContext.DC_EVENT_CHAT_DELETED) {
-      DcHelper.getNotificationCenter(requireActivity())
-          .removeNotifications(accId, event.getData1Int());
-    } else if (accId != DcHelper.getContext(requireActivity()).getAccountId()) {
-      Activity activity = getActivity();
+      DcHelper.getNotificationCenter(activity).removeNotifications(accId, event.getData1Int());
+    } else if (accId != DcHelper.getContext(activity).getAccountId()) {
       if (activity instanceof ConversationListActivity) {
         ((ConversationListActivity) activity).refreshUnreadIndicator();
       }
 
     } else if (event.getId() == DcContext.DC_EVENT_CONNECTIVITY_CHANGED) {
-      Activity activity = getActivity();
       if (activity instanceof ConversationListActivity) {
         ((ConversationListActivity) activity).refreshTitle();
       }
 
     } else if (event.getId() == DcContext.DC_EVENT_SELFAVATAR_CHANGED) {
-      Activity activity = getActivity();
       if (activity instanceof ConversationListActivity) {
         ((ConversationListActivity) activity).refreshAvatar();
       }

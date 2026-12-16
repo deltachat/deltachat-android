@@ -11,6 +11,14 @@
             android:name=".connect.KeepAliveService"
             android:foregroundServiceType="specialUse"
             android:enabled="true" />
+
+        <service
+            android:name=".notifications.UnifiedPushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.unifiedpush.android.connector.PUSH_EVENT" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

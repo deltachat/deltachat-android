@@ -16,6 +16,7 @@ repositories {
         url "https://www.jitpack.io"
         name 'JitPack Github wrapper'
         content {
+            includeGroupByRegex("com\\.github\\..*")
             includeGroup 'com.github.Baseflow'
             includeGroup 'com.github.amulyakhare'
         }
@@ -61,6 +62,7 @@ android {
         testInstrumentationRunnerArguments useTestStorageService: 'true', clearPackageData: 'true'
 
         buildConfigField("String", "NDK_ARCH", getNdkArch())
+        buildConfigField("String", "VAPID_KEY", "\"BHNce1sXk99bpkFFYwiSR3Lp4n54PiS-Y0S9iX6R7va7sxQ5hE7ll6DMKlKs2tFT9POq92gLygezT7o0fkQU8NE\"")
     }
 
     compileOptions {
@@ -268,6 +270,8 @@ dependencies {
         exclude group: 'com.google.firebase', module: 'firebase-measurement-connector'
     }
     gplayImplementation 'com.google.android.gms:play-services-location:21.3.0'
+
+    fossImplementation('org.unifiedpush.android:connector:3.3.6')
 
     testImplementation 'junit:junit:4.13.2'
 
