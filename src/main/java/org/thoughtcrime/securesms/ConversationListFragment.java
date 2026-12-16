@@ -89,7 +89,7 @@ public class ConversationListFragment extends BaseConversationListFragment
     eventCenter.addObserver(DcContext.DC_EVENT_CONNECTIVITY_CHANGED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_SELFAVATAR_CHANGED, this);
 
-    updateReminders();
+    updateReminders(true);
   }
 
   @Override
@@ -184,7 +184,7 @@ public class ConversationListFragment extends BaseConversationListFragment
   }
 
   @SuppressLint({"StaticFieldLeak", "NewApi"})
-  private void updateReminders() {
+  private void updateReminders(boolean initialRun) {
     // by the time onPostExecute() is asynchronously run, getActivity() might return null, so get
     // the activity here:
     Activity activity = requireActivity();
@@ -265,7 +265,7 @@ public class ConversationListFragment extends BaseConversationListFragment
                   // default.
                   Prefs.resetReliableService(activity);
                   // This will wait for UnifiedPush to be registered
-                  updateReminders();
+                  updateReminders(false);
                   // We ask for the permission to run in the background without restriction
                   // even if it shouldn't be needed:
                   // - The permission doesn't lead to battery drain by itself.
@@ -283,7 +283,7 @@ public class ConversationListFragment extends BaseConversationListFragment
               }
             };
 
-        UnifiedPushUtils.mayInitUnifiedPush(activity, initCallback);
+        if (initialRun) UnifiedPushUtils.mayInitUnifiedPush(activity, initCallback);
       }
     }.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, activity);
   }
