@@ -32,8 +32,7 @@ public class FetchWorker extends Worker {
       PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS * 4;
 
   /** Without push notifications, use ~15min interval */
-  public static final long WITHOUT_PUSH_INTERVAL =
-      PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS * 4;
+  public static final long WITHOUT_PUSH_INTERVAL = PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS;
 
   /** Tag used for the periodic worker if push isn't available */
   private static final String periodicWorkTag = "FetchWorker";
