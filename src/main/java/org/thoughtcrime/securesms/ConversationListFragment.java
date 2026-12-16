@@ -187,7 +187,16 @@ public class ConversationListFragment extends BaseConversationListFragment
   private void updateReminders(boolean initialRun) {
     // by the time onPostExecute() is asynchronously run, getActivity() might return null, so get
     // the activity here:
-    Activity activity = requireActivity();
+    Activity activity = getActivity();
+    if (activity == null) {
+      // The activity has been lost: the theme may have been switched to dark mode
+      // or the language settings has changed
+      Log.w(
+          TAG,
+          "Can't update reminders without an activity."
+              + "Will run again next time the activity runs");
+      return;
+    }
     new AsyncTask<Context, Void, Void>() {
       @Override
       protected Void doInBackground(Context... params) {
@@ -392,24 +401,25 @@ public class ConversationListFragment extends BaseConversationListFragment
 
   @Override
   public void handleEvent(@NonNull DcEvent event) {
+    Activity activity = getActivity();
+    if (activity == null) {
+      Log.w(TAG, "Tried to handle DcEvent but the activity has been lost.");
+      return;
+    }
     final int accId = event.getAccountId();
     if (event.getId() == DcContext.DC_EVENT_CHAT_DELETED) {
-      DcHelper.getNotificationCenter(requireActivity())
-          .removeNotifications(accId, event.getData1Int());
-    } else if (accId != DcHelper.getContext(requireActivity()).getAccountId()) {
-      Activity activity = getActivity();
+      DcHelper.getNotificationCenter(activity).removeNotifications(accId, event.getData1Int());
+    } else if (accId != DcHelper.getContext(activity).getAccountId()) {
       if (activity instanceof ConversationListActivity) {
         ((ConversationListActivity) activity).refreshUnreadIndicator();
       }
 
     } else if (event.getId() == DcContext.DC_EVENT_CONNECTIVITY_CHANGED) {
-      Activity activity = getActivity();
       if (activity instanceof ConversationListActivity) {
         ((ConversationListActivity) activity).refreshTitle();
       }
 
     } else if (event.getId() == DcContext.DC_EVENT_SELFAVATAR_CHANGED) {
-      Activity activity = getActivity();
       if (activity instanceof ConversationListActivity) {
         ((ConversationListActivity) activity).refreshAvatar();
       }
