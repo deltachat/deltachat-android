@@ -22,7 +22,7 @@
 * Fix: don't show white splash screen in dark theme
 * Fix: don't show "Draft" in media viewer when viewing profile images
 * Update translations and local help
-* Update to core 2.71.0
+* Update to core 2.72.0
 
 ## v2.69.0
 2026-11

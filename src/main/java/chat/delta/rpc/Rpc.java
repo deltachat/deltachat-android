@@ -363,14 +363,6 @@ public class Rpc {
     transport.call("stop_ongoing_process", mapper.valueToTree(accountId));
   }
 
-  public void exportSelfKeys(Integer accountId, String path, String passphrase) throws RpcException {
-    transport.call("export_self_keys", mapper.valueToTree(accountId), mapper.valueToTree(path), mapper.valueToTree(passphrase));
-  }
-
-  public void importSelfKeys(Integer accountId, String path, String passphrase) throws RpcException {
-    transport.call("import_self_keys", mapper.valueToTree(accountId), mapper.valueToTree(path), mapper.valueToTree(passphrase));
-  }
-
   /**
    * Returns the message IDs of all _fresh_ messages of any chat.
    * Typically used for implementing notification summaries
@@ -1608,7 +1600,8 @@ public class Rpc {
 
   /**
    * for desktop, get stickers from stickers folder,
-   * grouped by the collection/folder they are in.
+   * grouped by the collection/folder they are in,
+   * most recently added first.
    */
   public java.util.Map<String, java.util.List<String>> miscGetStickers(Integer accountId) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.Map<String, java.util.List<String>>>(){}, "misc_get_stickers", mapper.valueToTree(accountId));
