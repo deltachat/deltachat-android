@@ -1,6 +1,7 @@
 package org.thoughtcrime.securesms;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,6 +20,8 @@ public class ConversationCardAdapter
     void onAddMemberClicked();
 
     void onSetDescriptionClicked();
+
+    void onAvatarClicked();
 
     void onQrInviteClicked();
 
@@ -138,6 +141,19 @@ public class ConversationCardAdapter
       unbind(glideRequests);
       header.set(glideRequests, card.chat, card.contact, card.members);
       header.setOnClickListener(v -> listener.onProfileClicked());
+      boolean canEditAvatar = card.chat.isMultiUser() && card.chat.canSend();
+      if (canEditAvatar && TextUtils.isEmpty(card.chat.getProfileImage())) {
+        header.setBadge(
+            R.drawable.ic_camera_alt_24,
+            itemView.getContext().getResources().getColor(R.color.delta_accent));
+      } else {
+        header.hideBadge();
+      }
+      if (canEditAvatar) {
+        header.setAvatarClickListener(v -> listener.onAvatarClicked());
+      } else {
+        header.setAvatarClickListener(v -> listener.onProfileClicked());
+      }
       if (card.subtitle != null) {
         subtitle.setText(card.subtitle);
         subtitle.setVisibility(View.VISIBLE);

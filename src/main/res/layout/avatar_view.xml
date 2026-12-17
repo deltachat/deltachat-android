@@ -17,7 +17,7 @@
         android:contentDescription="@null" />
 
     <ImageView
-        android:id="@+id/status_indicator"
+        android:id="@+id/badge_image"
         android:layout_width="0dp"
         android:layout_height="0dp"
 
