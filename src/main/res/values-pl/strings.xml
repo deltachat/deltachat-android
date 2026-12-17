@@ -370,6 +370,8 @@
     <string name="share_invite_link">Udostępnij link zaproszenia</string>
     <!-- deprecated -->
     <string name="share_invite_link_explain">Każdy, kto ma ten link, może zobaczyć twój profil i rozpocząć z tobą czat. Udostępniaj go tylko osobom, którym ufasz.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Udostępniaj tylko osobom, które znasz</string>
     <string name="invite_friends">Zaproś znajomych</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Skontaktuj się ze mną przez Delta Chat:\n%1$s</string>
@@ -611,6 +613,23 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Zablokuj nagrywanie</string>
 
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Wszyscy członkowie mogą dodawać i usuwać inne osoby.</string>
+    <string name="chat_card_channel_explain">Dodaj członków, wysyłając im zaproszenie.</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Brak wspólnych czatów</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Oboje jesteście członkami %1$s</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Oboje jesteście członkami %1$s i %2$d innego czatu</item>
+        <item quantity="few">Oboje jesteście członkami %1$s i %2$d innych czatów</item>
+        <item quantity="many">Oboje jesteście członkami %1$s i %2$d innych czatów</item>
+        <item quantity="other">Oboje jesteście członkami %1$s i %2$d innego czatu</item>
+    </plurals>
+    <string name="chat_card_set_description">Dodaj opis</string>
+    <string name="invite_via_link_or_qr_code">Zaproś poprzez link lub kod QR</string>
+
     <!-- mailing lists -->
     <string name="mailing_list">Lista mailingowa</string>
 
@@ -847,6 +866,7 @@
     <string name="pref_outgoing_worse">Gorsza jakość, mały rozmiar</string>
     <string name="pref_vibrate">Wibracje</string>
     <string name="pref_screen_security">Zabezpieczenie ekranu</string>
+    <string name="pref_screen_security_explain">Blokuj zrzuty ekranu i uniemożliwiaj typowym asystentom AI skanowanie twoich wiadomości</string>
     <string name="pref_screen_security_please_restart_hint">Aby zastosować ustawienia bezpieczeństwa ekranu, uruchom ponownie aplikację.</string>
     <string name="pref_notifications">Powiadomienia</string>
     <string name="pref_mention_notifications">Wzmianki</string>
@@ -1097,6 +1117,8 @@
     <string name="qrshow_join_contact_title">Kod QR zaproszenia</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Zeskanuj go w celu skonfigurowania kontaktu z %1$s</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">Nie możesz zeskanować kodu?</string>
     <string name="set_name_and_avatar_explain">Ustaw nazwę, którą rozpoznają twoje kontakty. Możesz także ustawić zdjęcie profilowe.</string>
     <string name="please_enter_name">Wpisz nazwę.</string>
     <string name="qraccount_qr_code_cannot_be_used">Zeskanowanego kodu QR nie można użyć do założenia nowego konta.</string>
