@@ -470,15 +470,6 @@ public class Rpc {
     return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "get_chatlist_entries", mapper.valueToTree(accountId), mapper.valueToTree(listFlags), mapper.valueToTree(queryString), mapper.valueToTree(queryContactId));
   }
 
-  /**
-   * Returns chats similar to the given one.
-   * <p>
-   * Experimental API, subject to change without notice.
-   */
-  public java.util.List<Integer> getSimilarChatIds(Integer accountId, Integer chatId) throws RpcException {
-    return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "get_similar_chat_ids", mapper.valueToTree(accountId), mapper.valueToTree(chatId));
-  }
-
   public java.util.Map<String, ChatListItemFetchResult> getChatlistItemsByEntries(Integer accountId, java.util.List<Integer> entries) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.Map<String, ChatListItemFetchResult>>(){}, "get_chatlist_items_by_entries", mapper.valueToTree(accountId), mapper.valueToTree(entries));
   }
@@ -654,11 +645,6 @@ public class Rpc {
    * group
    * <p>
    * - for broadcast channels, all recipients are returned, DC_CONTACT_ID_SELF is not included
-   * <p>
-   * - for mailing lists, the behavior is not documented currently, we will decide on that later.
-   * for now, the UI should not show the list for mailing lists.
-   * (we do not know all members and there is not always a global mailing list address,
-   * so we could return only SELF or the known members; this is not decided yet)
    */
   public java.util.List<Integer> getChatContacts(Integer accountId, Integer chatId) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "get_chat_contacts", mapper.valueToTree(accountId), mapper.valueToTree(chatId));
@@ -691,18 +677,6 @@ public class Rpc {
    */
   public Integer createGroupChat(Integer accountId, String name, Boolean protect) throws RpcException {
     return transport.callForResult(new TypeReference<Integer>(){}, "create_group_chat", mapper.valueToTree(accountId), mapper.valueToTree(name), mapper.valueToTree(protect));
-  }
-
-  /**
-   * Create a new unencrypted group chat.
-   * <p>
-   * Same as [`Self::create_group_chat`], but the chat is unencrypted and can only have
-   * address-contacts. NB: Chats with similar names and the same members are merged on other
-   * devices, but usually users don't create such chats and look up the existing one instead, so
-   * chat split on the first device is acceptable.
-   */
-  public Integer createGroupChatUnencrypted(Integer accountId, String name) throws RpcException {
-    return transport.callForResult(new TypeReference<Integer>(){}, "create_group_chat_unencrypted", mapper.valueToTree(accountId), mapper.valueToTree(name));
   }
 
   /** Deprecated 2025-07 in favor of create_broadcast(). */
@@ -1116,14 +1090,11 @@ public class Rpc {
   }
 
   /**
-   * Add a single contact as a result of an explicit user action.
+   * Deprecated 2026-12. UIs should not offer to create a contact by email address
+   * and should not support mailto: links.
+   * This API is about to be removed.
    * <p>
-   * This will always create or look up an address-contact,
-   * i.e. a contact identified by an email address,
-   * with all messages sent to and from this contact being unencrypted.
-   * If the user just clicked on an email address,
-   * you should first check [`Self::lookup_contact_id_by_addr`]/`lookupContactIdByAddr.`,
-   * and only if there is no contact yet, call this function here.
+   * Add a single contact as a result of an explicit user action.
    * <p>
    * Returns contact id of the created or existing contact.
    */
@@ -1151,11 +1122,8 @@ public class Rpc {
   /**
    * Returns ids of known and unblocked contacts.
    * <p>
-   * By default, key-contacts are listed.
-   * <p>
    * * `list_flags` - A combination of flags:
    * - `DC_GCL_ADD_SELF` - Add SELF unless filtered by other parameters.
-   * - `DC_GCL_ADDRESS` - List address-contacts instead of key-contacts.
    * * `query` - A string to filter the list.
    */
   public java.util.List<Integer> getContactIds(Integer accountId, Integer listFlags, String query) throws RpcException {
@@ -1195,6 +1163,10 @@ public class Rpc {
   }
 
   /**
+   * Deprecated 2026-12. UIs should not offer to create a contact by email address
+   * and should not support mailto: links.
+   * This API is about to be removed.
+   * <p>
    * Looks up a known and unblocked contact with a given e-mail address.
    * To get a list of all known and unblocked contacts, use contacts_get_contacts().
    * <p>
@@ -1323,8 +1295,8 @@ public class Rpc {
   }
 
   /** Renders the given text as a QR code SVG image. */
-  public String createQrSvg(String text) throws RpcException {
-    return transport.callForResult(new TypeReference<String>(){}, "create_qr_svg", mapper.valueToTree(text));
+  public String createQrSvg(Integer accountId, String text) throws RpcException {
+    return transport.callForResult(new TypeReference<String>(){}, "create_qr_svg", mapper.valueToTree(accountId), mapper.valueToTree(text));
   }
 
   /**

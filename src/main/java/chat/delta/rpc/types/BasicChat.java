@@ -13,18 +13,7 @@ public class BasicChat {
   public Integer id;
   public Boolean isContactRequest;
   public Boolean isDeviceChat;
-  /**
-   * True if the chat is encrypted. This means that all messages in the chat are encrypted, and all contacts in the chat are "key-contacts", i.e. identified by the PGP key fingerprint.
-   * <p>
-   * False if the chat is unencrypted. This means that all messages in the chat are unencrypted, and all contacts in the chat are "address-contacts", i.e. identified by the email address. The UI should mark this chat e.g. with a mail-letter icon.
-   * <p>
-   * Unencrypted groups are called "ad-hoc groups" and the user can't add/remove members, create a QR invite code, or set an avatar. These options should therefore be disabled in the UI.
-   * <p>
-   * Note that it can happen that an encrypted chat contains unencrypted messages that were received in core <= v1.159.* and vice versa.
-   * <p>
-   * See also `is_key_contact` on `Contact`.
-   */
-  public Boolean isEncrypted;
+  public Boolean isDeviceTalk;
   public Boolean isMuted;
   public Boolean isSelfTalk;
   public Boolean isUnpromoted;

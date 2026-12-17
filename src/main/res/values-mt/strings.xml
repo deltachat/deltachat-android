@@ -370,6 +370,8 @@
     <string name="share_invite_link">Aqsam il-ħolqa tal-istedina</string>
     <!-- deprecated -->
     <string name="share_invite_link_explain">Kull min ikollu din il-ħolqa jista\' jiftaħ il-profil tiegħek u jibda taħdita miegħek. Taqsamhiex ma\' dawk li ma tafdahomx.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Taqsamhiex ma\' min ma tafux</string>
     <string name="invite_friends">Stieden lil sħabek</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Ejja nitkellmu fuq Delta Chat:\n%1$s</string>
@@ -611,6 +613,23 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Sakkar ir-reġistrazzjoni</string>
 
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Kull membru jista\' jżid jew ineħħi l-membri l-oħra.</string>
+    <string name="chat_card_channel_explain">Ibgħat stedina biex iżżid membri ġodda.</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">L-ebda taħdita komuni</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">It-tnejn li intom miktuba ma\' %1$s</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">It-tnejn li intom miktuba ma\' %1$s u taħdita oħra</item>
+        <item quantity="few">It-tnejn li intom miktuba ma\' %1$s u %2$d taħditiet oħra</item>
+        <item quantity="many">It-tnejn li intom miktuba ma\' %1$s u %2$d-il taħdita oħra</item>
+        <item quantity="other">It-tnejn li intom miktuba ma\' %1$s u %2$d taħdita oħra</item>
+    </plurals>
+    <string name="chat_card_set_description">Żid deskrizzjoni</string>
+    <string name="invite_via_link_or_qr_code">Ibgħat stedina b\'Ħolqa jew Kodiċi QR</string>
+
     <!-- mailing lists -->
     <string name="mailing_list">Lista tal-posta</string>
 
@@ -847,6 +866,7 @@
     <string name="pref_outgoing_worse">Kwalità agħar, iffranka l-internet</string>
     <string name="pref_vibrate">Ivvibra</string>
     <string name="pref_screen_security">Sigurtà tal-iskrin</string>
+    <string name="pref_screen_security_explain">Imblokka r-ritratti tal-iskrin u tħallix lill-assistenti bl-IA komuni jaqraw il-messaġġi tiegħek</string>
     <string name="pref_screen_security_please_restart_hint">Jekk jogħġbok agħlaq u erġa\' iftaħ l-app biex iddaħħal l-għażla tas-sigurtà tal-iskrin fis-seħħ.</string>
     <string name="pref_notifications">Notifikazzjonijiet</string>
     <string name="pref_mention_notifications">Tismijiet</string>
@@ -884,6 +904,10 @@
     <string name="pref_saved_log">Erfajna r-reġistru fil-fowlder \"Tniżżil\"</string>
     <string name="pref_save_log_failed">Ma stajniex nerfgħu r-reġistru</string>
     <string name="pref_log_header">Reġistru</string>
+    <string name="pref_other">Oħrajn</string>
+    <string name="pref_backup">Kopji maħżuna</string>
+    <string name="pref_backup_explain">Aħżen kopja tat-taħdidiet fuq ħażna barranija</string>
+    <string name="pref_backup_export_explain">Kopja maħżuna tgħinek tinstalla l-app mill-ġdid fuq dat-tagħmir jew fuq tagħmir ieħor.\n\nIl-kopja maħżuna se jkun fiha l-messaġġi, il-kuntatti u t-taħditiet kollha u l-għażliet tal-Autocrypt minn tarf għall-ieħor tiegħek. Qiegħed il-fajl tal-kopja maħżuna f\'post sigur jew ħassru mill-iktar fis.</string>
     <!-- "left" in the meaning of "exited". -->
     <string name="channel_left_by_you">Ħallejt l-istazzjon.</string>
     <string name="you_joined_the_channel">Inktibt mal-istazzjon.</string>

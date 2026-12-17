@@ -4,7 +4,6 @@ package chat.delta.rpc.types;
 public enum ChatType {
   Single,
   Group,
-  Mailinglist,
   OutBroadcast,
   InBroadcast,
 }

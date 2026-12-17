@@ -571,6 +571,21 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Aufnahme arretieren</string>
 
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Alle Mitglieder können andere hinzufügen und entfernen.</string>
+    <string name="chat_card_channel_explain">Füge Mitglieder hinzu, indem du eine Einladung schickst.</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Keine gemeinsamen Chats</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Ihr seid beide Mitglieder in %1$s</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Ihr seid beide Mitglieder in %1$s und %2$d weiterem Chat</item>
+        <item quantity="other">Ihr seid beide Mitglieder in %1$s und %2$d weiteren Chats</item>
+    </plurals>
+    <string name="chat_card_set_description">Beschreibung hinzufügen</string>
+    <string name="invite_via_link_or_qr_code">Mit Link oder QR-Code einladen</string>
+
     <!-- mailing lists -->
     <string name="mailing_list">Mailingliste</string>
 
