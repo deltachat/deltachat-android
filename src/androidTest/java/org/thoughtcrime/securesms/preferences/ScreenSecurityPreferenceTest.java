@@ -5,7 +5,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
-
 import androidx.preference.Preference;
 import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceScreen;
@@ -20,8 +19,8 @@ import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.util.Prefs;
 
 /**
- * Test that on a new installation, the "Screen Security" toggle in
- * "Settings / Advanced" shows the state that is actually enforced.
+ * Test that on a new installation, the "Screen Security" toggle in "Settings / Advanced" shows the
+ * state that is actually enforced.
  */
 @RunWith(AndroidJUnit4.class)
 @SmallTest
@@ -33,7 +32,10 @@ public class ScreenSecurityPreferenceTest {
   public void removeStoredScreenSecurityValue() {
     context = InstrumentationRegistry.getInstrumentation().getTargetContext();
     // simulate a new installation where the user has not changed the setting yet
-    PreferenceManager.getDefaultSharedPreferences(context).edit().remove(Prefs.SCREEN_SECURITY_PREF).commit();
+    PreferenceManager.getDefaultSharedPreferences(context)
+        .edit()
+        .remove(Prefs.SCREEN_SECURITY_PREF)
+        .commit();
   }
 
   @Test
