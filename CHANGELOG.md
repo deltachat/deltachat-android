@@ -1,6 +1,7 @@
 # Delta Chat Android Changelog
 
-## Unreleased
+## v2.72.0
+2026-12
 
 * Chats and groups now include an intro card for easier starting with new contacts and groups.
 * Enable screen security by default to protect against leaking messages to AI assistants
