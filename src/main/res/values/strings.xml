@@ -322,6 +322,7 @@
         <item quantity="one">%d view</item>
         <item quantity="other">%d views</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Email</string>
     <!-- deprecated -->
     <string name="new_email">New Email</string>
@@ -523,6 +524,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Contacts</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Type email address above</string>
 
     <!-- chatlist and chat view -->
@@ -760,6 +762,7 @@
     <string name="add_transport">Add Relay</string>
     <string name="remove_transport">Remove Relay</string>
     <string name="edit_transport">Edit Relay</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Enforce Encryption for All Relays</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Relays are used for sending and receiving messages. Having more than one keeps your connection reliable.</string>
@@ -1039,6 +1042,7 @@
     <string name="messages_are_e2ee">Messages are end-to-end encrypted.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Messages are end-to-end encrypted. Tap to learn more.</string>
     <string name="chat_protection_enabled_explanation">All messages in this chat are end-to-end encrypted.\n\nEnd-to-end encryption keeps messages private between you and your chat partners. Not even servers, providers or relays can read them.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">To establish end-to-end-encryption, you may meet contacts in person and scan their QR Code to introduce them.</string>
     <string name="learn_more">Learn More</string>
 
