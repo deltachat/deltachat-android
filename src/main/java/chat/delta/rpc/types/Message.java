@@ -49,12 +49,6 @@ public class Message {
   @com.fasterxml.jackson.annotation.JsonSetter(nulls = com.fasterxml.jackson.annotation.Nulls.SET)
   public Integer savedMessageId;
   public Contact sender;
-  /**
-   * True if the message was correctly encrypted&signed, false otherwise. Historically, UIs showed a small padlock on the message then.
-   * <p>
-   * Today, the UIs should instead show a small email-icon on the message if `show_padlock` is `false`, and nothing if it is `true`.
-   */
-  public Boolean showPadlock;
   public Integer sortTimestamp;
   public Integer state;
   public String subject;
