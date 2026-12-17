@@ -10,7 +10,7 @@ public class WebxdcMessageInfo {
    * <p>
    * To get the file, use dc_msg_get_webxdc_blob(). (not yet in jsonrpc, use rust api or cffi for it)
    * <p>
-   * App icons should should be square, the implementations will add round corners etc. as needed.
+   * App icons should be square, the implementations will add round corners etc. as needed.
    */
   public String icon;
   /** True if full internet access should be granted to the app. */

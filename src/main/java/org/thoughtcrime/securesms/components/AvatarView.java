@@ -3,11 +3,15 @@ package org.thoughtcrime.securesms.components;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageView;
+import androidx.annotation.ColorInt;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import com.amulyakhare.textdrawable.TextDrawable;
 import com.b44t.messenger.DcContext;
@@ -19,7 +23,7 @@ import org.thoughtcrime.securesms.util.ViewUtil;
 public class AvatarView extends ConstraintLayout {
 
   private AvatarImageView avatarImage;
-  private ImageView seenRecentlyIndicator;
+  private ImageView badgeImage;
 
   public AvatarView(Context context) {
     super(context);
@@ -40,7 +44,7 @@ public class AvatarView extends ConstraintLayout {
     inflate(getContext(), R.layout.avatar_view, this);
 
     avatarImage = findViewById(R.id.avatar_image);
-    seenRecentlyIndicator = findViewById(R.id.status_indicator);
+    badgeImage = findViewById(R.id.badge_image);
   }
 
   public void setAvatar(
@@ -59,13 +63,17 @@ public class AvatarView extends ConstraintLayout {
   }
 
   public void setSeenRecently(boolean enabled) {
-    seenRecentlyIndicator.setVisibility(enabled ? View.VISIBLE : View.GONE);
+    if (enabled) {
+      badgeImage.setImageDrawable(
+          AppCompatResources.getDrawable(getContext(), R.drawable.ic_circle_status_online));
+    }
+    badgeImage.setVisibility(enabled ? View.VISIBLE : View.GONE);
   }
 
   public void setConnectivity(int connectivity) {
     if (connectivity >= DcContext.DC_CONNECTIVITY_CONNECTED
         || connectivity >= DcContext.DC_CONNECTIVITY_WORKING) {
-      seenRecentlyIndicator.setVisibility(View.GONE);
+      badgeImage.setVisibility(View.GONE);
       return;
     }
 
@@ -76,7 +84,7 @@ public class AvatarView extends ConstraintLayout {
       id = R.color.status_dot_offline;
     }
     int size = ViewUtil.dpToPx(getContext(), 24);
-    seenRecentlyIndicator.setImageDrawable(
+    badgeImage.setImageDrawable(
         TextDrawable.builder()
             .beginConfig()
             .width(size)
@@ -86,7 +94,22 @@ public class AvatarView extends ConstraintLayout {
             .bold()
             .endConfig()
             .buildRound("", getResources().getColor(id)));
-    seenRecentlyIndicator.setVisibility(View.VISIBLE);
+    badgeImage.setVisibility(View.VISIBLE);
+  }
+
+  public void setBadge(@DrawableRes int iconRes, @ColorInt int color) {
+    int size = ViewUtil.dpToPx(getContext(), 24);
+    Drawable dot = TextDrawable.builder().buildRound(" ", color);
+    Drawable icon = AppCompatResources.getDrawable(getContext(), iconRes).mutate();
+    LayerDrawable badge = new LayerDrawable(new Drawable[] {dot, icon});
+    int inset = size / 4;
+    badge.setLayerInset(1, inset, inset, inset, inset);
+    badgeImage.setImageDrawable(badge);
+    badgeImage.setVisibility(View.VISIBLE);
+  }
+
+  public void hideBadge() {
+    badgeImage.setVisibility(View.GONE);
   }
 
   public void clear(@NonNull GlideRequests glideRequests) {

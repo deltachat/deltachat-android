@@ -12,7 +12,6 @@ public enum SystemMessageType {
   SecurejoinMessage,
   LocationStreamingEnabled,
   LocationOnly,
-  InvalidUnencryptedMail,
   ChatE2ee,
   ChatProtectionEnabled,
   ChatProtectionDisabled,

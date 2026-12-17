@@ -261,7 +261,7 @@
     <!-- "App" is used to present "Webxdc App" (https://webxdc.org) in a user friendly way. Please stay close to the original term and keep it short (it is used in menus with few screen space). -->
     <string name="webxdc_app">App</string>
     <!-- plural of "App"; used to present "Webxdc App" (https://webxdc.org) in a user friendly way. Please stay close to the original term and keep it short (it is used in menus with few screen space). -->
-    <string name="webxdc_apps">App</string>
+    <string name="webxdc_apps">Apps</string>
     <string name="webxdc_add">Aggiungi App</string>
     <string name="webxdc_store_url">URL Selettore App</string>
     <string name="webxdc_store_url_explain">Se impostato, l\'URL verrà utilizzato come Selettore App anziché quello predefinito</string>
@@ -394,7 +394,7 @@
     <string name="menu_scroll_to_top">Scorri in Cima</string>
     <string name="menu_help">Aiuto</string>
     <!-- use the same term for "Apps" as elsewhere -->
-    <string name="what_is_webxdc">Cos\'è Webxdc?</string>
+    <string name="what_is_webxdc">Informazioni Apps</string>
     <string name="privacy_policy">Politica sulla Riservatezza</string>
     <string name="menu_select_all">Seleziona Tutto</string>
     <string name="select_chat">Seleziona Chat</string>

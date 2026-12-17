@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -124,27 +125,59 @@
         android:visibility="gone"
         tools:visibility="visible">
 
-        <Button
+        <FrameLayout
             android:id="@+id/add_members"
             style="@style/ButtonSecondary"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
             android:layout_marginTop="8dp"
-            android:text="@string/group_add_members"
-            android:textAllCaps="false"
-            android:visibility="gone"
-            tools:visibility="visible" />
+            android:focusable="true"
+            android:visibility="gone">
 
-        <Button
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:gravity="center"
+                android:text="@string/group_add_members"
+                android:textAppearance="?android:attr/textAppearanceButton"
+                android:textAllCaps="false"
+                android:textColor="?attr/secondary_button_fg"
+                android:drawablePadding="8dp"
+                app:drawableStartCompat="@drawable/ic_person_add_alt_24"
+                app:drawableTint="?attr/secondary_button_fg" />
+
+        </FrameLayout>
+
+        <FrameLayout
             android:id="@+id/qr_invite"
             style="@style/ButtonSecondary"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
             android:layout_marginTop="8dp"
-            android:text="@string/invite_via_link_or_qr_code"
-            android:textAllCaps="false"
-            android:visibility="gone"
-            tools:visibility="visible" />
+            android:focusable="true"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:gravity="center"
+                android:text="@string/invite_via_link_or_qr_code"
+                android:textAppearance="?android:attr/textAppearanceButton"
+                android:textAllCaps="false"
+                android:textColor="?attr/secondary_button_fg"
+                android:drawablePadding="8dp"
+                app:drawableStartCompat="@drawable/ic_qr_code_24"
+                app:drawableTint="?attr/secondary_button_fg" />
+
+        </FrameLayout>
 
     </LinearLayout>
 
