@@ -349,6 +349,12 @@
     <string name="share_invite_link_explain">Anyone with this link can view your profile and start a chat with you. Only share it with people you trust.</string>
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">Only share with people you know</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Forward via Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Send via Email</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Share via Other Apps</string>
     <string name="invite_friends">Invite Friends</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Contact me on Delta Chat:\n%1$s</string>
