@@ -430,6 +430,7 @@ public class EditRelayActivity extends BaseActionBarActivity
     if (event.getId() == DcContext.DC_EVENT_CONFIGURE_PROGRESS) {
       long progress = event.getData1Int(); // progress in permille
       int percent = (int) progress / 10;
+      progressDialog.setProgress(percent);
       progressDialog.setMessage(
           getResources().getString(R.string.one_moment) + String.format(" %d%%", percent));
     }

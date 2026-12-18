@@ -178,6 +178,7 @@ public class LogViewFragment extends Fragment {
 
       progressDialog = new ProgressDialog(getActivity());
       progressDialog.setMessage(getString(R.string.one_moment));
+      progressDialog.setIndeterminate(true);
       progressDialog.setCanceledOnTouchOutside(false);
       progressDialog.setCancelable(false);
       progressDialog.setButton(
