@@ -12,6 +12,7 @@ import com.b44t.messenger.DcContext;
 import java.util.Collections;
 import java.util.Set;
 import org.thoughtcrime.securesms.BuildConfig;
+import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.preferences.widgets.NotificationPrivacyPreference;
 
@@ -143,7 +144,10 @@ public class Prefs {
   }
 
   public static boolean isScreenSecurityEnabled(Context context) {
-    return getBooleanPreference(context, SCREEN_SECURITY_PREF, true);
+    return getBooleanPreference(
+        context,
+        SCREEN_SECURITY_PREF,
+        context.getResources().getBoolean(R.bool.pref_screen_security_default));
   }
 
   public static String getTheme(Context context) {

@@ -49,7 +49,7 @@
             android:title="@string/send_stats_to_devs" />
 
         <org.thoughtcrime.securesms.components.SwitchPreferenceCompat
-            android:defaultValue="true"
+            android:defaultValue="@bool/pref_screen_security_default"
             android:key="pref_screen_security"
             android:summary="@string/pref_screen_security_explain"
             android:title="@string/pref_screen_security" />
