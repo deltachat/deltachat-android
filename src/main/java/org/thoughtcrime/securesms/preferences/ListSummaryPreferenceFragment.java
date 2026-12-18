@@ -197,6 +197,7 @@ public abstract class ListSummaryPreferenceFragment extends CorrectedPreferenceF
         int percent = totalProgress / (10 * imexAccounts.length);
         String formattedPercent = percent > 0 ? String.format(" %d%%", percent) : "";
         progressDialog.setMessage(getResources().getString(R.string.one_moment) + formattedPercent);
+        progressDialog.setProgress(percent);
         notifController.setProgress(1000L * imexAccounts.length, totalProgress, formattedPercent);
       } else if (progress == 1000 /*done*/) {
         accountsDone++;

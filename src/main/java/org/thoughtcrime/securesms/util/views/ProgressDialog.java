@@ -92,7 +92,7 @@ public class ProgressDialog extends AlertDialog {
     }
   }
 
-  private void setIndeterminate(boolean indeterminate) {
+  public void setIndeterminate(boolean indeterminate) {
     this.indeterminate = indeterminate;
     if (progressBar != null) {
       progressBar.setIndeterminate(indeterminate);
