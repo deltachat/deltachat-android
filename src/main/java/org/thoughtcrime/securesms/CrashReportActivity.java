@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Process;
@@ -14,6 +15,7 @@ public class CrashReportActivity extends Activity {
   private static final String CRASH_SUBJECT = "crash_subject";
   private static final String CRASH_MESSAGE = "crash_message";
   private static final int MAX_MESSAGE_LENGTH = 100000;
+  private static final long MIN_REPORT_INTERVAL_MS = 10000; // 10s
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +53,15 @@ public class CrashReportActivity extends Activity {
     intent.putExtra(CRASH_MESSAGE, errorMsg);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     context.startActivity(intent);
+  }
+
+  public static boolean shouldStartReport(Context context) {
+    SharedPreferences prefs = context.getSharedPreferences("crash_report", Context.MODE_PRIVATE);
+    long now = System.currentTimeMillis();
+    long last = prefs.getLong("last_crash", 0);
+    // commit() is used instead of apply() because thread is about to die
+    prefs.edit().putLong("last_crash", now).commit();
+    return last == 0 || now - last >= MIN_REPORT_INTERVAL_MS;
   }
 
   private static String limitSize(String text) {

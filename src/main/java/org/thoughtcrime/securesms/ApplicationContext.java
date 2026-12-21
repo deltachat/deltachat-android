@@ -150,19 +150,24 @@ public class ApplicationContext extends Application {
       return;
     }
 
+    Thread.UncaughtExceptionHandler previousHandler = Thread.getDefaultUncaughtExceptionHandler();
     Thread.setDefaultUncaughtExceptionHandler(
         (thread, throwable) -> {
           Log.e(TAG, "Uncaught exception in thread " + thread.getName(), throwable);
-          if (thread == Looper.getMainLooper().getThread()) {
+          if (thread == Looper.getMainLooper().getThread()
+              && CrashReportActivity.shouldStartReport(this)) {
             try {
               CrashReportActivity.startFor(this, throwable);
             } catch (Throwable e) {
               Log.e(TAG, "Error creating crash report", e);
             }
-
-            Process.killProcess(Process.myPid());
-            System.exit(10);
+          } else if (previousHandler != null) {
+            previousHandler.uncaughtException(thread, throwable);
+	    return;
           }
+
+          Process.killProcess(Process.myPid());
+          System.exit(10);
         });
 
     // if (LeakCanary.isInAnalyzerProcess(this)) {
