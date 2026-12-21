@@ -396,6 +396,7 @@ public class QrCodeHandler {
   public void addRelay(String qrData) {
     ProgressDialog progressDialog = new ProgressDialog(activity);
     progressDialog.setMessage(activity.getResources().getString(R.string.one_moment));
+    progressDialog.setIndeterminate(true);
     progressDialog.setCanceledOnTouchOutside(false);
     progressDialog.setCancelable(false);
     String cancel = activity.getResources().getString(android.R.string.cancel);
