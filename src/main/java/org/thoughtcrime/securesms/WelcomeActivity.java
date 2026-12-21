@@ -320,6 +320,7 @@ public class WelcomeActivity extends BaseActionBarActivity
 
   private void progressUpdate(int progress) {
     int percent = progress / 10;
+    progressDialog.setProgress(percent);
     progressDialog.setMessage(
         getResources().getString(R.string.one_moment) + String.format(" %d%%", percent));
   }
