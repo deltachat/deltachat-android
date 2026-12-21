@@ -13,6 +13,7 @@ import java.io.StringWriter;
 public class CrashReportActivity extends Activity {
   private static final String CRASH_SUBJECT = "crash_subject";
   private static final String CRASH_MESSAGE = "crash_message";
+  private static final int MAX_MESSAGE_LENGTH = 100000;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +37,7 @@ public class CrashReportActivity extends Activity {
     throwable.printStackTrace(new PrintWriter(stringWriter, true));
     String errorMsg =
         "Android " + Build.VERSION.RELEASE + ":\n" + stringWriter.getBuffer().toString();
+    errorMsg = limitSize(errorMsg);
     String subject =
         context.getString(R.string.app_name)
             + " "
@@ -49,6 +51,15 @@ public class CrashReportActivity extends Activity {
     intent.putExtra(CRASH_MESSAGE, errorMsg);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     context.startActivity(intent);
+  }
+
+  private static String limitSize(String text) {
+    if (text.length() <= MAX_MESSAGE_LENGTH) {
+      return text;
+    }
+    String marker = "\n[...]\n";
+    int keep = MAX_MESSAGE_LENGTH / 2;
+    return text.substring(0, keep) + marker + text.substring(text.length() - keep);
   }
 
   /** Returns true if this is the ":crash" process. */
