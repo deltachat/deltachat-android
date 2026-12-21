@@ -194,7 +194,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Нов контакт</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Ръчно добавяне на контакт</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">С помощта на ръчно добавените контакти можете да пращате текстови съобщение до получатели, използващи класическа електронна поща. Не е гарантирано, че те ще са криптирани \"от край до край\".</string>
     <string name="menu_new_chat">Нов чат</string>
     <string name="menu_new_group">Нова група</string>
@@ -306,6 +308,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Контакти</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Въведете адрес за електронна поща по-горе</string>
 
     <!-- chatlist and chat view -->
@@ -350,7 +353,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Заключване на записа</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Пощенски списък</string>
 
     <!-- webxdc -->
@@ -457,8 +460,9 @@
     <string name="instant_onboarding_title">Вашият профил</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Съгласявам се, профилът да бъде създаден</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Да се използва друг сървър</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Списък със сървъри за чат поща</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Създайте профил, за да се присъедините към групата \"%1$s\".</string>
@@ -688,7 +692,7 @@
     <string name="ephemeral_timer_weeks_by_other">Таймерът на изчезващите съобщения е установен на %1$s седмици от %2$s.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">От тук нататък е гарантирано, че съобщенията ще бъдат криптирани от край до край. Докоснете, за да научите повече.</string>
     <string name="chat_protection_enabled_explanation">От тук нататък е гарантирано, че всички съобщения в този чат са криптирани от край до край.\n\nКриптирането от край до край запазва поверителността на съобщенията между вас и вашите партньори в чата. Дори Вашият e-mail доставчик не може да ги прочете.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️%1$s изисква криптиране от край до край, което все още не е установено за този чат. Докоснете, за да научите повече.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">За да установите криптиране от край до край, бихте могли да се срещате с лицата, с които желаете да контактувате, лично и да сканирате техните QR кодове, за да ги въведете.</string>
     <string name="learn_more">Научете повече</string>
 

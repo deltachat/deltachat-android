@@ -300,7 +300,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Uus kontakt</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Lisa kontakt käsitsi</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Käsitsi lisatud kontakte saad kasutada sõnumite saatmiseks klassikalistele e-posti kontodele ning nende sõnumite läbiv krüptimine pole tagatud.</string>
     <string name="menu_new_chat">Uus vestlus</string>
     <string name="menu_new_group">Uus grupp</string>
@@ -320,10 +322,11 @@
         <item quantity="one">Nähtud %d kord</item>
         <item quantity="other">Nähtud %d korda</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-post</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Uus e-kiri</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Teema</string>
     <string name="menu_send">Saada</string>
     <string name="menu_toggle_keyboard">Lülita emojide klahvistik sisse/välja</string>
@@ -346,6 +349,12 @@
     <string name="share_invite_link_explain">Kellel iganes on see link, saab vaadata sinu profiili ja alustada sinuga vestlust. Jaga seda nendega, keda sa tõeliselt usaldad.</string>
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">Jag vaid inimestega, keda sa tead</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Edasta Delta Chatiga</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Edasta e-postiga</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Edasta mõne muu rakendusega</string>
     <string name="invite_friends">Kutsu sõptu</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Suhtle minuga Delta Chati abil:\n%1$s</string>
@@ -521,6 +530,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontaktid</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Palun sisesta ülale e-posti aadress</string>
 
     <!-- chatlist and chat view -->
@@ -574,6 +584,8 @@
     <!-- For the "cards" shown atop of chats -->
     <string name="chat_card_group_explain">Kõik liikmed saavad lisada ja eemaldada teisi liikmeid.</string>
     <string name="chat_card_channel_explain">Uue liikme lisamiseks saada talle kutse.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
     <!-- For one-to-one chats, showing information about groups in common -->
     <string name="chat_card_no_shared_chats">Pole ühiseid vestlusi</string>
     <!-- The placeholder will be replaced by a group name -->
@@ -586,7 +598,7 @@
     <string name="chat_card_set_description">Lisa kirjeldus</string>
     <string name="invite_via_link_or_qr_code">Saada kutse lingina või QR-koodina</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Postiloend</string>
 
     <!-- webxdc -->
@@ -703,8 +715,9 @@
     <string name="instant_onboarding_title">Sinu profiil</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Nõustun ja alustan profiili loomist</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Kasuta muud serverid</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Edastusserverite loend</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">„%1$s“ grupiga liitumiseks loo profiil.</string>
@@ -755,6 +768,7 @@
     <string name="add_transport">Lisa alusühendus</string>
     <string name="remove_transport">Eemalda alusühendus</string>
     <string name="edit_transport">Muuda alusühendust</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Kasuta kõikide alusühenduste (edastusserverite) puhul krüptimist</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Alusühendused (edastusserverid) on kasutusel sõnumite saatmiseks ja vastuvõtmiseks. Sinu ühendus on töökindlam, kui neid on enam, kui üks.</string>
@@ -1029,14 +1043,16 @@
     <string name="ephemeral_timer_weeks_by_you">Sa määrasid isekustuvate sõnumite kehtivuseks %1$s nädalat.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s määras isekustuvate sõnumite kehtivuseks %1$s nädalat.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Sõnumid siin vestluses kasutavad klassikalist e-postiliidestust ja pole läbivalt krüptitud.</string>
     <string name="messages_are_e2ee">Sõnumid on läbivalt krüptitud.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Sõnumid on läbivalt krüptitud. Lisateabe ligemiseks klõpsi.</string>
     <string name="chat_protection_enabled_explanation">Kõik selle vestluse sõnumid on läbivalt krüptitud.\n\nSee tagab, et sõnumid on loetavad vaid sinu ja vestluse teis(t)e osapool(t)e poolt. Ei teenusepakkujad, serverihaldajad, ega põrgatajad ei saa neid sõnumeid lugeda.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s eeldab läbiva krüptimise kasutamist, aga see pole veel antud vestluse jaoks seadistatud. Lisateabe ligemiseks klõpsi.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Läbiva krüptimise kasutuselevõtmiseks oarim viis on omavahel kohtuda ning teise osapoole QR-koodi skaneerimisega lisada ta vestlusesse.</string>
     <string name="learn_more">Lisateave</string>
 
+    <string name="devicemsg_no_more_unencrypted">Tõhusama turvalisuse nimel Delta Chat enam ei toeta krüptimata sõnumite saatmist ja vastuvõtmist.\n\nKui minevikus  kasutasid krüptimata vestlusi, siis need ei kao ja on jätkuvalt loetavad. Kui tahad saata ja vastuvõtta krüptimata e-kirju, siis kasuta tavalist e-posti klienti.</string>
     <string name="devicemsg_self_deleted">Sa kustutasid vestluse nimega „Salvestatud sõnumid“.\n\nℹ️ Kui tahad uuesti kasutada võimalust „Salvestatud sõnumid“, siis lisa vestlus iseendaga.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ Sinu seadme kuupäev või kellaaeg tundub olema ebatäpne (%1$s).\n\nPalun seadista kella ⏰🔧 ja taga, et sõnumivahetus, sh selle krüptimine toimib korrektselt.</string>

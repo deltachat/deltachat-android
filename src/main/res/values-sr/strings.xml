@@ -335,6 +335,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Контакти</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Унесите е-адресу изнад</string>
 
     <!-- chatlist and chat view -->
@@ -382,7 +383,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Закључај снимање</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Списак имејл адреса</string>
 
     <!-- webxdc -->

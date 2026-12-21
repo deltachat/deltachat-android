@@ -324,7 +324,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Nový kontakt</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Pridať kontakt ručne</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Ručne pridané kontakty je možné použiť na odosielanie správ na klasické e-mailové adresy, pričom nie je zaručené, že správy odosielané týmto kontaktom budú šifrované od zariadenia k zariadeniu.</string>
     <string name="menu_new_chat">Nová konverzácia</string>
     <string name="menu_new_group">Nová skupina</string>
@@ -346,10 +348,11 @@
         <item quantity="many">%d zobrazení</item>
         <item quantity="other">%d zobrazení</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-mail</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Nový e-mail</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Predmet</string>
     <string name="menu_send">Poslať</string>
     <string name="menu_toggle_keyboard">Prepnúť klávesnicu emodži</string>
@@ -553,6 +556,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontakty</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Vyššie zadajte e-mailovú adresu</string>
 
     <!-- chatlist and chat view -->
@@ -611,7 +615,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Zamknúť nahrávanie</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Distribučný zoznam</string>
 
     <!-- webxdc -->
@@ -728,8 +732,9 @@
     <string name="instant_onboarding_title">Váš účet</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Súhlasím, vytvoriť účet</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Použiť iný server</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Zoznam serverov Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Vytvoriť účet, aby ste sa mohli pridať ku „%1$s“.</string>
@@ -780,6 +785,7 @@
     <string name="add_transport">Pridať relay</string>
     <string name="remove_transport">Odstrániť Relay</string>
     <string name="edit_transport">Upraviť Relay</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Vynútiť šifrovanie pre všetky relay servery</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Relay servery sa používajú na prijímanie a odosielanie správ. Vaše spojenie bude spoľahlivejšie, ak si nastavíte viac než jeden.</string>
@@ -1053,11 +1059,12 @@
     <string name="ephemeral_timer_weeks_by_you">Nastavili ste časovač zmiznutia správ na %1$s týždňov.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s nastavil(a) Časovač zmiznutia správ na %1$s týždňov.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Správy v tejto konverzácii sú posielané bežným e-mailom a nie sú šifrované od zariadenia k zariadeniu.</string>
     <string name="messages_are_e2ee">Správy sú šifrované od zariadenia k zariadeniu.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Správy sú šifrované. Klepnite pre viac informácií.</string>
     <string name="chat_protection_enabled_explanation">Všetky správy v tejto konverzácii sú šifrované od zariadenia k zariadeniu.\n\nToto šifrovanie zaručuje súkromie správ medzi vami a vašimi konverzačnými partnermi. Takto šifrovanú komunikáciu nemôžu čítať ani poskytovatelia serverov.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ Funkcia „%1$s“ vyžaduje šifrovanie od zariadenia k zariadeniu, ktoré v tejto konverzácii ešte nie je nastavené. Klepnutím zistíte viac.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Ak chcete nastaviť šifrovanie od zariadenia k zariadeniu, môžete kontakty pridať naskenovaním ich QR kódu, ktorý získate pri osobnom stretnutí alebo iným bezpečným spôsobom.</string>
     <string name="learn_more">Zistiť viac</string>
 

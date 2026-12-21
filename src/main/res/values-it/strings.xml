@@ -61,7 +61,7 @@
     <string name="save">Salva</string>
     <string name="chat">Chat</string>
     <string name="media">Media</string>
-    <string name="apps_and_media">Apps &amp; Media</string>
+    <string name="apps_and_media">Media &amp; App</string>
     <string name="profile">Profilo</string>
     <string name="main_menu">Menu Principale</string>
     <string name="start_chat">Inizia Chat</string>
@@ -261,7 +261,7 @@
     <!-- "App" is used to present "Webxdc App" (https://webxdc.org) in a user friendly way. Please stay close to the original term and keep it short (it is used in menus with few screen space). -->
     <string name="webxdc_app">App</string>
     <!-- plural of "App"; used to present "Webxdc App" (https://webxdc.org) in a user friendly way. Please stay close to the original term and keep it short (it is used in menus with few screen space). -->
-    <string name="webxdc_apps">Apps</string>
+    <string name="webxdc_apps">App</string>
     <string name="webxdc_add">Aggiungi App</string>
     <string name="webxdc_store_url">URL Selettore App</string>
     <string name="webxdc_store_url_explain">Se impostato, l\'URL verrà utilizzato come Selettore App anziché quello predefinito</string>
@@ -312,7 +312,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Nuovo Contatto</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Aggiungi Contatto Manualmente</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">I contatti aggiunti manualmente possono essere utilizzati per inviare testo all\' e-mail classica e non sono garantiti con crittografia end-to-end.</string>
     <string name="menu_new_chat">Nuova Chat</string>
     <string name="menu_new_group">Nuovo Gruppo</string>
@@ -333,10 +335,11 @@
         <item quantity="many">%d visualizzazioni</item>
         <item quantity="other">%d visualizzazioni</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-Mail</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Nuova E-Mail</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Oggetto</string>
     <string name="menu_send">Invia</string>
     <string name="menu_toggle_keyboard">Attiva/Disattiva Tastiera Emoji</string>
@@ -359,6 +362,12 @@
     <string name="share_invite_link_explain">Chiunque abbia questo collegamento può visualizzare il tuo profilo e iniziare una chat con te. Condividilo solo con persone di cui ti fidi.</string>
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">Condividi solo con persone che conosci</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Inoltra via Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Invia via Email</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Condividi con Altre App</string>
     <string name="invite_friends">Invita Amici</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Contattami su Delta Chat:\n%1$s</string>
@@ -376,7 +385,7 @@
     <string name="menu_export_attachment">Esporta Allegato</string>
     <string name="menu_export_attachments">Esporta Allegati</string>
     <string name="menu_all_media">Tutti i Media</string>
-    <string name="all_apps_and_media">Tutte le Apps &amp; Media</string>
+    <string name="all_apps_and_media">Tutti i Media &amp; App</string>
     <!-- Command to jump to the original message corresponding to a gallery image or document -->
     <string name="show_in_chat">Mostra in Chat</string>
     <string name="show_app_in_chat">Mostra App in Chat</string>
@@ -394,7 +403,7 @@
     <string name="menu_scroll_to_top">Scorri in Cima</string>
     <string name="menu_help">Aiuto</string>
     <!-- use the same term for "Apps" as elsewhere -->
-    <string name="what_is_webxdc">Informazioni Apps</string>
+    <string name="what_is_webxdc">Informazioni App</string>
     <string name="privacy_policy">Politica sulla Riservatezza</string>
     <string name="menu_select_all">Seleziona Tutto</string>
     <string name="select_chat">Seleziona Chat</string>
@@ -538,6 +547,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Contatti</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Inserisci sopra l\'indirizzo e-mail</string>
 
     <!-- chatlist and chat view -->
@@ -595,6 +605,8 @@
     <!-- For the "cards" shown atop of chats -->
     <string name="chat_card_group_explain">Tutti i membri possono aggiungere e rimuovere altri utenti.</string>
     <string name="chat_card_channel_explain">Aggiungi membri inviando loro un invito.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
     <!-- For one-to-one chats, showing information about groups in common -->
     <string name="chat_card_no_shared_chats">Nessuna chat in comune</string>
     <!-- The placeholder will be replaced by a group name -->
@@ -608,7 +620,7 @@
     <string name="chat_card_set_description">Aggiungi descrizione</string>
     <string name="invite_via_link_or_qr_code">Invita tramite Link o codice QR</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Elenco di Distribuzione</string>
 
     <!-- webxdc -->
@@ -663,10 +675,10 @@
     <string name="tab_docs_empty_hint">Documenti e altri file allegati in questa chat verranno mostrate qui.</string>
     <string name="tab_image_empty_hint">Le immagini allegate in questa chat verranno mostrate qui.</string>
     <string name="tab_audio_empty_hint">I files audio e i messaggi vocali allegati in questa chat verranno mostrati qui.</string>
-    <string name="tab_webxdc_empty_hint">Le apps allegate in questa chat verranno mostrate qui.</string>
+    <string name="tab_webxdc_empty_hint">Le app allegate in questa chat verranno mostrate qui.</string>
     <string name="tab_all_media_empty_hint">I media allegati in qualsiasi chat verranno mostrati qui.</string>
     <string name="all_files_empty_hint">Qui verranno visualizzati i documenti e gli altri file allegati in qualsiasi chat.</string>
-    <string name="all_apps_empty_hint">Le apps allegate n qualsiasi chat appariranno qui.</string>
+    <string name="all_apps_empty_hint">Le app allegate n qualsiasi chat appariranno qui.</string>
     <string name="media_preview">Anteprima Media</string>
     <string name="send_message">Invia Messaggio</string>
 
@@ -725,8 +737,9 @@
     <string name="instant_onboarding_title">Il Tuo Profilo</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Accetto &amp; Creo Profilo</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Usa Altro Server</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Elenco Server Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Crea un profilo per unirti al gruppo \"%1$s\".</string>
@@ -777,6 +790,7 @@
     <string name="add_transport">Aggiungi Trasporto</string>
     <string name="remove_transport">Rimuovi Trasporto</string>
     <string name="edit_transport">Modifica Trasporto</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Applica Crittografia a Tutti i Ripetitori</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">I ripetitori vengono utilizzati per inviare e ricevere messaggi. Averne più di uno rende la connessione affidabile.</string>
@@ -1051,14 +1065,16 @@
     <string name="ephemeral_timer_weeks_by_you">Hai impostato il timer dei messaggi a scomparsa su %1$s settimane.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">Timer messaggi a scomparsa impostato su %1$s settimane da %2$s.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">I messaggi in questa chat utilizzano l\' e-mail classica e non sono crittografati end-to-end.</string>
     <string name="messages_are_e2ee">I messaggi sono crittografati end-to-end.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">I messaggi sono crittografati end-to-end. Tocca per saperne di più.</string>
     <string name="chat_protection_enabled_explanation">Tutti i messaggi in questa chat sono crittografati end-to-end. La crittografia end-to-end mantiene privati i messaggi tra te e i tuoi interlocutori. Nemmeno servers, providers o relays possono leggerli.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s richiede la crittografia end-to-end che non è ancora configurata per questa chat. Tocca per saperne di più.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Per stabilire la crittografia end-to-end, potresti incontrare i contatti di persona e scansionare il loro Codice QR per verificarli.</string>
     <string name="learn_more">Per Saperne di Più</string>
 
+    <string name="devicemsg_no_more_unencrypted">Per migliorare ulteriormente la sicurezza, Delta Chat non supporta più l\'invio e la ricezione di messaggi non crittografati.\n\nSe in passato utilizzavi chat non crittografate, queste non sono andate perse e rimangono leggibili. Per continuare a inviare e ricevere email non crittografate in futuro, utilizza una normale applicazione email.</string>
     <string name="devicemsg_self_deleted">Hai eliminato la chat \"Messaggi salvati\".\n\nℹ️ Per utilizzare nuovamente la funzione \"Messaggi salvati\", crea una nuova chat con te stesso.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ La data o l\'ora del tuo dispositivo sembrano essere imprecise (%1$s).\n\nRegola l\'orologio ⏰🔧 per assicurarti che i tuoi messaggi vengano ricevuti correttamente.</string>

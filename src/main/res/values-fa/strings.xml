@@ -234,7 +234,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">مخاطب جدید</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">اضافه کردن مخاطب به صورت دستی</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">مخاطبینی که دستی اضافه شده‌اند می توانند برای ارسال پیام به حساب رایانامه معمولی استفاده شوند و رمزگذاری سراسری برای آن‌ها تضمین نمی‌شود.</string>
     <string name="menu_new_chat">گپ جدید</string>
     <string name="menu_new_group">گروه جدید</string>
@@ -249,10 +251,11 @@
     <string name="new_channel">کانال جدید</string>
     <!-- consider keeping the term "channel" as in WhatsApp or Telegram -->
     <string name="channel_name">نام کانال</string>
+    <!-- deprecated -->
     <string name="email">رایانامه</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">رایانامه جدید</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">موضوع</string>
     <string name="menu_send">ارسال</string>
     <string name="menu_toggle_keyboard">تعییر صفحه کلید شکلک‌ها</string>
@@ -407,6 +410,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">مخاطبین</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">نشانی رایانامه را در بخش بالا وارد کنید</string>
 
     <!-- chatlist and chat view -->
@@ -453,7 +457,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">قفل کردن ضبط کردن</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">فهرست پستی</string>
 
     <!-- webxdc -->
@@ -567,8 +571,9 @@
     <string name="instant_onboarding_title">نمایه شما</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">قبول کردن و ایجاد نمایه</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">استفاده از یک کارساز دیگر</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">فهرست کارسازهای Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">ایجاد نمایه برای وارد شدن به گپ «%1$s».</string>
@@ -855,10 +860,11 @@
     <string name="ephemeral_timer_weeks_by_you">زمان‌سنج ناپدید شدن پیام‌ها را روی %1$s هفته تنظیم کردید.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">زمان‌سنج ناپدید شدن پیام‌ها توسط %2$s روی %1$s هفته تنظیم شد.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">پیام‌ها در این گپ از رایانامه معمولی استفاده می‌کنند و به صورت سراسری رمزنگاری نشده‌اند.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">رمزنگاری سراسری پیام‌ها از این به بعد تضمین می شود. برای اطلاعات بیشتر ضربه بزنید.</string>
     <string name="chat_protection_enabled_explanation">رمزنگاری سراسری پیام‌های این گفتگو تضمین می‌شود. رمزنگاری سراسری باعث می‌شود پیام‌هایتان بین شما و مخاطبین شما محرمانه بماند. حتی ارائه‌دهنده‌ها و رله‌ها هم نمی‌توانند آن‌ها را بخوانند.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s به رمزنگاری سراسری نیاز دارد که هنوز برای این گپ پیکره‌بندی نشده است. برای یادگیری بیش‌تر این‌جا بزنید.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">برای برقراری رمزنگاری سراسری، می‌توانید به صورت حضوری با مخاطب‌های خود دیدار کنید و کد کیوآر آن‌ها را برای معرفی اسکن کنید.</string>
     <string name="learn_more">بیشتر بدانید</string>
 

@@ -268,7 +268,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Nový kontakt</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Přidat kontakt ručně</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Ručně přidané kontakty lze použít k posílání zpráv klasickým e-mailem bez garance koncového šifrování.</string>
     <string name="menu_new_chat">Nový chat</string>
     <string name="menu_new_group">Nová skupina</string>
@@ -283,10 +285,11 @@
     <string name="new_channel">Nový kanál</string>
     <!-- consider keeping the term "channel" as in WhatsApp or Telegram -->
     <string name="channel_name">Název kanálu</string>
+    <!-- deprecated -->
     <string name="email">E-mail</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Nový e-mail</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Předmět</string>
     <string name="menu_send">Odeslat</string>
     <string name="menu_toggle_keyboard">Přepnout emoji klávesnici</string>
@@ -439,6 +442,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontakty</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Zadejte e-mail výše</string>
 
     <!-- chatlist and chat view -->
@@ -491,7 +495,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Uzamknout nahrávání</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">E-mailový seznam</string>
 
     <!-- webxdc -->
@@ -605,8 +609,9 @@
     <string name="instant_onboarding_title">Váš profil</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Souhlasím, vytvořit profil</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Použít jiný server</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Seznam chatmail serverů</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Založit profil k připojení ke skupině \"%1$s\".</string>
@@ -887,10 +892,11 @@
     <string name="ephemeral_timer_weeks_by_you">Samomazací zprávy vyprší po %1$s týdnech ode mě.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">Uživatel %2$s změnil časovač mizejících zpráv na %1$s týdnů.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Zprávy v tomto chatu používají klasický e-mail a nejsou šifrovány end-to-end.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Nyní je garantováno koncové šifrování vašich zpráv. Stiskněte pro více informací.</string>
     <string name="chat_protection_enabled_explanation">Nyní je garantováno, že všechny zprávy v tomto chatu jsou koncově šifrovány.\n\nKoncové šifrování zajišťuje soukromí mezi vámi a vašimi kontakty. Nedokáže je přečíst ani váš poskytovatel e-mailu.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️%1$s vyžaduje koncové šifrování, které pro tento chat ještě není nastaveno. Stiskněte pro více informací. </string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Pro navázání koncově šifrovaného spojení se můžete se svými kontakty setkat osobně a naskenovat jejich QR kódy.</string>
     <string name="learn_more">Další informace</string>
 

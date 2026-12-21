@@ -300,7 +300,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Contacte nou</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Afegeix un contacte manualment</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Els contactes afegits manualment es poden usar per a enviar correus electrònics clàssics i no es garanteix que se xifrin d\'extrem a extrem.</string>
     <string name="menu_new_chat">Xat nou</string>
     <string name="menu_new_group">Grup nou</string>
@@ -320,10 +322,11 @@
         <item quantity="one">%d vista</item>
         <item quantity="other">%d visualitzacions</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Correu electrònic</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Nou correu electrònic</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Assumpte</string>
     <string name="menu_send">Envia</string>
     <string name="menu_toggle_keyboard">Canvia al teclat d\'emojis</string>
@@ -521,6 +524,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Llista de contactes</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Escriviu l\'adreça d\'email superior</string>
 
     <!-- chatlist and chat view -->
@@ -571,7 +575,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Bloqueja la gravació</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Llista de correu</string>
 
     <!-- webxdc -->
@@ -688,8 +692,9 @@
     <string name="instant_onboarding_title">El vostre perfil</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">D\'acord i crea el perfil</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Usa un altre servidor</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Llista els servidors chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Creeu un perfil per unir-vos al grup \"%1$s\".</string>
@@ -740,6 +745,7 @@
     <string name="add_transport">Afegir Retransmissor</string>
     <string name="remove_transport">Elimina Retransmissors</string>
     <string name="edit_transport">Edita Retransmissor</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Força el xifrat per tots els Retransmissors</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Els retransmissors s\'utilitzen per enviar i rebre missatges electrònics. Disposar de més d\'un retransmissor manté la connexió fiable.</string>
@@ -1014,11 +1020,12 @@
     <string name="ephemeral_timer_weeks_by_you">Heu definit el temporitzador dels missatges fonedissos a %1$s setmanes.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s ha definit el temporitzador dels missatges efímers a %1$s setmanes.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Els missatges en aquest xat fan servir el correu electrònic tradicional i no estan xifrats d\'extrem a extrem.</string>
     <string name="messages_are_e2ee">Els missatges són xifrats d\'extrem a extrem</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Us garantim que a partir d\'ara els missatges són xifrats d\'extrem a extrem. Toqueu per a obtenir més informació.</string>
     <string name="chat_protection_enabled_explanation">Tots els missatges en aquest xat estan xifrats d\'extrem a extrem. El xifrat d\'extrem a extrem manté els missatges privats entre tu i els destinataris. Ni tan sols els servidors, els proveïdors o els retransmissors els poden llegir.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">%1$srequereix xifratge d\'extrem a extrem, que encara no s\'ha configurat per a aquest xat. Toqueu per a obtenir més informació.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Per a establir xifratge d\'extrem a extrem, heu de trobar-vos amb els contactes en persona i escanejar el seu codi QR per a afegir-los.</string>
     <string name="learn_more">Més informació</string>
 
