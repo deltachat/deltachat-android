@@ -163,7 +163,7 @@ public class ApplicationContext extends Application {
             }
           } else if (previousHandler != null) {
             previousHandler.uncaughtException(thread, throwable);
-	    return;
+            return;
           }
 
           Process.killProcess(Process.myPid());
