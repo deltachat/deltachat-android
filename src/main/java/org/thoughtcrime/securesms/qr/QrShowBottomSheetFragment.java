@@ -123,6 +123,19 @@ public class QrShowBottomSheetFragment extends BottomSheetDialogFragment {
             }
             return -1;
           });
+
+      int minPeekHeight = screenHeight / 2;
+      int maxPeekHeight = screenHeight * 6 / 10; // 50% + 10%
+      QrShowView showView = qrShowView;
+      bottomSheet.addOnLayoutChangeListener(
+          (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            int peekHeight =
+                Math.max(
+                    minPeekHeight, Math.min(maxPeekHeight, showView.getPreferredVisibleHeight()));
+            if (behavior.getPeekHeight() != peekHeight) {
+              behavior.setPeekHeight(peekHeight);
+            }
+          });
     }
 
     bottomSheet.setBackground(QrShowView.createBackground(requireContext()));

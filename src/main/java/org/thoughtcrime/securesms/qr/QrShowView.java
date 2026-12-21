@@ -197,16 +197,8 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
   public void setHiddenHeight(int hiddenHeight) {
     NestedScrollView scrollView = findViewById(R.id.qr_show_scroll);
     View content = findViewById(R.id.qr_show_content);
-    View topSpace = findViewById(R.id.qr_show_top_space);
-    View bottomSpace = findViewById(R.id.qr_show_bottom_space);
 
-    int navigationBottom = 0;
-    WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(this);
-    if (ViewUtil.isEdgeToEdgeSupported() && insets != null) {
-      navigationBottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
-    }
-
-    int bottom = hiddenHeight + navigationBottom;
+    int bottom = hiddenHeight + getBottomNavigation();
     if (scrollView.getPaddingBottom() != bottom) {
       scrollView.setPadding(0, 0, 0, bottom);
     }
@@ -215,13 +207,8 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
 
     int viewportHeight = scrollView.getHeight() - bottom;
     int availableWidth = content.getWidth() - content.getPaddingLeft() - content.getPaddingRight();
-    int nonQrHeight =
-        content.getHeight()
-            - qrImageView.getHeight()
-            - topSpace.getHeight()
-            - bottomSpace.getHeight();
     int size =
-        Math.max(ViewUtil.dpToPx(240), Math.min(availableWidth, viewportHeight - nonQrHeight));
+        Math.max(ViewUtil.dpToPx(8), Math.min(availableWidth, viewportHeight - getNonQrHeight()));
 
     ViewGroup.LayoutParams params = qrImageView.getLayoutParams();
     if (params.height != size) {
@@ -229,6 +216,31 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
       params.height = size;
       qrImageView.setLayoutParams(params);
     }
+  }
+
+  public int getPreferredVisibleHeight() {
+    View content = findViewById(R.id.qr_show_content);
+    if (content.getHeight() == 0) return 0;
+
+    int availableWidth = content.getWidth() - content.getPaddingLeft() - content.getPaddingRight();
+    return getNonQrHeight()
+        + Math.min(availableWidth, ViewUtil.dpToPx(240))
+        + getBottomNavigation();
+  }
+
+  private int getBottomNavigation() {
+    WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(this);
+    if (ViewUtil.isEdgeToEdgeSupported() && insets != null) {
+      return insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
+    }
+    return 0;
+  }
+
+  private int getNonQrHeight() {
+    return findViewById(R.id.qr_show_content).getHeight()
+        - qrImageView.getHeight()
+        - findViewById(R.id.qr_show_top_space).getHeight()
+        - findViewById(R.id.qr_show_bottom_space).getHeight();
   }
 
   private void shareInviteURL() {
