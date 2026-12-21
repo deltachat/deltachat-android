@@ -12,6 +12,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo.As;
 public abstract class ChatListItemFetchResult {
 
   public static class ChatListItem extends ChatListItemFetchResult {
+    public Boolean archived;
+    /** deprecated 2026-01, use profile_image instead */
     @com.fasterxml.jackson.annotation.JsonSetter(nulls = com.fasterxml.jackson.annotation.Nulls.SET)
     public String avatarPath;
     public ChatType chatType;
@@ -22,25 +24,16 @@ public abstract class ChatListItemFetchResult {
     public Integer freshMessageCounter;
     public ContactFreshness freshness;
     public Integer id;
+    /** deprecated 2026-01, use archived instead */
     public Boolean isArchived;
     public Boolean isContactRequest;
     public Boolean isDeviceTalk;
-    /**
-     * True if the chat is encrypted. This means that all messages in the chat are encrypted, and all contacts in the chat are "key-contacts", i.e. identified by the PGP key fingerprint.
-     * <p>
-     * False if the chat is unencrypted. This means that all messages in the chat are unencrypted, and all contacts in the chat are "address-contacts", i.e. identified by the email address. The UI should mark this chat e.g. with a mail-letter icon.
-     * <p>
-     * Unencrypted groups are called "ad-hoc groups" and the user can't add/remove members, create a QR invite code, or set an avatar. These options should therefore be disabled in the UI.
-     * <p>
-     * Note that it can happen that an encrypted chat contains unencrypted messages that were received in core <= v1.159.* and vice versa.
-     * <p>
-     * See also `is_key_contact` on `Contact`.
-     */
-    public Boolean isEncrypted;
     /** deprecated 2025-07, use chat_type instead */
     public Boolean isGroup;
     public Boolean isMuted;
+    /** deprecated 2026-01, use pinned instead */
     public Boolean isPinned;
+    /** deprecated 2026-01, load the chat and check `self_in_group` instead */
     public Boolean isSelfInGroup;
     public Boolean isSelfTalk;
     public Boolean isSendingLocation;
@@ -51,6 +44,9 @@ public abstract class ChatListItemFetchResult {
     @com.fasterxml.jackson.annotation.JsonSetter(nulls = com.fasterxml.jackson.annotation.Nulls.SET)
     public Integer lastUpdated;
     public String name;
+    public Boolean pinned;
+    @com.fasterxml.jackson.annotation.JsonSetter(nulls = com.fasterxml.jackson.annotation.Nulls.SET)
+    public String profileImage;
     public Integer summaryStatus;
     public String summaryText1;
     public String summaryText2;

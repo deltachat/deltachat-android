@@ -244,10 +244,6 @@
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 
         <activity
-            android:name=".contacts.NewContactActivity"
-            android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
-
-        <activity
             android:name=".NewConversationActivity"
             android:theme="@style/TextSecure.DynamicTheme"
             android:windowSoftInputMode="stateHidden"
@@ -397,11 +393,6 @@
 
         <activity
             android:name=".qr.QrActivity"
-            android:theme="@style/TextSecure.DynamicTheme"
-            android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
-
-        <activity
-            android:name=".qr.QrShowActivity"
             android:theme="@style/TextSecure.DynamicTheme"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize" />
 

@@ -5,6 +5,8 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.annotation.ColorInt;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.b44t.messenger.DcChat;
@@ -58,9 +60,7 @@ public class ProfileAvatarItem extends LinearLayout implements RecipientModified
       recipient = new Recipient(getContext(), dcChat);
       name = dcChat.getName();
 
-      if (dcChat.isMailingList()) {
-        subtitle = dcChat.getMailinglistAddr();
-      } else if (dcChat.isOutBroadcast()) {
+      if (dcChat.isOutBroadcast()) {
         subtitle =
             getContext()
                 .getResources()
@@ -97,6 +97,14 @@ public class ProfileAvatarItem extends LinearLayout implements RecipientModified
 
   public void setAvatarClickListener(OnClickListener listener) {
     avatarView.setAvatarClickListener(listener);
+  }
+
+  public void setBadge(@DrawableRes int iconRes, @ColorInt int color) {
+    avatarView.setBadge(iconRes, color);
+  }
+
+  public void hideBadge() {
+    avatarView.hideBadge();
   }
 
   public void unbind(GlideRequests glideRequests) {

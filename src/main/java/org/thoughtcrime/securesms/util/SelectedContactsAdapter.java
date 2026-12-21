@@ -11,7 +11,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.ImageButton;
-import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatTextView;
@@ -99,7 +98,6 @@ public class SelectedContactsAdapter extends BaseAdapter {
 
     AvatarImageView avatar = v.findViewById(R.id.contact_photo_image);
     AppCompatTextView name = v.findViewById(R.id.name);
-    TextView phone = v.findViewById(R.id.phone);
     ImageButton delete = v.findViewById(R.id.delete);
 
     final int contactId = (int) getItem(position);
@@ -110,18 +108,11 @@ public class SelectedContactsAdapter extends BaseAdapter {
     if (contactId == DcContact.DC_CONTACT_ID_ADD_MEMBER) {
       name.setText(context.getString(R.string.group_add_members));
       name.setTypeface(null, Typeface.BOLD);
-      phone.setVisibility(View.GONE);
     } else {
       DcContact dcContact = dcContext.getContact(contactId);
       recipient = new Recipient(context, dcContact);
       name.setText(dcContact.getDisplayName());
       name.setTypeface(null, Typeface.NORMAL);
-      if (dcContact.isKeyContact()) {
-        phone.setVisibility(View.GONE);
-      } else {
-        phone.setText(dcContact.getAddr());
-        phone.setVisibility(View.VISIBLE);
-      }
     }
 
     avatar.clear(glideRequests);

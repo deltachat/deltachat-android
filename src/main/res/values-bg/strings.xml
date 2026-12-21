@@ -194,7 +194,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Нов контакт</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Ръчно добавяне на контакт</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">С помощта на ръчно добавените контакти можете да пращате текстови съобщение до получатели, използващи класическа електронна поща. Не е гарантирано, че те ще са криптирани \"от край до край\".</string>
     <string name="menu_new_chat">Нов чат</string>
     <string name="menu_new_group">Нова група</string>
@@ -306,6 +308,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Контакти</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Въведете адрес за електронна поща по-горе</string>
 
     <!-- chatlist and chat view -->
@@ -350,7 +353,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Заключване на записа</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Пощенски списък</string>
 
     <!-- webxdc -->
@@ -384,6 +387,7 @@
     <string name="group_create_button">Създаване на група</string>
     <string name="group_add_members">Добавяне на членове</string>
     <string name="group_self_not_in_group">Трябва да сте член на групата, за да изпълните това действие.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Криптиране</string>
     <string name="profile_shared_chats">Споделени чатове</string>
     <!-- deprecated, use string "contact" -->
@@ -456,8 +460,9 @@
     <string name="instant_onboarding_title">Вашият профил</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Съгласявам се, профилът да бъде създаден</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Да се използва друг сървър</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Списък със сървъри за чат поща</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Създайте профил, за да се присъедините към групата \"%1$s\".</string>
@@ -469,7 +474,6 @@
     <string name="instant_onboarding_confirm_group">Искате ли да създадете нов профил и да се присъедините към чат групата \"%1$s\"?</string>
 
     <string name="welcome_chat_over_email">Защитен децентрализиран чат</string>
-    <string name="scan_invitation_code">Сканиране на код за покана</string>
     <string name="login_inbox">Входящи</string>
     <string name="login_imap_login"> Име за влизане на IMAP</string>
     <string name="login_imap_server">IMAP сървър</string>
@@ -525,8 +529,6 @@
     <string name="pref_outgoing_worse">По-ниско качество, малък размер</string>
     <string name="pref_vibrate">Вибриране</string>
     <string name="pref_screen_security">Сигурност на екрана</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Да се изиска да бъдат блокирани екранните снимки в списъка със скорошни приложения и вътре в приложението</string>
     <string name="pref_screen_security_please_restart_hint">За да приложите настройката за сигурност на екрана, моля рестартирайте приложението.</string>
     <string name="pref_notifications">Уведомления</string>
     <string name="pref_notifications_show">Показване</string>
@@ -690,7 +692,7 @@
     <string name="ephemeral_timer_weeks_by_other">Таймерът на изчезващите съобщения е установен на %1$s седмици от %2$s.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">От тук нататък е гарантирано, че съобщенията ще бъдат криптирани от край до край. Докоснете, за да научите повече.</string>
     <string name="chat_protection_enabled_explanation">От тук нататък е гарантирано, че всички съобщения в този чат са криптирани от край до край.\n\nКриптирането от край до край запазва поверителността на съобщенията между вас и вашите партньори в чата. Дори Вашият e-mail доставчик не може да ги прочете.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️%1$s изисква криптиране от край до край, което все още не е установено за този чат. Докоснете, за да научите повече.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">За да установите криптиране от край до край, бихте могли да се срещате с лицата, с които желаете да контактувате, лично и да сканирате техните QR кодове, за да ги въведете.</string>
     <string name="learn_more">Научете повече</string>
 
@@ -727,7 +729,6 @@
     <string name="qrshow_join_contact_title">QR код за покана</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Сканирайте, за да чатите с %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Няма връзка към Интернет, не може да бъде извършена настройка чрез QR код.</string>
     <string name="set_name_and_avatar_explain">Задайте име, което Вашите контакти ще разпознават. Можете също да установите изображение за профил.</string>
     <string name="please_enter_name">Моля, въведете име.</string>
     <string name="qraccount_qr_code_cannot_be_used">Не може да бъде създаден нов акаунт със сканирания QR код.</string>

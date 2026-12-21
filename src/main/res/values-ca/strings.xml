@@ -300,7 +300,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Contacte nou</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Afegeix un contacte manualment</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Els contactes afegits manualment es poden usar per a enviar correus electrònics clàssics i no es garanteix que se xifrin d\'extrem a extrem.</string>
     <string name="menu_new_chat">Xat nou</string>
     <string name="menu_new_group">Grup nou</string>
@@ -320,10 +322,11 @@
         <item quantity="one">%d vista</item>
         <item quantity="other">%d visualitzacions</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Correu electrònic</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Nou correu electrònic</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Assumpte</string>
     <string name="menu_send">Envia</string>
     <string name="menu_toggle_keyboard">Canvia al teclat d\'emojis</string>
@@ -342,9 +345,12 @@
     <string name="menu_message_details">Informació del missatge</string>
     <string name="menu_copy_to_clipboard">Copia al porta-retalls</string>
     <string name="share_invite_link">Comparteix l\'enllaç d\'invitació</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Qualsevol amb aquest enllaç pot veure el vostre perfil i començar un xat amb vós. Compartiu-lo només amb qui tingueu confiança.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Per evitar spam, no fer l\'enllaç públic.</string>
     <string name="invite_friends">Convida amics</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Contacta\'m a Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Copia la selecció</string>
     <string name="menu_copy_link_to_clipboard">Copia l\'enllaç</string>
@@ -518,6 +524,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Llista de contactes</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Escriviu l\'adreça d\'email superior</string>
 
     <!-- chatlist and chat view -->
@@ -568,7 +575,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Bloqueja la gravació</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Llista de correu</string>
 
     <!-- webxdc -->
@@ -608,6 +615,7 @@
     <string name="please_enter_chat_name">Si us plau, introdueix un nom.</string>
     <string name="group_add_members">Afegiu-hi membres</string>
     <string name="group_self_not_in_group">Has de ser membre del grup per poder fer això.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Encriptació</string>
     <string name="profile_shared_chats">Xats compartits</string>
     <!-- Separator between the list of actual members and past members -->
@@ -684,8 +692,9 @@
     <string name="instant_onboarding_title">El vostre perfil</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">D\'acord i crea el perfil</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Usa un altre servidor</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Llista els servidors chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Creeu un perfil per unir-vos al grup \"%1$s\".</string>
@@ -736,6 +745,7 @@
     <string name="add_transport">Afegir Retransmissor</string>
     <string name="remove_transport">Elimina Retransmissors</string>
     <string name="edit_transport">Edita Retransmissor</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Força el xifrat per tots els Retransmissors</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Els retransmissors s\'utilitzen per enviar i rebre missatges electrònics. Disposar de més d\'un retransmissor manté la connexió fiable.</string>
@@ -803,8 +813,7 @@
     <string name="pref_outgoing_worse">Pitjor qualitat, mida petita</string>
     <string name="pref_vibrate">Vibració</string>
     <string name="pref_screen_security">Seguretat de la pantalla</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Demana de bloquejar les captures de pantalla al llistat de recents i dins de l\'app </string>
+    <string name="pref_screen_security_explain">Bloquejar captures de pantalla i evitar que els assistents d\'IA escanegin els teus missatges</string>
     <string name="pref_screen_security_please_restart_hint">Per fer efectiva la configuració de seguretat de la pantalla, torneu a iniciar l’aplicació.</string>
     <string name="pref_notifications">Notificacions</string>
     <string name="pref_mention_notifications">Mencions</string>
@@ -1011,11 +1020,12 @@
     <string name="ephemeral_timer_weeks_by_you">Heu definit el temporitzador dels missatges fonedissos a %1$s setmanes.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s ha definit el temporitzador dels missatges efímers a %1$s setmanes.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Els missatges en aquest xat fan servir el correu electrònic tradicional i no estan xifrats d\'extrem a extrem.</string>
     <string name="messages_are_e2ee">Els missatges són xifrats d\'extrem a extrem</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Us garantim que a partir d\'ara els missatges són xifrats d\'extrem a extrem. Toqueu per a obtenir més informació.</string>
     <string name="chat_protection_enabled_explanation">Tots els missatges en aquest xat estan xifrats d\'extrem a extrem. El xifrat d\'extrem a extrem manté els missatges privats entre tu i els destinataris. Ni tan sols els servidors, els proveïdors o els retransmissors els poden llegir.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">%1$srequereix xifratge d\'extrem a extrem, que encara no s\'ha configurat per a aquest xat. Toqueu per a obtenir més informació.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Per a establir xifratge d\'extrem a extrem, heu de trobar-vos amb els contactes en persona i escanejar el seu codi QR per a afegir-los.</string>
     <string name="learn_more">Més informació</string>
 
@@ -1055,7 +1065,8 @@
     <string name="qrshow_join_contact_title">Codi QR d\'invitació</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Escanegeu això per establir contacte amb %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">No hi ha connexió a internet, no es pot fer la configuració amb codi QR.</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">No pots escanejar el QR?</string>
     <string name="set_name_and_avatar_explain">Indiqueu un nom que els vostres contactes puguin reconèixer. També podeu establir una imatge de perfil.</string>
     <string name="please_enter_name">Introduïu un nom</string>
     <string name="qraccount_qr_code_cannot_be_used">El codi QR escanejat no es pot usar per a configurar un perfil nou.</string>
@@ -1140,6 +1151,8 @@
     <string name="global_menu_help_about_desktop">Quant al Delta Chat</string>
     <string name="global_menu_file_open_desktop">Obre el Delta Chat</string>
     <string name="global_menu_minimize_to_tray">Minimitza</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Moure a segon plà</string>
     <string name="no_account_selected">Tria un perfil o crea un perfil nou</string>
     <string name="no_chat_selected_suggestion_desktop">Trieu un xat o creeu-ne un de nou</string>
     <string name="write_message_desktop">Escriu un missatge</string>
@@ -1156,6 +1169,8 @@
     <string name="export_backup_desktop">Exporta la còpia de seguretat</string>
     <string name="message_detail_sent_desktop">enviat</string>
     <string name="message_detail_received_desktop">rebut</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Última actualització</string>
     <string name="menu.view.developer.open.log.folder">Obre la carpeta de registre</string>
     <string name="menu.view.developer.open.current.log.file">Obre el fitxer de registre actual</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">La icona de la safata no es pot desactivar perquè Delta Chat s\'ha iniciat amb l\'opció --minimized</string>

@@ -37,8 +37,8 @@ android {
     useLibrary 'org.apache.http.legacy'
 
     defaultConfig {
-        versionCode 761
-        versionName "2.69.0"
+        versionCode 763
+        versionName "2.73.0"
 
         applicationId "com.b44t.messenger"
         multiDexEnabled true

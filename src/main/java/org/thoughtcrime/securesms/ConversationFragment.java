@@ -36,11 +36,15 @@ import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ActionMode;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener;
@@ -60,6 +64,7 @@ import java.util.Set;
 import java.util.Timer;
 import java.util.TimerTask;
 import org.thoughtcrime.securesms.ConversationAdapter.ItemClickListener;
+import org.thoughtcrime.securesms.components.ConversationCard;
 import org.thoughtcrime.securesms.components.PinnedMessagesBanner;
 import org.thoughtcrime.securesms.components.audioplay.AudioPlaybackViewModel;
 import org.thoughtcrime.securesms.components.reminder.DozeReminder;
@@ -67,6 +72,7 @@ import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.database.Address;
 import org.thoughtcrime.securesms.mms.GlideApp;
+import org.thoughtcrime.securesms.qr.QrShowBottomSheetFragment;
 import org.thoughtcrime.securesms.reactions.AddReactionView;
 import org.thoughtcrime.securesms.reactions.ReactionsDetailsFragment;
 import org.thoughtcrime.securesms.recipients.Recipient;
@@ -80,7 +86,8 @@ import org.thoughtcrime.securesms.util.ViewUtil;
 import org.thoughtcrime.securesms.util.views.ConversationAdaptiveActionsToolbar;
 
 @SuppressLint("StaticFieldLeak")
-public class ConversationFragment extends MessageSelectorFragment {
+public class ConversationFragment extends MessageSelectorFragment
+    implements ConversationCardAdapter.Listener {
   private static final String TAG = "ConversationFragment";
 
   private static final int SCROLL_ANIMATION_THRESHOLD = 50;
@@ -105,6 +112,9 @@ public class ConversationFragment extends MessageSelectorFragment {
   private PinnedMessagesBanner pinnedMessagesBanner;
   private TextView noMessageTextView;
   private Timer reloadTimer;
+  private @Nullable ConversationAdapter messageAdapter;
+  private @Nullable ConversationCardAdapter cardAdapter;
+  private ActivityResultLauncher<Intent> pickContactLauncher;
   private ConversationScrollListener scrollListener;
 
   public boolean isPaused;
@@ -126,10 +136,23 @@ public class ConversationFragment extends MessageSelectorFragment {
     eventCenter.addObserver(DcContext.DC_EVENT_MSG_FAILED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_CHAT_MODIFIED, this);
     eventCenter.addObserver(DcContext.DC_EVENT_PINNED_MESSAGES_CHANGED, this);
+    eventCenter.addObserver(DcContext.DC_EVENT_CONTACTS_CHANGED, this);
+
+    pickContactLauncher =
+        registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+              if (result.getResultCode() == Activity.RESULT_OK
+                  && result.getData() != null
+                  && getContext() != null) {
+                ContactMultiSelectionActivity.applyMemberChanges(
+                    DcHelper.getContext(getContext()), (int) chatId, result.getData());
+              }
+            });
 
     markseenDebouncer = new Debouncer(800);
     reloadTimer = new Timer("reloadTimer", false);
-    reloadTimer.scheduleAtFixedRate(
+    reloadTimer.schedule(
         new TimerTask() {
           @Override
           public void run() {
@@ -258,8 +281,6 @@ public class ConversationFragment extends MessageSelectorFragment {
       noMessageTextView.setText(R.string.saved_messages_explain);
     } else if (dcChat.isDeviceTalk()) {
       noMessageTextView.setText(R.string.device_talk_explain);
-    } else if (!dcChat.isEncrypted()) {
-      noMessageTextView.setText(R.string.chat_unencrypted_explanation);
     } else {
       String message = getString(R.string.chat_new_one_to_one_hint, dcChat.getName());
       noMessageTextView.setText(message);
@@ -410,11 +431,18 @@ public class ConversationFragment extends MessageSelectorFragment {
               GlideApp.with(this),
               selectionClickListener,
               this.recipient);
-      list.setAdapter(adapter);
       AudioPlaybackViewModel playbackViewModel =
           new ViewModelProvider(requireActivity()).get(AudioPlaybackViewModel.class);
       adapter.setPlaybackViewModel(playbackViewModel);
       adapter.setAudioPlayPauseListener(((ConversationActivity) requireActivity()));
+
+      messageAdapter = adapter;
+      cardAdapter = new ConversationCardAdapter(requireContext(), GlideApp.with(this), this);
+      ConcatAdapter.Config config =
+          new ConcatAdapter.Config.Builder()
+              .setStableIdMode(ConcatAdapter.Config.StableIdMode.ISOLATED_STABLE_IDS)
+              .build();
+      list.setAdapter(new ConcatAdapter(config, adapter, cardAdapter));
 
       if (dateDecoration != null) {
         list.removeItemDecoration(dateDecoration);
@@ -475,8 +503,7 @@ public class ConversationFragment extends MessageSelectorFragment {
       menu.findItem(R.id.menu_context_share).setVisible(messageRecord.hasFile());
       boolean canReply = canReplyToMsg(messageRecord);
       menu.findItem(R.id.menu_context_reply).setVisible(chat.canSend() && canReply);
-      menu.findItem(R.id.menu_context_edit)
-          .setVisible(chat.isEncrypted() && chat.canSend() && canEditMsg(messageRecord));
+      menu.findItem(R.id.menu_context_edit).setVisible(chat.canSend() && canEditMsg(messageRecord));
       boolean showReplyPrivately = chat.isMultiUser() && !messageRecord.isOutgoing() && canReply;
       menu.findItem(R.id.menu_context_reply_privately).setVisible(showReplyPrivately);
       menu.findItem(R.id.menu_add_to_home_screen)
@@ -490,7 +517,7 @@ public class ConversationFragment extends MessageSelectorFragment {
       toggleSave.setTitle(saved ? R.string.unsave : R.string.save);
 
       MenuItem togglePin = menu.findItem(R.id.menu_toggle_pin);
-      togglePin.setVisible(chat.isEncrypted() && chat.canSend() && !messageRecord.isInfo());
+      togglePin.setVisible(chat.canSend() && !messageRecord.isInfo());
       togglePin.setTitle(messageRecord.isPinned() ? R.string.unpin : R.string.pin);
     }
 
@@ -538,7 +565,7 @@ public class ConversationFragment extends MessageSelectorFragment {
   }
 
   private ConversationAdapter getListAdapter() {
-    return (ConversationAdapter) list.getAdapter();
+    return messageAdapter;
   }
 
   public void reload(Recipient recipient, long chatId) {
@@ -552,8 +579,8 @@ public class ConversationFragment extends MessageSelectorFragment {
   }
 
   public void scrollToTop() {
-    ConversationAdapter adapter = (ConversationAdapter) list.getAdapter();
-    if (adapter.getItemCount() > 0) {
+    RecyclerView.Adapter<?> adapter = list.getAdapter();
+    if (adapter != null && adapter.getItemCount() > 0) {
       final int pos = adapter.getItemCount() - 1;
       list.post(
           () -> {
@@ -792,6 +819,8 @@ public class ConversationFragment extends MessageSelectorFragment {
     }
 
     DcContext dcContext = DcHelper.getContext(getContext());
+    final boolean wasFirstLoad = firstLoad;
+    final int prevMsgCount = adapter.getItemCount();
 
     long startMs = System.currentTimeMillis();
     int[] msgs = dcContext.getChatMsgs((int) chatId, 0, 0);
@@ -806,12 +835,13 @@ public class ConversationFragment extends MessageSelectorFragment {
       firstLoad = false;
     } else if (oldIndex > 0) {
       int newIndex = oldIndex + msgs.length - oldCount;
+      int lastIndex = list.getAdapter().getItemCount() - 1;
 
       if (newIndex < 0) {
         newIndex = 0;
         pixelOffset = 0;
-      } else if (newIndex >= msgs.length) {
-        newIndex = msgs.length - 1;
+      } else if (newIndex > lastIndex) {
+        newIndex = lastIndex;
         pixelOffset = 0;
       }
 
@@ -819,7 +849,8 @@ public class ConversationFragment extends MessageSelectorFragment {
           .scrollToPositionWithOffset(newIndex, pixelOffset);
     }
 
-    if (!adapter.isActive()) {
+    boolean showCard = updateCard(wasFirstLoad || chatModified || msgs.length != prevMsgCount);
+    if (!adapter.isActive() && !showCard) {
       setNoMessageText();
       noMessageTextView.setVisibility(View.VISIBLE);
     } else {
@@ -829,6 +860,63 @@ public class ConversationFragment extends MessageSelectorFragment {
     if (!isPaused) {
       markseenDebouncer.publish(() -> manageMessageSeenState());
     }
+  }
+
+  private boolean updateCard(boolean contentMayChanged) {
+    if (cardAdapter == null || messageAdapter == null) {
+      return false;
+    }
+    boolean show = ConversationCard.shouldShow(messageAdapter.getChat());
+    if (!show) {
+      cardAdapter.clear();
+    } else if (contentMayChanged || !cardAdapter.hasCard()) {
+      cardAdapter.load((int) chatId);
+    }
+    return show;
+  }
+
+  private void reloadCard() {
+    if (cardAdapter == null || messageAdapter == null || !cardAdapter.hasCard()) {
+      return;
+    }
+    cardAdapter.load((int) chatId);
+  }
+
+  @Override
+  public void onAddMemberClicked() {
+    Context context = getContext();
+    if (context == null) return;
+    pickContactLauncher.launch(
+        ContactMultiSelectionActivity.newAddMembersIntent(
+            context, DcHelper.getContext(context), (int) chatId));
+  }
+
+  @Override
+  public void onQrInviteClicked() {
+    QrShowBottomSheetFragment.newInstance((int) chatId)
+        .show(getChildFragmentManager(), "qr_show_bottom_sheet");
+  }
+
+  @Override
+  public void onSetDescriptionClicked() {
+    Intent intent = new Intent(getContext(), GroupCreateActivity.class);
+    intent.putExtra(GroupCreateActivity.EDIT_GROUP_CHAT_ID, (int) chatId);
+    intent.putExtra(GroupCreateActivity.FOCUS_DESCRIPTION_EXTRA, true);
+    startActivity(intent);
+  }
+
+  @Override
+  public void onAvatarClicked() {
+    Intent intent = new Intent(getContext(), GroupCreateActivity.class);
+    intent.putExtra(GroupCreateActivity.EDIT_GROUP_CHAT_ID, (int) chatId);
+    startActivity(intent);
+  }
+
+  @Override
+  public void onProfileClicked() {
+    Intent intent = new Intent(getContext(), ProfileActivity.class);
+    intent.putExtra(ProfileActivity.CHAT_ID_EXTRA, (int) chatId);
+    startActivity(intent);
   }
 
   private void updateLocationButton() {
@@ -851,7 +939,8 @@ public class ConversationFragment extends MessageSelectorFragment {
   }
 
   public void scrollToMsgId(final int msgId) {
-    ConversationAdapter adapter = (ConversationAdapter) list.getAdapter();
+    ConversationAdapter adapter = getListAdapter();
+    if (adapter == null) return;
     int position = adapter.msgIdToPosition(msgId);
     if (position != -1) {
       scrollAndHighlight(position, false);
@@ -863,7 +952,7 @@ public class ConversationFragment extends MessageSelectorFragment {
   private void scrollMaybeSmoothToMsgId(final int msgId) {
     LinearLayoutManager layout = ((LinearLayoutManager) list.getLayoutManager());
     boolean smooth = false;
-    ConversationAdapter adapter = (ConversationAdapter) list.getAdapter();
+    ConversationAdapter adapter = getListAdapter();
     if (adapter == null) return;
     int position = adapter.msgIdToPosition(msgId);
     if (layout != null) {
@@ -950,18 +1039,6 @@ public class ConversationFragment extends MessageSelectorFragment {
               .findFirstCompletelyVisibleItemPosition()
           > 4;
     }
-
-    //       private int getHeaderPositionId() {
-    //           return
-    // ((LinearLayoutManager)list.getLayoutManager()).findLastVisibleItemPosition();
-    //       }
-
-    //       private void bindScrollHeader(HeaderViewHolder headerViewHolder, int positionId) {
-    //           if (((ConversationAdapter)list.getAdapter()).getHeaderId(positionId) != -1) {
-    //               ((ConversationAdapter)
-    // list.getAdapter()).onBindHeaderViewHolder(headerViewHolder, positionId);
-    //           }
-    //       }
   }
 
   private void manageMessageSeenState() {
@@ -974,9 +1051,14 @@ public class ConversationFragment extends MessageSelectorFragment {
       return;
     }
 
+    ConversationAdapter adapter = getListAdapter();
+    if (adapter == null) return;
+    lastPos = Math.min(lastPos, adapter.getItemCount() - 1);
+    if (lastPos < firstPos) return;
+
     ArrayList<Integer> ids = new ArrayList<>(lastPos - firstPos + 1);
     for (int pos = firstPos; pos <= lastPos; pos++) {
-      DcMsg message = ((ConversationAdapter) list.getAdapter()).getMsg(pos);
+      DcMsg message = adapter.getMsg(pos);
       if (message.getFromId() != DC_CONTACT_ID_SELF) {
         ids.add(message.getId());
       }
@@ -996,7 +1078,7 @@ public class ConversationFragment extends MessageSelectorFragment {
     @Override
     public void onItemClick(DcMsg messageRecord) {
       if (actionMode != null) {
-        ((ConversationAdapter) list.getAdapter()).toggleSelection(messageRecord);
+        getListAdapter().toggleSelection(messageRecord);
         list.getAdapter().notifyDataSetChanged();
 
         if (getListAdapter().getSelectedItems().size() == 0) {
@@ -1060,7 +1142,7 @@ public class ConversationFragment extends MessageSelectorFragment {
     @Override
     public void onItemLongClick(DcMsg messageRecord, View view) {
       if (actionMode == null) {
-        ((ConversationAdapter) list.getAdapter()).toggleSelection(messageRecord);
+        getListAdapter().toggleSelection(messageRecord);
         list.getAdapter().notifyDataSetChanged();
 
         actionMode = ((AppCompatActivity) getActivity()).startSupportActionMode(actionModeCallback);
@@ -1183,7 +1265,7 @@ public class ConversationFragment extends MessageSelectorFragment {
 
     @Override
     public void onDestroyActionMode(ActionMode mode) {
-      ((ConversationAdapter) list.getAdapter()).clearSelection();
+      getListAdapter().clearSelection();
       list.getAdapter().notifyDataSetChanged();
 
       actionMode = null;
@@ -1284,6 +1366,10 @@ public class ConversationFragment extends MessageSelectorFragment {
           updateLocationButton();
           reloadList(true);
         }
+        break;
+
+      case DcContext.DC_EVENT_CONTACTS_CHANGED:
+        reloadCard();
         break;
 
       case DcContext.DC_EVENT_PINNED_MESSAGES_CHANGED:

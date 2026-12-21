@@ -83,13 +83,10 @@
   <li><a href="#e2ee">Encryption and Security</a>
     <ul>
       <li><a href="#which-standards-are-used-for-end-to-end-encryption">Which standards are used for end-to-end encryption?</a></li>
-      <li><a href="#whene2e">How can I know if messages are end-to-end encrypted?</a></li>
-      <li><a href="#can-i-still-receive-or-send-messages-without-end-to-end-encryption">Can I still receive or send messages without end-to-end encryption?</a></li>
+      <li><a href="#whene2e">Are messages end-to-end encrypted?</a></li>
       <li><a href="#are-attachments-pictures-files-audio-etc-end-to-end-encrypted">Are attachments (pictures, files, audio etc.) end-to-end encrypted?</a></li>
       <li><a href="#openpgp-secure">Is OpenPGP secure?</a></li>
       <li><a href="#openpgp-alternatives">Did you consider using alternatives to OpenPGP for end-to-end-encryption?</a></li>
-      <li><a href="#is-delta-chat-vulnerable-to-efail">Is Delta Chat vulnerable to EFAIL?</a></li>
-      <li><a href="#tls">Are messages marked with the mail icon exposed on the Internet?</a></li>
       <li><a href="#message-metadata">How does Delta Chat protect metadata in messages?</a></li>
       <li><a href="#device-seizure">How to protect metadata and contacts when a device is seized?</a></li>
       <li><a href="#who-sees-my-ip-address">Who sees my IP Address?</a></li>
@@ -112,13 +109,7 @@
 
 
 
-<h2 id="apa-itu-delta-chat">
-        
-        
-          Apa itu Delta Chat? <a href="#apa-itu-delta-chat" class="anchor"></a>
-        
-        
-      </h2>
+<h2 id="apa-itu-delta-chat">Apa itu Delta Chat?</h2>
 
 <p>Delta Chat is a reliable, decentralized and secure instant messaging app,
 available for mobile and desktop platforms.</p>
@@ -146,14 +137,8 @@ safe against network and server attacks.</p>
 built on <a href="https://github.com/chatmail/core/blob/main/standards.md#standards-used-in-delta-chat">Internet Standards</a>.</p>
   </li>
 </ul>
-    
-      <h3 id="howtoe2ee">
-        
-        
-          How can I find people to chat with? <a href="#howtoe2ee" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="howtoe2ee">How can I find people to chat with?</h3>
 
 <p>First, note that Delta Chat is a private messenger.
 There is no public discovery, <em>you</em> decide about your contacts.</p>
@@ -169,10 +154,12 @@ with their Delta Chat app.</p>
   <li>
     <p>For a <strong>remote</strong> contact setup,
 from the same screen,
-click “Copy” or “Share” and send the <strong>invite link</strong>
-through another private chat.</p>
+tap <strong>Share Invite Link</strong>
+and send the link through another private chat.</p>
   </li>
 </ul>
+
+<p>Only share your QR code or invite link with people you know. Avoid sharing them publicly.</p>
 
 <p>Now wait while connection gets established.</p>
 
@@ -190,14 +177,8 @@ the ability to chat is delayed until connectivity is restored.</p>
 <p>Congratulations!
 You now will automatically use <a href="#e2ee">end-to-end encryption</a> with this contact.
 If you add each other to <a href="#groups">groups</a>, end-to-end encryption will be established among all members.</p>
-    
-      <h3 id="why-is-a-chat-marked-as-request">
-        
-        
-          Why is a chat marked as “Request”? <a href="#why-is-a-chat-marked-as-request" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="why-is-a-chat-marked-as-request">Why is a chat marked as “Request”?</h3>
 
 <p>As being a private messenger,
 only friends and family you <a href="#howtoe2ee">share your QR code or invite link with</a> can write to you.</p>
@@ -218,28 +199,16 @@ as message request, so you can change your mind. If you really don’t want to
 receive messages from this person, consider <strong>blocking</strong> them.</p>
   </li>
 </ul>
-    
-      <h3 id="how-can-i-put-two-of-my-friends-in-contact-with-each-other">
-        
-        
-          How can I put two of my friends in contact with each other? <a href="#how-can-i-put-two-of-my-friends-in-contact-with-each-other" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="how-can-i-put-two-of-my-friends-in-contact-with-each-other">How can I put two of my friends in contact with each other?</h3>
 
 <p>Attach the first contact to the chat of the second using <img style="vertical-align:middle; width:1.0em; margin:1px" src="../paperclip.png" alt="Paperclip" /> <strong>Attachment Button → Contact</strong>.
 You can also add a little introduction message.</p>
 
 <p>The second contact will receive a <strong>card</strong> then
 and can tap it to start chatting with the first contact.</p>
-    
-      <h3 id="multiple-accounts">
-        
-        
-          What are profiles? How can I switch between them? <a href="#multiple-accounts" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="multiple-accounts">What are profiles? How can I switch between them?</h3>
 
 <p>A profile is <strong>a name, a picture</strong> and some additional information for encrypting messages.
 A profile lives on your device(s) only
@@ -253,41 +222,23 @@ or to <strong>Switch Profiles</strong>.</p>
 <p>You may want to use separate profiles for political, family or work related activities.</p>
 
 <p>You may also wish to learn <a href="#multiclient">how to use the same profile on multiple devices</a>.</p>
-    
-      <h3 id="siapa-yang-dapat-melihat-foto-profil-saya">
-        
-        
-          Siapa yang dapat melihat Foto Profil saya? <a href="#siapa-yang-dapat-melihat-foto-profil-saya" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="siapa-yang-dapat-melihat-foto-profil-saya">Siapa yang dapat melihat Foto Profil saya?</h3>
 
 <p>Anda dapat menambahkan gambar profil di pengaturan Anda. Jika Anda menulis ke kontak Anda
   atau menambahkannya melalui kode QR, mereka secara otomatis melihatnya sebagai gambar profil Anda.</p>
 
 <p>Untuk alasan kerahasiaan, tidak ada satupun yang dapat melihat Foto Profil anda hingga anda menulis
 sebuah pesan kepada mereka.</p>
-    
-      <h3 id="signature">
-        
-        
-          Can I set a Bio/Status with Delta Chat? <a href="#signature" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="signature">Can I set a Bio/Status with Delta Chat?</h3>
 
 <p>Yes,
 you can do so under <strong>Settings → Profile → Bio</strong>.
 Once you sent a message to a contact,
 they will see it when they view your contact details.</p>
-    
-      <h3 id="pin-chats">
-        
-        
-          Pin, mute and archive a chat <a href="#pin-chats" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="pin-chats">Pin, mute and archive a chat</h3>
 
 <p>Use these tools to organize your chats and keep everything in its place:</p>
 
@@ -310,14 +261,8 @@ and are marked by <b style="border: 1px solid currentColor; padding: 0 3px; font
 </ul>
 
 <p>To use the functions, long tap or right click a chat in the chat list.</p>
-    
-      <h3 id="save">
-        
-        
-          How do “Saved Messages” work? <a href="#save" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="save">How do “Saved Messages” work?</h3>
 
 <p><strong>Saved Messages</strong> is a chat that you can use to easily remember and find messages.</p>
 
@@ -345,14 +290,8 @@ you can go back to the original message in the original chat</p>
 
 <p>Messages stay saved even if they are edited or deleted -
 may it be by <a href="#edit">sender</a>, by <a href="#delold">device cleanup</a> or by <a href="#ephemeralmsgs">disappearing messages of other chats</a>.</p>
-    
-      <h3 id="pin-messages">
-        
-        
-          How do pinned messages work? <a href="#pin-messages" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="pin-messages">How do pinned messages work?</h3>
 
 <p><strong>Pin important messages</strong> such as an address, a meeting time or the rules of a group,
 so everyone can find them quickly.
@@ -380,14 +319,8 @@ so that everyone has easy access to it without scrolling or searching around.</p
 </ul>
 
 <p>To keep messages just for yourself, use <a href="#save">Saved Messages</a>.</p>
-    
-      <h3 id="what-does-the-green-dot-mean">
-        
-        
-          What does the green dot mean? <a href="#what-does-the-green-dot-mean" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="what-does-the-green-dot-mean">What does the green dot mean?</h3>
 
 <p>You can sometimes see a <strong>green dot</strong> <img style="vertical-align:middle; width:1.2em; margin:1px" src="../green-dot.png" alt="" />
 next to the avatar of a contact.
@@ -396,14 +329,8 @@ e.g. because they messaged you or sent a read receipt.</p>
 
 <p>So this is not a real time online status
 and others will as well not always see that you are “online”.</p>
-    
-      <h3 id="what-do-the-ticks-shown-beside-outgoing-messages-mean">
-        
-        
-          What do the ticks shown beside outgoing messages mean? <a href="#what-do-the-ticks-shown-beside-outgoing-messages-mean" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="what-do-the-ticks-shown-beside-outgoing-messages-mean">What do the ticks shown beside outgoing messages mean?</h3>
 
 <ul>
   <li>
@@ -420,14 +347,8 @@ indicate your contact has read the message.</p>
 
 <p>You will only get the second tick if both you and one of the recipients who read the message
 has <strong>Settings → Chats → Read Receipts</strong> enabled.</p>
-    
-      <h3 id="edit">
-        
-        
-          Correct typos and delete messages after sending <a href="#edit" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="edit">Correct typos and delete messages after sending</h3>
 
 <ul>
   <li>
@@ -447,14 +368,8 @@ Notifications are not sent and there is no time limit.</p>
 
 <p>Note, that the original message may still be received by chat members
 who could have already replied, forwarded, saved, screenshotted or otherwise copied the message.</p>
-    
-      <h3 id="mediaquality">
-        
-        
-          How is media quality handled? <a href="#mediaquality" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="mediaquality">How is media quality handled?</h3>
 
 <p>Images, videos, files, voice messages etc. can be sent using the <img style="vertical-align:middle; width:1.0em; margin:1px" src="../paperclip.png" alt="Paperclip" /> <strong>Attach-</strong>
 or <img style="vertical-align:middle; width:0.8em; margin:1px" src="../mic.png" alt="Microphone" /> <strong>Voice Message</strong> buttons.</p>
@@ -473,14 +388,8 @@ you can choose higher compression at <strong>Settings → Chats → Outgoing Med
 Please use this method sparingly, as sending original files will significantly increase data usage for you and all recipients in the chat.</p>
   </li>
 </ul>
-    
-      <h3 id="ephemeralmsgs">
-        
-        
-          How do disappearing messages work? <a href="#ephemeralmsgs" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="ephemeralmsgs">How do disappearing messages work?</h3>
 
 <p>You can turn on “disappearing messages”
 in the settings of a chat,
@@ -506,14 +415,8 @@ or otherwise save, copy or forward messages before deletion.</p>
 <p>Apart from that,
 if one chat partner uninstalls Delta Chat,
 the (anyway encrypted) messages may take longer to get deleted from their server.</p>
-    
-      <h3 id="delold">
-        
-        
-          What happens if I turn on “Delete Messages from Device”? <a href="#delold" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="delold">What happens if I turn on “Delete Messages from Device”?</h3>
 
 <p>If you want to save storage on your device, you can choose to delete old
 messages automatically.</p>
@@ -522,14 +425,8 @@ messages automatically.</p>
 You can set a timeframe between “after an hour” and “after a year”;
 this way, <em>all</em> messages will be deleted from your device as soon as they are
 older than that.</p>
-    
-      <h3 id="remove-account">
-        
-        
-          How can I delete my chat profile? <a href="#remove-account" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="remove-account">How can I delete my chat profile?</h3>
 
 <p>If you are using more than one chat profile,
 you can remove single ones in the top profile switcher menu (on Android and iOS),
@@ -540,14 +437,8 @@ Chat profiles on other devices will continue to fully function.</p>
 <p>If you use a single default chat profile you can simply uninstall the app.
 This will still automatically trigger deletion of all associated address data on the chatmail server.
 For more info, please refer to the respective page from your <a href="https://chatmail.at/relays">3rd party chatmail server</a>.</p>
-    
-      <h2 id="groups">
-        
-        
-          Groups <a href="#groups" class="anchor"></a>
-        
-        
-      </h2>
+
+<h2 id="groups">Groups</h2>
 
 <p>Groups let several people chat together privately with <strong>equal rights</strong>.</p>
 
@@ -558,18 +449,12 @@ set <a href="#ephemeralmsgs">disappearing messages</a>,
 and <a href="#edit">delete their own messages</a> from all member’s devices.</p>
 
 <p>Because all members have the same rights, groups work best among <strong>trusted friends and family</strong>.</p>
-    
-      <h3 id="pembuatan-grup">
-        
-        
-          Pembuatan grup <a href="#pembuatan-grup" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="pembuatan-grup">Pembuatan grup</h3>
 
 <ul>
   <li>
-    <p>Select <strong>New chat</strong> and then <strong>New group</strong> from the menu in the upper right corner or hit the corresponding button on Android/iOS.</p>
+    <p>Select <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>New chat</strong> and then <strong>New group</strong>.</p>
   </li>
   <li>
     <p>On the following screen, select the <strong>group members</strong> and define a <strong>group name</strong>. You can also select a <strong>group avatar</strong>.</p>
@@ -578,14 +463,8 @@ and <a href="#edit">delete their own messages</a> from all member’s devices.</
     <p>As soon as you write the <strong>first message</strong> in the group, all members are informed about the new group and can answer in the group (as long as you do not write a message in the group the group is invisible to the members).</p>
   </li>
 </ul>
-    
-      <h3 id="addmembers">
-        
-        
-          Add and remove members <a href="#addmembers" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="addmembers">Add and remove members</h3>
 
 <p>All group members have the <strong>same rights</strong>.
 For this reason, everyone can delete any member or add new ones.</p>
@@ -602,32 +481,20 @@ Ask your chat partner to <strong>scan</strong> the QR image with their Delta Cha
   </li>
   <li>
     <p>For a <strong>remote</strong> member addition,
-click “Copy” or “Share” and send the <strong>invite link</strong>
-through another private chat to the new member.</p>
+tap <strong>Share Invite Link</strong>
+and send the link through another private chat to the new member.</p>
   </li>
 </ul>
 
 <p>QR code and invite link can be used to add several members.
 However, since groups are <a href="#groups">meant for trusted people</a>, avoid sharing them publicly.</p>
-    
-      <h3 id="i-have-deleted-myself-by-accident">
-        
-        
-          I have deleted myself by accident. <a href="#i-have-deleted-myself-by-accident" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="i-have-deleted-myself-by-accident">I have deleted myself by accident.</h3>
 
 <p>As you’re no longer a group member, you cannot add yourself again. 
 However, no problem, just ask any other group member in a normal chat to re-add you.</p>
-    
-      <h3 id="i-do-not-want-to-receive-the-messages-of-a-group-any-longer">
-        
-        
-          I do not want to receive the messages of a group any longer. <a href="#i-do-not-want-to-receive-the-messages-of-a-group-any-longer" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="i-do-not-want-to-receive-the-messages-of-a-group-any-longer">I do not want to receive the messages of a group any longer.</h3>
 
 <ul>
   <li>Either delete yourself from the member list or delete the whole chat. 
@@ -636,14 +503,8 @@ If you want to join the group again later on, ask another group member to add yo
 
 <p>As an alternative, you can also “Mute” a group - doing so means you get all messages and 
 can still write, but are no longer notified of any new messages.</p>
-    
-      <h3 id="cloning-a-group">
-        
-        
-          Cloning a group <a href="#cloning-a-group" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="cloning-a-group">Cloning a group</h3>
 
 <p>You can duplicate a group to start a separate discussion
 or to exclude members without them noticing.</p>
@@ -659,14 +520,8 @@ or to exclude members without them noticing.</p>
 
 <p>The new group is <strong>fully independent</strong> from the original,
 which continues to work as before.</p>
-    
-      <h3 id="how-many-members-can-participate-in-a-single-group">
-        
-        
-          How many members can participate in a single group? <a href="#how-many-members-can-participate-in-a-single-group" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="how-many-members-can-participate-in-a-single-group">How many members can participate in a single group?</h3>
 
 <p>There is no strict technical limit,
 but more than 150 is not recommended.</p>
@@ -674,24 +529,12 @@ but more than 150 is not recommended.</p>
 <p>As groups get larger, they can become socially unstable and may need a hierarchy -
 where Delta Chat is a private messenger for chatting with <a href="#groups">equal rights</a>.
 See <a href="https://en.wikipedia.org/wiki/Dunbar%27s_number">Dunbar’s number</a> for more insights.</p>
-    
-      <h2 id="channels">
-        
-        
-          Channels <a href="#channels" class="anchor"></a>
-        
-        
-      </h2>
+
+<h2 id="channels">Channels</h2>
 
 <p>Channels are a one-to-many tool for broadcasting messages.</p>
-    
-      <h3 id="subscribe-to-a-channel">
-        
-        
-          Subscribe to a channel <a href="#subscribe-to-a-channel" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="subscribe-to-a-channel">Subscribe to a channel</h3>
 
 <ul>
   <li>Scan the <img style="vertical-align:middle; height:1.3em; margin:1px" src="../qr-icon.png" /> <strong>QR code</strong>
@@ -714,18 +557,12 @@ They will also see that you read a message unless you have read receipts disable
 
 <p>If you do not want to share your main profile,
 you can also create a <a href="#multiple-accounts">dedicated profile</a> for joining a channel.</p>
-    
-      <h3 id="create-a-channel">
-        
-        
-          Create a channel <a href="#create-a-channel" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="create-a-channel">Create a channel</h3>
 
 <ul>
   <li>
-    <p>Tap <strong>New Chat</strong> and choose <strong>New Channel</strong>.</p>
+    <p>Tap <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>New Chat</strong> and choose <strong>New Channel</strong>.</p>
   </li>
   <li>
     <p>Enter a <strong>name</strong>, optionally set an <strong>image</strong> and <strong>description</strong>, and hit the <strong>Create</strong> button.</p>
@@ -745,14 +582,8 @@ When subscribing, they will receive <strong>a few of the latest messages of the 
 <p>You can see the <strong>view count</strong> beside each message.
 Note that this only counts subscribers who have read receipts enabled,
 so the real view count may be larger.</p>
-    
-      <h3 id="how-many-subscribers-can-a-channel-have">
-        
-        
-          How many subscribers can a channel have? <a href="#how-many-subscribers-can-a-channel-have" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="how-many-subscribers-can-a-channel-have">How many subscribers can a channel have?</h3>
 
 <p>Channels are designed for much larger audiences than <a href="#groups">groups</a>.</p>
 
@@ -767,26 +598,14 @@ and checking whether the relay is suitable.</p>
 so you can change your relay at any point easily -
 your existing subscribers will not even notice.
 You only have to update the invite link you share with new subscribers in that case.</p>
-    
-      <h2 id="calls">
-        
-        
-          Calls <a href="#calls" class="anchor"></a>
-        
-        
-      </h2>
+
+<h2 id="calls">Calls</h2>
 
 <p>Delta Chat supports one-to-one <strong>audio calls</strong> and <strong>video calls</strong>.</p>
 
 <p>Calls are supported on Desktop, Ubuntu Touch, iOS and Android 8 and newer.</p>
-    
-      <h3 id="place-a-call">
-        
-        
-          Place a call <a href="#place-a-call" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="place-a-call">Place a call</h3>
 
 <ul>
   <li>
@@ -797,14 +616,8 @@ You only have to update the invite link you share with new subscribers in that c
 where you can choose whether to place an <strong>Audio Call</strong> or a <strong>Video Call</strong>.</p>
   </li>
 </ul>
-    
-      <h3 id="accept-or-reject-a-call">
-        
-        
-          Accept or reject a call <a href="#accept-or-reject-a-call" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="accept-or-reject-a-call">Accept or reject a call</h3>
 
 <ul>
   <li>
@@ -816,14 +629,8 @@ Delta Chat shows an <strong>incoming call screen</strong> or notification.</p>
 or <strong>Decline</strong> to reject the call.</p>
   </li>
 </ul>
-    
-      <h3 id="during-a-call">
-        
-        
-          During a call <a href="#during-a-call" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="during-a-call">During a call</h3>
 
 <ul>
   <li>
@@ -840,14 +647,8 @@ or <strong>Decline</strong> to reject the call.</p>
 <p>Depending on the device, you can also select the audio output or use picture-in-picture.
 On desktop, the call is using a dedicated window
 and you can continue using the main Delta Chat window as usual.</p>
-    
-      <h3 id="missed-calls-and-notifications">
-        
-        
-          Missed calls and notifications <a href="#missed-calls-and-notifications" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="missed-calls-and-notifications">Missed calls and notifications</h3>
 
 <ul>
   <li>
@@ -865,25 +666,13 @@ If you do so, you will not be disturbed by any ringing notification,
 you can still pick up the call by tapping the incoming call message bubble in its chat.</p>
   </li>
 </ul>
-    
-      <h2 id="webxdc">
-        
-        
-          In-chat apps <a href="#webxdc" class="anchor"></a>
-        
-        
-      </h2>
+
+<h2 id="webxdc">In-chat apps</h2>
 
 <p>You can send apps to a chat - games, editors, polls and other tools.
 This makes Delta Chat a truly extensible messenger.</p>
-    
-      <h3 id="where-can-i-get-in-chat-apps">
-        
-        
-          Where can I get in-chat apps? <a href="#where-can-i-get-in-chat-apps" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="where-can-i-get-in-chat-apps">Where can I get in-chat apps?</h3>
 
 <ul>
   <li>
@@ -893,14 +682,8 @@ This makes Delta Chat a truly extensible messenger.</p>
     <p>You can also <a href="#create-xdc">create your own app</a> and attach it using <img style="vertical-align:middle; width:1.0em; margin:1px" src="../paperclip.png" alt="Paperclip" /> <strong>Attachment Button → File</strong></p>
   </li>
 </ul>
-    
-      <h3 id="how-private-are-in-chat-apps">
-        
-        
-          How private are in-chat apps? <a href="#how-private-are-in-chat-apps" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="how-private-are-in-chat-apps">How private are in-chat apps?</h3>
 
 <ul>
   <li>
@@ -919,14 +702,8 @@ trust the people you chat with, you can trust the in-chat app as well.</p>
     <p>This also means: Just like for web links, do not open apps from untrusted contacts.</p>
   </li>
 </ul>
-    
-      <h3 id="create-xdc">
-        
-        
-          How can I create my own in-chat apps? <a href="#create-xdc" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="create-xdc">How can I create my own in-chat apps?</h3>
 
 <ul>
   <li>
@@ -945,22 +722,10 @@ to get started.</p>
 in the <a href="https://forum.delta.chat/c/webxdc/20">Forum</a>.</p>
   </li>
 </ul>
-    
-      <h2 id="instant-delivery">
-        
-        
-          Instant message delivery and Push Notifications <a href="#instant-delivery" class="anchor"></a>
-        
-        
-      </h2>
-    
-      <h3 id="what-are-push-notifications-how-can-i-get-instant-message-delivery">
-        
-        
-          What are Push Notifications? How can I get instant message delivery? <a href="#what-are-push-notifications-how-can-i-get-instant-message-delivery" class="anchor"></a>
-        
-        
-      </h3>
+
+<h2 id="instant-delivery">Instant message delivery and Push Notifications</h2>
+
+<h3 id="what-are-push-notifications-how-can-i-get-instant-message-delivery">What are Push Notifications? How can I get instant message delivery?</h3>
 
 <p>Push Notifications are sent by Apple and Google “Push services” to a user’s device
 so that an inactive Delta Chat app can fetch messages in the background
@@ -978,14 +743,8 @@ including on devices that use <a href="https://microg.org">microG</a>
 instead of proprietary Google code on the phone.</p>
   </li>
 </ul>
-    
-      <h3 id="are-push-notifications-enabled-on-ios-devices-is-there-an-alternative">
-        
-        
-          Are Push Notifications enabled on iOS devices? Is there an alternative? <a href="#are-push-notifications-enabled-on-ios-devices-is-there-an-alternative" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="are-push-notifications-enabled-on-ios-devices-is-there-an-alternative">Are Push Notifications enabled on iOS devices? Is there an alternative?</h3>
 
 <p>Yes, Delta Chat automatically uses Push Notifications for <a href="https://delta.chat/chatmail">chatmail</a> profiles.
 And no, there is no alternative on Apple’s phones to achieve instant message delivery
@@ -993,14 +752,8 @@ because Apple devices do not allow Delta Chat to fetch data in the background.
 Push notifications are automatically activated for iOS users because
 <a href="#privacy-notifications">Delta Chat’s privacy-preserving Push Notification system</a>
 does not expose data to Apple that it doesn’t already have.</p>
-    
-      <h3 id="android-push">
-        
-        
-          Are Push notifications enabled / needed on Android devices? <a href="#android-push" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="android-push">Are Push notifications enabled / needed on Android devices?</h3>
 
 <p>If a “Push Service” is available, Delta Chat enables Push Notifications
 to achieve instant message delivery for all chatmail users.</p>
@@ -1029,14 +782,8 @@ which may sometimes be “minified” with recent Android phones.</p>
 
 <p>Both “Background Connection” options are energy-efficient and
 safe to try if you experience messages arrive only with long delays.</p>
-    
-      <h3 id="privacy-notifications">
-        
-        
-          How private are Delta Chat Push Notifications? <a href="#privacy-notifications" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="privacy-notifications">How private are Delta Chat Push Notifications?</h3>
 
 <p>Delta Chat Push Notification support avoids leakage of private information.
 It does not leak profile data, IP address or message content (not even encrypted)
@@ -1080,14 +827,8 @@ any cryptographic identity information associated with a user’s device (token)
 <p>Resulting from this overall privacy design, even the seizure of a chatmail server,
 or the full seizure of the central Delta Chat notification proxy
 would not reveal private information that Push services do not already have.</p>
-    
-      <h3 id="why-does-delta-chat-integrate-with-centralized-proprietary-applegoogle-push-services">
-        
-        
-          Why does Delta Chat integrate with centralized proprietary Apple/Google push services? <a href="#why-does-delta-chat-integrate-with-centralized-proprietary-applegoogle-push-services" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="why-does-delta-chat-integrate-with-centralized-proprietary-applegoogle-push-services">Why does Delta Chat integrate with centralized proprietary Apple/Google push services?</h3>
 
 <p>Delta Chat is a free and open source decentralized messenger with free server choice,
 but we want users to reliably experience “instant delivery” of messages,
@@ -1098,22 +839,10 @@ without asking questions up-front that are more suited to expert users or develo
 that achieves “instant delivery” of messages for all chatmail servers
 including a potential one <a href="https://delta.chat/chatmail#selfhosted">you might setup yourself without our permission</a>.
 Welcome to the power of the interoperable chatmail relay network :)</p>
-    
-      <h2 id="multiclient">
-        
-        
-          Multi-client <a href="#multiclient" class="anchor"></a>
-        
-        
-      </h2>
-    
-      <h3 id="can-i-use-delta-chat-on-multiple-devices-at-the-same-time">
-        
-        
-          Can I use Delta Chat on multiple devices at the same time? <a href="#can-i-use-delta-chat-on-multiple-devices-at-the-same-time" class="anchor"></a>
-        
-        
-      </h3>
+
+<h2 id="multiclient">Multi-client</h2>
+
+<h3 id="can-i-use-delta-chat-on-multiple-devices-at-the-same-time">Can I use Delta Chat on multiple devices at the same time?</h3>
 
 <p>Yes. You can use the same profile on different devices:</p>
 
@@ -1140,14 +869,8 @@ Wait until it is finished on both devices.</p>
 <p>In contrast to many other messengers, after successful transfer,
 both <strong>devices are completely independent.</strong>
 One device is not needed for the other to work.</p>
-    
-      <h3 id="troubleshooting">
-        
-        
-          Troubleshooting <a href="#troubleshooting" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="troubleshooting">Troubleshooting</h3>
 
 <ul>
   <li>
@@ -1194,23 +917,17 @@ You can use multiple profiles per device, just <a href="#multiple-accounts">add 
 try the <strong>manual transfer</strong> described below</p>
   </li>
 </ul>
-    
-      <h3 id="backup">
-        
-        
-          Manual Transfer <a href="#backup" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="backup">Manual Transfer</h3>
 
 <p>This method is only recommended if “Add Second Device” as described above does not work.</p>
 
 <ul>
   <li>
-    <p>On the old device, go to <strong>Settings → Chats → Export Backup</strong>. Enter your
-screen unlock PIN, pattern, or password. Then you can click on “Start
-Backup”. This saves the backup file to your device. Now you have to transfer
-it to the other device somehow.</p>
+    <p>On the old device, go to <strong>Settings → Chats → Export Backup</strong>,
+unlock the screen if needed,
+and tap <strong>Export This Profile</strong>.
+This saves the backup file to your device. Now you have to transfer it to the other device somehow.</p>
   </li>
   <li>
     <p>On the new device, select <strong>I Already Have a Profile → Restore from Backup</strong>.
@@ -1221,14 +938,8 @@ If you use iOS and encounter difficulties,
 
 <p>You are now synchronized, and can use both devices for sending and receiving
 end-to-end encrypted messages with your communication partners.</p>
-    
-      <h3 id="are-there-any-plans-for-introducing-a-delta-chat-web-client">
-        
-        
-          Are there any plans for introducing a Delta Chat Web Client? <a href="#are-there-any-plans-for-introducing-a-delta-chat-web-client" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="are-there-any-plans-for-introducing-a-delta-chat-web-client">Are there any plans for introducing a Delta Chat Web Client?</h3>
 
 <ul>
   <li>There are no immediate plans but some preliminary thoughts.</li>
@@ -1240,22 +951,10 @@ the computer you work with, you can use the portable Windows Desktop Client,
 or the AppImage for Linux. You can find them on
 <a href="https://get.delta.chat">get.delta.chat</a>.</li>
 </ul>
-    
-      <h2 id="advanced">
-        
-        
-          Advanced <a href="#advanced" class="anchor"></a>
-        
-        
-      </h2>
-    
-      <h3 id="experiments">
-        
-        
-          Experimental Features <a href="#experiments" class="anchor"></a>
-        
-        
-      </h3>
+
+<h2 id="advanced">Advanced</h2>
+
+<h3 id="experiments">Experimental Features</h3>
 
 <p>At <strong>Settings → Advanced → Experimental Features</strong>
 you can try out features we are working on.</p>
@@ -1264,14 +963,8 @@ you can try out features we are working on.</p>
 
 <p>You can find more information
 and give feedback in the <a href="https://forum.delta.chat">Forum</a>.</p>
-    
-      <h3 id="relays">
-        
-        
-          What are Relays? <a href="#relays" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="relays">What are Relays?</h3>
 
 <p>Relays are used to temporarily hold messages in case your device is offline.
 Relays are cheap and dumb servers,
@@ -1287,8 +980,8 @@ you can configure relays at <strong>Settings → Advanced → Relays</strong>:</
 
 <ul>
   <li>
-    <p>You can <strong>remove</strong> a relay from the relay list (by long-tapping on it)
-and choosing the remove action. Before you remove your last relay,
+    <p>To <strong>remove</strong> a relay, long-tap or right click it
+and choose the remove action. Before you remove your last relay,
 you will need to add another relay first.</p>
   </li>
   <li>
@@ -1300,14 +993,8 @@ If you have multiple relays, you will receive messages on all of them.</p>
 
 <p>Adding or removing a relay will automatically inform your chat partners
 so they start or stop using a relay for chatting with you, respectively.</p>
-    
-      <h3 id="can-i-use-a-classic-email-address-with-delta-chat">
-        
-        
-          Can I use a classic email address with Delta Chat? <a href="#can-i-use-a-classic-email-address-with-delta-chat" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="can-i-use-a-classic-email-address-with-delta-chat">Can I use a classic email address with Delta Chat?</h3>
 
 <p>Yes, but only if the email address is used exclusively by <a href="https://chatmail.at/clients">chatmail clients</a>.</p>
 
@@ -1329,14 +1016,8 @@ would require considerable development and maintenance efforts,
 and complicate making chatmail-based messaging more resilient, reliable and fast.</p>
   </li>
 </ul>
-    
-      <h3 id="classic-email">
-        
-        
-          How can I configure a chat profile with a classic email address as relay? <a href="#classic-email" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="classic-email">How can I configure a chat profile with a classic email address as relay?</h3>
 
 <p>First off, <strong>please do not use the same classic email address also from non-chatmail classic email apps</strong>
 unless you are prepared to deal with encrypted messages in the inbox,
@@ -1344,19 +1025,12 @@ double notifications, accidentally deleted emails or similar annoyances.</p>
 
 <p>You can configure a email address for chatting at <strong>New Profile → Use Other Server → Use Classic Mail as Relay</strong>.
 Note that classic email providers will generally not support <a href="#instant-delivery">Push Notifications</a>
-and have other limitations, see <a href="https://providers.delta.chat">Provider Overview</a>.
-Chatmail uses the default INBOX for relay; ensure the provider setup does too. 
-A chat profile using a classic email address allows to to send and receive unencrypted messages.
-These messages, and the chats they appear in, are marked with an email icon
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
-    
-      <h3 id="i-want-to-manage-my-own-server-for-delta-chat-what-do-you-recommend">
-        
-        
-          I want to manage my own server for Delta Chat. What do you recommend? <a href="#i-want-to-manage-my-own-server-for-delta-chat-what-do-you-recommend" class="anchor"></a>
-        
-        
-      </h3>
+and have other limitations.
+Chatmail uses the default INBOX for relay; ensure the provider setup does too.</p>
+
+<p>Also note that Delta Chat does not support sending or receiving unencrypted emails.</p>
+
+<h3 id="i-want-to-manage-my-own-server-for-delta-chat-what-do-you-recommend">I want to manage my own server for Delta Chat. What do you recommend?</h3>
 
 <p>Any well behaving email server setup will do fine 
 except if your users’ devices require Google/Apple <a href="#instant-delivery">Push Notifications</a> to work properly.</p>
@@ -1365,14 +1039,8 @@ except if your users’ devices require Google/Apple <a href="#instant-delivery"
 <a href="https://chatmail.at">Chatmail</a> is a community-driven project that encompasses both the setup of relays
 and <a href="https://github.com/chatmail/core">core Rust developments</a> 
 that power <a href="https://chatmail.at/clients">chatmail clients</a> of which Delta Chat is the most well known.</p>
-    
-      <h3 id="statssending">
-        
-        
-          What is “Send statistics to Delta Chat’s developers”? <a href="#statssending" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="statssending">What is “Send statistics to Delta Chat’s developers”?</h3>
 
 <p>We would like to improve Delta Chat with your help,
 which is why Delta Chat for Android asks whether you want
@@ -1399,32 +1067,14 @@ weekly statistics will be automatically sent to a bot.</p>
 </ul>
 
 <p>We will <em>not</em> collect any personally identifiable information about you.</p>
-    
-      <h3 id="im-interested-in-the-technical-details-can-you-tell-me-more">
-        
-        
-          I’m interested in the technical details. Can you tell me more? <a href="#im-interested-in-the-technical-details-can-you-tell-me-more" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="im-interested-in-the-technical-details-can-you-tell-me-more">I’m interested in the technical details. Can you tell me more?</h3>
 
 <p>See <a href="https://github.com/chatmail/core/blob/main/standards.md#standards-used-in-delta-chat">Standards used in Delta Chat</a>.</p>
-    
-      <h2 id="e2ee">
-        
-        
-          Encryption and Security <a href="#e2ee" class="anchor"></a>
-        
-        
-      </h2>
-    
-      <h3 id="which-standards-are-used-for-end-to-end-encryption">
-        
-        
-          Which standards are used for end-to-end encryption? <a href="#which-standards-are-used-for-end-to-end-encryption" class="anchor"></a>
-        
-        
-      </h3>
+
+<h2 id="e2ee">Encryption and Security</h2>
+
+<h3 id="which-standards-are-used-for-end-to-end-encryption">Which standards are used for end-to-end encryption?</h3>
 
 <p>Delta Chat uses a <a href="#openpgp-secure">secure subset of the OpenPGP standard</a>
 to provide automatic end-to-end encryption using these protocols:</p>
@@ -1450,42 +1100,15 @@ enables receivers to use end-to-end encryption with the contact.</p>
 </ul>
 
 <p>Delta Chat does not query, publish or interact with any OpenPGP key servers.</p>
-    
-      <h3 id="whene2e">
-        
-        
-          How can I know if messages are end-to-end encrypted? <a href="#whene2e" class="anchor"></a>
-        
-        
-      </h3>
 
-<p>All messages in Delta Chat are <strong>end-to-end encrypted by default</strong>.
-Since the Delta Chat Version 2 release series (July 2025) 
-there are no lock or similar markers on end-to-end encrypted messages, anymore.</p>
-    
-      <h3 id="can-i-still-receive-or-send-messages-without-end-to-end-encryption">
-        
-        
-          Can I still receive or send messages without end-to-end encryption? <a href="#can-i-still-receive-or-send-messages-without-end-to-end-encryption" class="anchor"></a>
-        
-        
-      </h3>
+<h3 id="whene2e">Are messages end-to-end encrypted?</h3>
 
-<p>If you use default <a href="https://chatmail.at/relays">chatmail relays</a>,
-it is impossible to receive or send messages without end-to-end encryption.</p>
+<p>All messages in Delta Chat are <strong>end-to-end encrypted</strong>.</p>
 
-<p>If you instead use a <a href="#classic-email">classic email server</a>,
-you can send and receive messages with or without end-to-end encryption.
-Messages lacking end-to-end encryption are marked with an email icon
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
-    
-      <h3 id="are-attachments-pictures-files-audio-etc-end-to-end-encrypted">
-        
-        
-          Are attachments (pictures, files, audio etc.) end-to-end encrypted? <a href="#are-attachments-pictures-files-audio-etc-end-to-end-encrypted" class="anchor"></a>
-        
-        
-      </h3>
+<p>Delta Chat does not send or download unencrypted messages.
+See the <a href="https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding#delta-chat-will-soon-stop-supporting-unencrypted-email">november 2026 announcement of dropping support for unencrypted email</a>.</p>
+
+<h3 id="are-attachments-pictures-files-audio-etc-end-to-end-encrypted">Are attachments (pictures, files, audio etc.) end-to-end encrypted?</h3>
 
 <p>Yes.</p>
 
@@ -1493,14 +1116,8 @@ Messages lacking end-to-end encryption are marked with an email icon
 we always mean a whole message is encrypted,
 including all the attachments
 and attachment metadata such as filenames.</p>
-    
-      <h3 id="openpgp-secure">
-        
-        
-          Is OpenPGP secure? <a href="#openpgp-secure" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="openpgp-secure">Is OpenPGP secure?</h3>
 
 <p>Yes, Delta Chat uses a secure subset of OpenPGP
 requiring the whole message to be properly encrypted and signed.
@@ -1520,14 +1137,8 @@ and <a href="#security-audits">security-audited in 2019 and 2024</a>.</p>
 to further improve security characteristics by implementing the
 <a href="https://datatracker.ietf.org/doc/draft-ietf-openpgp-crypto-refresh/">new IETF OpenPGP Crypto-Refresh</a> 
 which was thankfully adopted in summer 2023.</p>
-    
-      <h3 id="openpgp-alternatives">
-        
-        
-          Did you consider using alternatives to OpenPGP for end-to-end-encryption? <a href="#openpgp-alternatives" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="openpgp-alternatives">Did you consider using alternatives to OpenPGP for end-to-end-encryption?</h3>
 
 <p>Yes, we are following efforts like <a href="https://en.wikipedia.org/wiki/Messaging_Layer_Security">MLS</a>
 but adopting them would mean breaking end-to-end encryption interoperability.
@@ -1542,57 +1153,8 @@ The wire protocol and standard for establishing end-to-end encryption is
 only one part of “user outcomes”,
 see also our answers to <a href="#device-seizure">device-seizure</a>
 and <a href="#message-metadata">message-metadata</a> questions.</p>
-    
-      <h3 id="is-delta-chat-vulnerable-to-efail">
-        
-        
-          Is Delta Chat vulnerable to EFAIL? <a href="#is-delta-chat-vulnerable-to-efail" class="anchor"></a>
-        
-        
-      </h3>
 
-<p>No, <a href="https://delta.chat/en/2018-05-15-delta-chat-not-vulnerable-to-efail">Delta Chat never was vulnerable to EFAIL</a>
-because its OpenPGP implementation <a href="https://github.com/rpgp/rpgp">rPGP</a> 
-uses Modification Detection Code when encrypting messages
-and returns <a href="https://docs.rs/pgp/latest/pgp/errors/enum.Error.html#variant.MdcError">an error</a>
-if the Modification Detection Code is incorrect.</p>
-
-<p>Delta Chat also never was vulnerable to the “Direct Exfiltration” EFAIL attack
-because it only decrypts <code class="language-plaintext highlighter-rouge">multipart/encrypted</code> messages
-which contain exactly one encrypted and signed part,
-as defined by the Autocrypt Level 1 specification.</p>
-    
-      <h3 id="tls">
-        
-        
-          Are messages marked with the mail icon exposed on the Internet? <a href="#tls" class="anchor"></a>
-        
-        
-      </h3>
-
-<p>If you are sending or receiving email messages without end-to-end encryption (using a classic email server),
-they are still protected from cell or cable companies who can not read or modify your email messages.
-But both your and your recipient’s email providers
-may read, analyze or modify your messages, including any attachments.</p>
-
-<p>Delta Chat by default uses strict 
-<a href="https://en.wikipedia.org/wiki/Transport_Layer_Security">TLS encryption</a> 
-which secures connections between your device and your email provider.
-All of Delta Chat’s TLS-handling has been independently <a href="#security-audits">security audited</a>.
-Moreover, the connection between your and the recipient’s email provider
-will typically be transport-encrypted as well.
-If the involved email servers support <a href="https://datatracker.ietf.org/doc/html/rfc8461">MTA-STS</a>
-then transport encryption will be enforced between email providers
-in which case Delta Chat communications will never be exposed in cleartext to the Internet
-even if the message was not end-to-end encrypted.</p>
-    
-      <h3 id="message-metadata">
-        
-        
-          How does Delta Chat protect metadata in messages? <a href="#message-metadata" class="anchor"></a>
-        
-        
-      </h3>
+<h3 id="message-metadata">How does Delta Chat protect metadata in messages?</h3>
 
 <p>Unlike most other messengers, 
 Delta Chat apps do not store any metadata about contacts or groups on servers, also not in encrypted form. 
@@ -1606,14 +1168,8 @@ Instead, all group metadata is end-to-end encrypted and stored on end-user devic
 </ul>
 
 <p>All other message, contact and group metadata resides in the end-to-end encrypted part of messages.</p>
-    
-      <h3 id="device-seizure">
-        
-        
-          How to protect metadata and contacts when a device is seized? <a href="#device-seizure" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="device-seizure">How to protect metadata and contacts when a device is seized?</h3>
 
 <p>Both for protecting against metadata-collecting servers 
 as well as against the threat of device seizure
@@ -1624,14 +1180,8 @@ so you can easily use situation-specific profiles next to your “main” profil
 with the knowledge that all their data, along with all metadata, will be deleted.
 Moreover, if a device is seized then chat contacts using short-lived profiles
 can not be identified easily.</p>
-    
-      <h3 id="who-sees-my-ip-address">
-        
-        
-          Who sees my IP Address? <a href="#who-sees-my-ip-address" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="who-sees-my-ip-address">Who sees my IP Address?</h3>
 
 <p>The used <a href="#relays">relays</a> need to know your IP Address,
 as well as sometimes your contact’s devices if you have a <a href="#calls">call</a>
@@ -1647,14 +1197,8 @@ but typically less precise, often defining city or region only.</p>
 we recommend to use a VPN for the whole system.
 Per-app options leave gaps across your system.
 For example, tapping a link can expose IP Addresses to unknown parties, which is by far the larger risk.</p>
-    
-      <h3 id="sealedsender">
-        
-        
-          Does Delta Chat support “Sealed Sender”? <a href="#sealedsender" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="sealedsender">Does Delta Chat support “Sealed Sender”?</h3>
 
 <p>No, not yet.</p>
 
@@ -1668,14 +1212,8 @@ do not ask for any private data (including no phone numbers),
 it might still be worthwhile to protect relational metadata between addresses. 
 We don’t foresee bigger problems in using random throw-away addresses for sealed sending
 but an implementation has not been agreed as a priority yet.</p>
-    
-      <h3 id="pfs">
-        
-        
-          Does Delta Chat support Perfect Forward Secrecy? <a href="#pfs" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="pfs">Does Delta Chat support Perfect Forward Secrecy?</h3>
 
 <p>Not yet, but it’s coming with <a href="https://autocrypt2.org">Autocrypt v2</a>.</p>
 
@@ -1691,14 +1229,8 @@ and doesn’t even need to decrypt any previously collected messages.</p>
 <p><a href="https://autocrypt2.org">Autocrypt v2</a>, scheduled for full implementation in 2026,
 will provide reliable deletion (forward secrecy) through automatic key rotation.
 This approach is specified in the <a href="https://datatracker.ietf.org/doc/draft-autocrypt-openpgp-v2-cert/">Autocrypt v2 OpenPGP Certificates</a> draft.</p>
-    
-      <h3 id="pqc">
-        
-        
-          Does Delta Chat support Post-Quantum-Cryptography? <a href="#pqc" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="pqc">Does Delta Chat support Post-Quantum-Cryptography?</h3>
 
 <p>Not yet, but it’s coming with <a href="https://autocrypt2.org">Autocrypt v2</a>.</p>
 
@@ -1707,28 +1239,16 @@ will bring post-quantum resistant encryption to protect against quantum computer
 Delta Chat uses the Rust OpenPGP library <a href="https://github.com/rpgp/rpgp">rPGP</a>
 which supports the latest <a href="https://datatracker.ietf.org/doc/draft-ietf-openpgp-pqc/">IETF Post-Quantum-Cryptography OpenPGP draft</a>.
 The implementation is specified in the <a href="https://datatracker.ietf.org/doc/draft-autocrypt-openpgp-v2-cert/">Autocrypt v2 OpenPGP Certificates</a> draft.</p>
-    
-      <h3 id="how-can-i-manually-check-encryption-information">
-        
-        
-          How can I manually check encryption information? <a href="#how-can-i-manually-check-encryption-information" class="anchor"></a>
-        
-        
-      </h3>
 
-<p>You may check the end-to-end encryption status manually in the “Encryption” dialog
-(user profile on Android/iOS or right-click a user’s chat-list item on desktop).
+<h3 id="how-can-i-manually-check-encryption-information">How can I manually check encryption information?</h3>
+
+<p>You may check the end-to-end encryption status manually in the “Encryption Info” dialog
+from the user’s profile.
 Delta Chat shows two fingerprints there.
 If the same fingerprints appear on your own and your contact’s device,
 the connection is safe.</p>
-    
-      <h3 id="importkey">
-        
-        
-          Can I reuse my existing private key? <a href="#importkey" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="importkey">Can I reuse my existing private key?</h3>
 
 <p>No.</p>
 
@@ -1738,14 +1258,8 @@ We want to ensure that security audits can focus on a few proven cryptographic a
 instead of the full breadth of possible algorithms allowed with OpenPGP.
 If you want to extract your OpenPGP key, there only is an expert method:
 you need to look it up in the “keypairs” SQLite table of a profile backup tar-file.</p>
-    
-      <h3 id="security-audits">
-        
-        
-          Was Delta Chat independently audited for security vulnerabilities? <a href="#security-audits" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="security-audits">Was Delta Chat independently audited for security vulnerabilities?</h3>
 
 <p>Yes, multiple times. 
 The Delta Chat project continuously undergoes independent security audits and analysis,
@@ -1814,35 +1328,17 @@ Some of them we nevertheless fixed since the audit was concluded.
 You can read the <a href="https://delta.chat/assets/blog/2019-first-security-review.pdf">full report here</a>.</p>
   </li>
 </ul>
-    
-      <h2 id="miscellaneous">
-        
-        
-          Miscellaneous <a href="#miscellaneous" class="anchor"></a>
-        
-        
-      </h2>
-    
-      <h3 id="izin-apa-yang-dibutuhkan-delta-chat">
-        
-        
-          Izin apa yang dibutuhkan Delta Chat? <a href="#izin-apa-yang-dibutuhkan-delta-chat" class="anchor"></a>
-        
-        
-      </h3>
+
+<h2 id="miscellaneous">Miscellaneous</h2>
+
+<h3 id="izin-apa-yang-dibutuhkan-delta-chat">Izin apa yang dibutuhkan Delta Chat?</h3>
 
 <p>Some features require certain permissions,
 e.g. you need to grant camera permission if you want to <a href="#howtoe2ee">scan an invite QR code</a>.</p>
 
 <p>See <a href="https://delta.chat/privacy#app-permissions">Privacy Policy</a> for a detailed overview.</p>
-    
-      <h3 id="where-can-my-friends-find-delta-chat">
-        
-        
-          Where can my friends find Delta Chat? <a href="#where-can-my-friends-find-delta-chat" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="where-can-my-friends-find-delta-chat">Where can my friends find Delta Chat?</h3>
 
 <p>Delta Chat is available for all major and some minor platforms:</p>
 
@@ -1864,14 +1360,8 @@ Google Play Store, F-Droid, Huawei App Gallery, iOS and macOS App Store, Microso
     <p><strong>Android APKs</strong> are also available on <a href="https://github.com/deltachat/deltachat-android/releases">https://github.com/deltachat/deltachat-android/releases</a></p>
   </li>
 </ul>
-    
-      <h3 id="how-are-delta-chat-developments-funded">
-        
-        
-          How are Delta Chat developments funded? <a href="#how-are-delta-chat-developments-funded" class="anchor"></a>
-        
-        
-      </h3>
+
+<h3 id="how-are-delta-chat-developments-funded">How are Delta Chat developments funded?</h3>
 
 <p>Delta Chat does not receive any Venture Capital and
 is not indebted, and under no pressure to produce huge profits, or to 
@@ -1942,6 +1432,9 @@ Freiburg (Jerman), dan didistribusikan ke lebih dari selusin kontributor di selu
 
 <p>Silakan lihat <a href="https://delta.chat/id/contribute">Saluran Kontribusi Delta Chat</a>
 untuk mengetahui kemungkinan kontribusi moneter dan kontribusi lainnya.</p>
+
+
+
 
 
 

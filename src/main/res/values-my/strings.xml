@@ -240,7 +240,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">အဆက်အသွယ်အသစ်</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">အဆက်အသွယ်ကို ကိုယ်တိုင်ထည့်ပါ</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">ကိုယ်တိုင်ထည့်သွင်းထားသော အဆက်အသွယ်များကို ဂန္ထဝင်အီးမေးလ်သို့ စာတိုပေးပို့ရန် အသုံးပြုနိုင်ပြီး အဆုံးမှအဆုံး ကုဒ်ဝှက်ထားမည်ဟု အာမမခံနိုင်ပါ။</string>
     <string name="menu_new_chat">ချတ်အသစ်</string>
     <string name="menu_new_group">အဖွဲ့သစ်</string>
@@ -259,10 +261,11 @@
     <plurals name="n_views">
         <item quantity="other">ကြည့်ရှုမှုများ %d</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">အီးမေးလ်</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">အီးမေးလ်အသစ်</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">အကြောင်းအရာ</string>
     <string name="menu_send">ပို့ပါ</string>
     <string name="menu_toggle_keyboard">အီမိုဂျီ ကီးဘုတ်ကို ပြောင်းပါ</string>
@@ -281,9 +284,10 @@
     <string name="menu_message_details">မက်ဆေ့ချ်အချက်အလက်</string>
     <string name="menu_copy_to_clipboard">ကလစ်ဘုတ်သို့ ကူးယူပါ</string>
     <string name="share_invite_link">ဖိတ်ကြားချက်လင့်ခ်ကို မျှဝေပါ</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">ဤလင့်ခ်ရှိသူတိုင်းသည် သင့်ပရိုဖိုင်ကိုကြည့်ရှုနိုင်ပြီး သင်နှင့်ချတ်စတင်နိုင်ပါသည်။ သင်ယုံကြည်ရသူများနှင့်သာ မျှဝေပါ။</string>
     <string name="invite_friends">သူငယ်ချင်းများကို ဖိတ်ခေါ်ပါ</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">ဒယ်လ်တာချတ် မှာ ကျွန်တော့်ကို ဆက်သွယ်ပါ-\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">ရွေးချယ်မှုကို ကူးယူပါ</string>
     <string name="menu_copy_link_to_clipboard">လင့်ခ်ကို ကူးယူပါ</string>
@@ -438,6 +442,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">အဆက်အသွယ်များ</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">အပေါ်တွင် အီးမေးလ် ရိုက်ထည့်ပါ</string>
 
     <!-- chatlist and chat view -->
@@ -481,7 +486,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">အသံဖမ်းခြင်းကို သော့ခတ်ထားပါ</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">မေးလ်လိပ်စာစာရင်း</string>
 
     <!-- this is a warning that is shown when one tries to send something to a chat that is not yet accepted. -->
@@ -518,6 +523,7 @@
     <string name="please_enter_chat_name">ကျေးဇူးပြု၍ ချတ်အမည်ကို ရိုက်ထည့်ပါ</string>
     <string name="group_add_members">အဖွဲ့ဝင်များ ထည့်ပါ</string>
     <string name="group_self_not_in_group">သင်သည် ဤအဖွဲ့တွင် မရှိပါ</string>
+    <!-- deprecated -->
     <string name="profile_encryption">ကုဒ်ဝှက်စနစ်</string>
     <string name="profile_shared_chats">မျှဝေထားသော ချတ်များ</string>
     <!-- Separator between the list of actual members and past members -->
@@ -594,8 +600,9 @@
     <string name="instant_onboarding_title">အမြန်ဖန်တီးခြင်း</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">ဖန်တီးပါ</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">နောက်ထပ် ဆာဗာများ ပြပါ</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">အခြား ဆာဗာ</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by contact name -->
     <string name="instant_onboarding_contact_info">%1$s ကို အဆက်အသွယ်အဖြစ် ထည့်မည်</string>
@@ -638,6 +645,7 @@
     <string name="add_transport">ရီလေး ထည့်ပါ</string>
     <string name="remove_transport">ရီလေးကို ဖယ်ရှားပါ</string>
     <string name="edit_transport">ရီလေးကို တည်းဖြတ်ပါ</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">ရီလေးများအားလုံးအတွက် စာဝှက်စနစ်ကို ပြဋ္ဌာန်းပါ</string>
     <!-- shown if a QR code was scanned that can be used as a relay -->
     <string name="confirm_add_transport">ဤရီလေးကို ထည့်မည်လား?</string>
@@ -696,8 +704,6 @@
     <string name="pref_outgoing_worse">အရည်အသွေးနိမ့်</string>
     <string name="pref_vibrate">တုန်ခါရန်</string>
     <string name="pref_screen_security">မျက်နှာပြင် လုံခြုံရေး</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">မကြာသေးမီက အသုံးပြုထားသော အက်ပ်များစာရင်းတွင် မျက်နှာပြင်ကို ဝှက်ထားပါ</string>
     <string name="pref_screen_security_please_restart_hint">အပြောင်းအလဲများ သက်ရောက်ရန် အက်ပ်ကို ပြန်လည်စတင်ပါ။</string>
     <string name="pref_notifications">အသိပေးချက်များ</string>
     <string name="pref_mention_notifications">မန်ရှင်း အသိပေးချက်များ</string>
@@ -898,11 +904,12 @@
     <string name="ephemeral_timer_weeks_by_you">သင်သည် %1$s ပတ်အကြာတွင် မက်ဆေ့ချ်ပျောက်သွားစေရန် သတ်မှတ်ခဲ့သည်</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s သည် %1$s ပတ်အကြာတွင် မက်ဆေ့ချ်ပျောက်သွားစေရန် သတ်မှတ်ခဲ့သည်</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">ချတ်ကို ကုဒ်ဝှက်မထားပါ။</string>
     <string name="messages_are_e2ee">မက်ဆေ့ချ်များကို အဆုံးမှအဆုံး ကုဒ်ဝှက်ထားသည်။</string>
     <string name="chat_protection_enabled_tap_to_learn_more">ချတ်ကို ကာကွယ်ထားသည်။ ပိုမိုလေ့လာရန် နှိပ်ပါ။</string>
     <string name="chat_protection_enabled_explanation">ဤချတ်၏ မက်ဆေ့ချ်များအားလုံးကို အဆုံးမှအဆုံး ကုဒ်ဝှက်ထားပါသည်။</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">ကုဒ်ဝှက်မထားပါ။ ပိုမိုလေ့လာရန် နှိပ်ပါ။</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">ဤချတ်သည် ကုဒ်ဝှက်စနစ်ကို အပြည့်အဝ အသုံးမပြုနိုင်ပါ။</string>
     <string name="learn_more">ပိုမိုလေ့လာရန်</string>
 
@@ -942,7 +949,6 @@
     <string name="qrshow_join_contact_title">အဆက်အသွယ်အဖြစ် ဝင်ရောက်ရန်</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">%1$s နှင့် ချတ်လုပ်ရန် စကင်ဖတ်ပါ</string>
-    <string name="qrshow_join_contact_no_connection_toast">ချိတ်ဆက်မှု မရှိပါ</string>
     <string name="set_name_and_avatar_explain">အမည်နှင့် ရုပ်ပုံကို သတ်မှတ်ပါ</string>
     <string name="please_enter_name">ကျေးဇူးပြု၍ အမည်ကို ရိုက်ထည့်ပါ</string>
     <string name="qraccount_qr_code_cannot_be_used">ဤ QR ကုဒ်ကို အသုံးပြု၍ မရပါ</string>

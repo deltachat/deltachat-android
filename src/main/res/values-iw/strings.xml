@@ -56,6 +56,8 @@
     <string name="muted">מושתק</string>
     <string name="ephemeral_messages">הודעות נעלמות</string>
     <string name="ephemeral_messages_hint">זה חל על כל המשתתפים בצ\'אט זה; הם עדיין יכולים להעתיק, לשמור ולהעביר הודעות.</string>
+    <!-- Apply setting as "Disappearing Messages" for everyone -->
+    <string name="set_for_everyone">הגדר עבור כולם</string>
     <string name="save">שמור</string>
     <string name="chat">צ\'אט</string>
     <string name="media">מדיה</string>
@@ -310,7 +312,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">איש קשר חדש</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">הוספת איש קשר באופן ידני</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">ניתן להשתמש באנשי הקשר שנוספו ידנית כדי לשלוח הודעות טקסט לכתובות דוא\"ל קלאסיות, אך אין ערובה לכך שהן מוצפנות מקצה לקצה.</string>
     <string name="menu_new_chat">צ\'אט חדש</string>
     <string name="menu_new_group">קבוצה חדשה</string>
@@ -331,10 +335,11 @@
         <item quantity="two">%d צפיות</item>
         <item quantity="other">%d צפיות</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">דוא\"ל</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">דוא\"ל חדש</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">נושא</string>
     <string name="menu_send">שלח</string>
     <string name="menu_toggle_keyboard">הפעל/כבה את מקלדת האמוג\'י</string>
@@ -353,9 +358,18 @@
     <string name="menu_message_details">פרטי ההודעה</string>
     <string name="menu_copy_to_clipboard">העתק ללוח</string>
     <string name="share_invite_link">שתף קישור הזמנה</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">כל מי שיש לו את הקישור הזה יכול לצפות בפרופיל שלך ולפתוח איתך בצ\'אט. שתף אותו רק עם אנשים שאתה בוטח בהם.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">שתף רק עם אנשים שאתה מכיר</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">העבר באמצעות Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">שלח בדוא\"ל</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">שתף באפליקציות אחרות</string>
     <string name="invite_friends">הזמן חברים</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">צרו איתי קשר ב- Delta Chat :\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">העתק את הבחירה</string>
     <string name="menu_copy_link_to_clipboard">העתק קישור</string>
@@ -533,6 +547,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">אנשי קשר</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">הזן את כתובת הדוא\"ל למעלה</string>
 
     <!-- chatlist and chat view -->
@@ -587,7 +602,25 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">נעילת הקלטה</string>
 
-    <!-- mailing lists -->
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">כל המשתתפים יכולים להוסיף או להסיר אחרים.</string>
+    <string name="chat_card_channel_explain">הוסף חברים על ידי שליחה של הזמנה.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">אין צ\'אטים במשותף</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">שניכם חברים ב- \"%1$s\"</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">שניכם חברים ב- \"%1$s\" וב- %2$d צ\'אטים אחרים</item>
+        <item quantity="two">שניכם חברים ב- \"%1$s\" וב- %2$d צ\'אטים אחרים</item>
+        <item quantity="other">שניכם חברים ב- \"%1$s\" וב- %2$d צ\'אטים אחרים</item>
+    </plurals>
+    <string name="chat_card_set_description">הוסף תיאור</string>
+    <string name="invite_via_link_or_qr_code">הזמן באמצעות קישור או קוד QR</string>
+
+    <!-- deprecated -->
     <string name="mailing_list">רשימת תפוצה</string>
 
     <!-- webxdc -->
@@ -627,6 +660,7 @@
     <string name="please_enter_chat_name">אנא הזן שם.</string>
     <string name="group_add_members">הוסף חברים</string>
     <string name="group_self_not_in_group">עליך להיות חבר בקבוצה כדי לבצע פעולה זו.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">הצפנה</string>
     <string name="profile_shared_chats">צ\'אטים משותפים</string>
     <!-- Separator between the list of actual members and past members -->
@@ -703,8 +737,9 @@
     <string name="instant_onboarding_title">הפרופיל שלך</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">מסכים &amp; צור פרופיל</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">השתמש בשרת אחר</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">רשימת שרתים של Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">צרו פרופיל כדי להצטרף לקבוצה \"%1$s\".</string>
@@ -755,6 +790,7 @@
     <string name="add_transport">הוסף ממסר</string>
     <string name="remove_transport">הסרת ממסר</string>
     <string name="edit_transport">ערוך ממסר</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">אכיפת הצפנה על כל השרתים הממסרים</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">ממסרים משמשים לשליחת וקבלת מסרונים. שימוש ביותר מאחד שומר על אמינות החיבור.</string>
@@ -822,8 +858,7 @@
     <string name="pref_outgoing_worse">איכות ירודה יותר, שמירת נתונים</string>
     <string name="pref_vibrate">רטט</string>
     <string name="pref_screen_security">אבטחת מסך</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">בקש לחסום צילומי מסך ברשימת הפעולות האחרונות ובתוך האפליקציה</string>
+    <string name="pref_screen_security_explain">חסום צילומי מסך ומנע מסייעני AI אופיינים מלסרוק את ההודעות שלך</string>
     <string name="pref_screen_security_please_restart_hint">כדי להחיל את הגדרת אבטחת המסך, יש להפעיל מחדש את האפליקציה.</string>
     <string name="pref_notifications">התראות</string>
     <string name="pref_mention_notifications">אזכורים</string>
@@ -1030,14 +1065,16 @@
     <string name="ephemeral_timer_weeks_by_you">הגדרת את טיימר ההיעלמות של ההודעות ל- %1$s שבועות.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">טיימר ההודעות הנעלמות הוגדר ל- %1$s שבועות על ידי %2$s.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">ההודעות בצ\'אט זה נשלחות באמצעות דואר אלקטרוני רגיל ואינן מוצפנות מקצה לקצה.</string>
     <string name="messages_are_e2ee">ההודעות מוצפנות מקצה לקצה.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">ההודעות מוצפנות מקצה לקצה. הקש כדי לקבל מידע נוסף.</string>
     <string name="chat_protection_enabled_explanation">כל ההודעות בצ\'אט זה מוצפנות מקצה לקצה.\n\nהצפנה מקצה לקצה שומרת על פרטיות ההודעות בינך לבין שותפיך לצ\'אט. אפילו שרתים, ספקים או מתווכים אינם יכולים לקרוא אותן.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ שירות \" %1$s \" דורש הצפנה מקצה לקצה, אשר טרם הוגדרה בצ\'אט זה. הקש כדי לקבל מידע נוסף.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">כדי להגדיר הצפנה מקצה לקצה, תוכל להיפגש עם אנשי הקשר באופן אישי ולסרוק את קוד ה-QR שלהם כדי להוסיף אותם.</string>
     <string name="learn_more">למידע נוסף</string>
 
+    <string name="devicemsg_no_more_unencrypted">בכדי לשפר את האבטחה, Delta Chat אינה תומכת עוד בשליחת וקבלת מסרונים שאינם מוצפנים.\n\nאם השתמשת בעבר בצ\'אטים לא מוצפנים, הם עדיין זמינים וניתנים לקריאה. בכדי להמשיך ולשלוח דוא\"ל לא מוצפן, השתמש בתוכנת דוא\"ל רגילה.</string>
     <string name="devicemsg_self_deleted">מחקת את הצ\'אט \"הודעות שמורות\".\n\nℹ️ כדי להשתמש שוב בתכונה \"הודעות שמורות\", צור צ\'אט חדש עם עצמך.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ נראה כי התאריך או השעה במכשיר שלך אינם מדויקים (%1$s).\n\nכוון את השעון שלך ⏰🔧 כדי להבטיח שההודעות שלך יתקבלו כהלכה.</string>
@@ -1074,7 +1111,8 @@
     <string name="qrshow_join_contact_title">קוד הזמנה QR</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">סרוק כדי לשוחח עם %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">אין חיבור לאינטרנט, לא ניתן לבצע את הגדרת קוד ה-QR.</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">לא יכול לסרוק את הקוד?</string>
     <string name="set_name_and_avatar_explain">הגדר שם שאנשי הקשר שלך יזהו. תוכל גם להגדיר תמונת פרופיל.</string>
     <string name="please_enter_name">אנא הזן שם.</string>
     <string name="qraccount_qr_code_cannot_be_used">לא ניתן להשתמש בקוד ה-QR שנסרק כדי להגדיר פרופיל חדש.</string>
@@ -1159,6 +1197,8 @@
     <string name="global_menu_help_about_desktop">אודות Delta Chat</string>
     <string name="global_menu_file_open_desktop">פתח את Delta Chat</string>
     <string name="global_menu_minimize_to_tray">צמצם</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">העבר לרקע</string>
     <string name="no_account_selected">בחר פרופיל או צור פרופיל חדש</string>
     <string name="no_chat_selected_suggestion_desktop">בחר צ\'אט או צור צ\'אט חדש</string>
     <string name="write_message_desktop">כתוב הודעה</string>
@@ -1175,6 +1215,8 @@
     <string name="export_backup_desktop">יצא גיבוי</string>
     <string name="message_detail_sent_desktop">נשלח</string>
     <string name="message_detail_received_desktop">התקבל</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">עודכן לאחרונה</string>
     <string name="menu.view.developer.open.log.folder">פתח את תיקיית היומנים</string>
     <string name="menu.view.developer.open.current.log.file">פתח את קובץ היומן הנוכחי</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">לא ניתן להשבית את סמל מגש המערכת, שכן דלתא צ\'אט הופעל עם האופציה --מצומצם.</string>

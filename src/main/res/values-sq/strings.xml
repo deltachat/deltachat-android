@@ -297,7 +297,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Kontakt i Ri</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Shtoni Kontakt Dorazi</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Kontaktet e shtuar dorazi mund të përdoren për të dërguar tekst te email klasik dhe për ta s’garantohet fshehtëzim skaj-më-skaj.</string>
     <string name="menu_new_chat">Fjalosje e Re</string>
     <string name="menu_new_group">Grup i Ri</string>
@@ -317,10 +319,11 @@
         <item quantity="one">%d parje</item>
         <item quantity="other">%d parje</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Email</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Email i Ri</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Subjekt</string>
     <string name="menu_send">Dërgoje</string>
     <string name="menu_toggle_keyboard">Shfaq/fshih Tastierë Emoji-sh</string>
@@ -339,9 +342,18 @@
     <string name="menu_message_details">Hollësi Mesazhi</string>
     <string name="menu_copy_to_clipboard">Kopjoje në të Papastër</string>
     <string name="share_invite_link">Jepuni Lidhje Ftese</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Cilido me këtë lidhje mund të shohë profilin tuaj dhe të nisë një fjalosje me ju. Jepuani vetëm personave që u zini besë.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Jepuani vetëm atyre që njihni</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Përcille përmes Delta Chat-i</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Dërgoje me Email</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Ndajeni përmes Aplikacionesh të Tjerë</string>
     <string name="invite_friends">Ftoni Shokë</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Lidhuni me mua në Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopjoje Përzgjedhjen</string>
     <string name="menu_copy_link_to_clipboard">Kopjoje Lidhjen</string>
@@ -515,6 +527,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontakte</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Shtypni më sipër adresën email</string>
 
     <!-- chatlist and chat view -->
@@ -565,7 +578,24 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Kyçe Incizimin</string>
 
-    <!-- mailing lists -->
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Krejt anëtarë mund të shtojë dhe heqin të tjerët.</string>
+    <string name="chat_card_channel_explain">Shtoni anëtarë duke u dërguar një ftesë.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Pa fjalosje të përbashkëta</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Jeni të dy anëtarë të %1$s</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Jeni të dy anëtarë të %1$s dhe %2$d fjalosjeje tjetër</item>
+        <item quantity="other">Jeni të dy anëtarë të %1$s dhe %2$d fjalosjesh të tjera</item>
+    </plurals>
+    <string name="chat_card_set_description">Shtoni përshkrim</string>
+    <string name="invite_via_link_or_qr_code">Ftojeni përmes Lidhjeje, ose kodi QR</string>
+
+    <!-- deprecated -->
     <string name="mailing_list">Listë Postimesh</string>
 
     <!-- webxdc -->
@@ -605,6 +635,7 @@
     <string name="please_enter_chat_name">Ju lutemi, jepni një emër.</string>
     <string name="group_add_members">Shtoni Anëtarë</string>
     <string name="group_self_not_in_group">Që të kryeni këtë veprim, duhet të jeni anëtar i grupit.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Fshehtëzim</string>
     <string name="profile_shared_chats">Fjalosje të Përbashkëta</string>
     <!-- Separator between the list of actual members and past members -->
@@ -681,8 +712,9 @@
     <string name="instant_onboarding_title">Profili Juaj</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Pranojeni &amp; Krijoni Profil</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Përdor Shërbyes Tjetër</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Paraqit Shërbyes Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Krijoni një profil, që të merrni pjesë te grupi “%1$s”.</string>
@@ -733,6 +765,7 @@
     <string name="add_transport">Shtoni Rele</string>
     <string name="remove_transport">Hiqni Rele</string>
     <string name="edit_transport">Përpunoni Rele</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Detyro Fshehtëzim për Krejt Reletë</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Reletë përdoren për të dërguar dhe marrë mesazhe. Pasja e më shumë se një të tille e mban lidhjen tuaj të qëndrueshme.</string>
@@ -800,8 +833,7 @@
     <string name="pref_outgoing_worse">Cilësia më e ulët, madhësi e vogël</string>
     <string name="pref_vibrate">Dridhu</string>
     <string name="pref_screen_security">Siguri Ekrani</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Kërko të bllokohen foto ekrani në lista të freskëta dhe brenda aplikacionit</string>
+    <string name="pref_screen_security_explain">Bllokoni foto ekrani dhe pengoni asistentë tipikë IA të skanojnë mesazhet tuaj</string>
     <string name="pref_screen_security_please_restart_hint">Që të hyjnë në fuqi rregullimet mbi sigurinë e ekranit, ju lutemi, rinisni aplikacionin.</string>
     <string name="pref_notifications">Njoftime</string>
     <string name="pref_mention_notifications">Përmendje</string>
@@ -1008,14 +1040,16 @@
     <string name="ephemeral_timer_weeks_by_you">E vutë kohëmatësin e zhdukjes së mesazheve në %1$s javë.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">Kohëmatësi i zhdukjes së mesazheve u vu në %1$s javë nga %2$s.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Mesazhet në këtë fjalosje përdorin email klasik dhe s’janë të fshehtëzuar skaj-më-skaj.</string>
     <string name="messages_are_e2ee">Mesazhet janë të fshehtëzuara skaj-më-skaj</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Mesazhet fshehtëzohen skaj-më-skaj. Prekeni, që të mësoni më tepër.</string>
     <string name="chat_protection_enabled_explanation">Krejt mesazhet në këtë fjalosje janë të fshehtëzuar skaj-më-skaj.\n\nFshehtëzimi skaj-më-skaj i mban private mesazhet mes jush dhe partnerëve tuaj të fjalosjes. Ato s’mund t’i lexojnë as shërbyesit, shërbime apo reletë.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s lyp fshehtëzim, i cili s’është ujdisur ende për këtë fjalosje. Që të mësoni më tepër, prekeni.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Për të vendosur fshehtëzim skaj-më-skaj, mund të takoheni personalisht me kontaktet dhe të skanoni kodin e tyre QR, për t’i pranuar.</string>
     <string name="learn_more">Mësoni Më Tepër</string>
 
+    <string name="devicemsg_no_more_unencrypted">Që të përmirësohet më tej siguria, Delta Chat-i s’mbulon më dërgim dhe marrje mesazhesh të pafshehtëzuar.\n\nNëse përdornit fjalosje të pafshehtëzuara në të kaluarën, ato s’kanë humbur dhe mbesin të lexueshme. Që të vazhdoni të dërgoni dhe merrni email të pafshehtëzuar në të ardhmen, përdorni një aplikacion të zakonshëm email-i.</string>
     <string name="devicemsg_self_deleted">Fshitë fjalosjen “Mesazhe të ruajtur”.\n\nℹ️ Që të përdorni sërish veçorinë “Mesazhe të ruajtur”, krijoni një fjalosje të re me veten tuaj.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ Data ose koha në pajisjen tuaj duket të jetë e pasaktë (%1$s).\n\nRregulloni sahatin tuaj ⏰🔧 që të garantohet se mesazhet tuaj merren saktë.</string>
@@ -1052,7 +1086,8 @@
     <string name="qrshow_join_contact_title">Kod QR Ftese</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Që të bisedoni me %1$s, skanojeni</string>
-    <string name="qrshow_join_contact_no_connection_toast">S\’ka lidhje në internet, s\’bëhet dot ujdisja e kodit QR.</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">Nuk skanohet dot kodi?</string>
     <string name="set_name_and_avatar_explain">Caktoni një emër, që kontaktet tuaj do ta njohin. Mundeni edhe të caktoni një emër profili.</string>
     <string name="please_enter_name">Ju lutemi, jepni një emër.</string>
     <string name="qraccount_qr_code_cannot_be_used">Kodi QR i skanuar s’mund të përdoret për të ujdisur një profil të ri.</string>
@@ -1137,6 +1172,8 @@
     <string name="global_menu_help_about_desktop">Rreth Delta Chat-it</string>
     <string name="global_menu_file_open_desktop">Hap Delta Chat-in</string>
     <string name="global_menu_minimize_to_tray">Minimizoje</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Kaloje në Prapaskenë</string>
     <string name="no_account_selected">Përzgjidhni një profil, ose krijoni një profil të ri</string>
     <string name="no_chat_selected_suggestion_desktop">Përzgjidhni një fjalosje ose krijoni një të tillë të re</string>
     <string name="write_message_desktop">Shkruani një mesazh</string>
@@ -1153,6 +1190,8 @@
     <string name="export_backup_desktop">Eksportoni Kopjeruajtje</string>
     <string name="message_detail_sent_desktop">të dërguar</string>
     <string name="message_detail_received_desktop">të marrë</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Përditësuar Së Fundi Më</string>
     <string name="menu.view.developer.open.log.folder">Hap Dosje Regjistrash</string>
     <string name="menu.view.developer.open.current.log.file">Hap Kartelën Regjistër të Tanishme</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Ikona e panelit s’mund të çaktivizohet, ngaqë Delta Chat qe nisur me mundësinë --minimized.</string>

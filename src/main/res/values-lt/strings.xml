@@ -249,7 +249,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Naujas adresatas</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Pridėti adresatą rankiniu būdu</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Rankiniu būdu pridėtiems adresatams galima rašyti klasikinius el. laiškus, kurie, negarantuojama, jog bus šifruoti ištisiniu būdu.</string>
     <string name="menu_new_chat">Naujas pokalbis</string>
     <string name="menu_new_group">Nauja grupė</string>
@@ -271,10 +273,11 @@
         <item quantity="many">%d peržiūrų</item>
         <item quantity="other">%d peržiūra</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">El. paštas</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Naujas el. laiškas</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Tema</string>
     <string name="menu_send">Siųsti</string>
     <string name="menu_toggle_keyboard">Perjungti šypsniukų klaviatūrą</string>
@@ -293,9 +296,10 @@
     <string name="menu_message_details">Išsamesnė žinutės informacija</string>
     <string name="menu_copy_to_clipboard">Kopijuoti į iškarpinę</string>
     <string name="share_invite_link">Bendrinti pakvietimo nuorodą</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Kiekvienas, turintis šią nuorodą, gali peržiūrėti jūsų profilį ar pradėti su jumis pokalbį. Bendrinkite ją tik su žmonėmis, kuriais pasitikite.</string>
     <string name="invite_friends">Pakviesti draugus</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Susisiekite su manimi Delta Chat programoje:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopijuoti žymėjimą</string>
     <string name="menu_copy_link_to_clipboard">Kopijuoti nuorodą</string>
@@ -434,6 +438,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Adresatai</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Aukščiau įrašykite el. pašto adresą</string>
 
     <!-- chatlist and chat view -->
@@ -481,7 +486,7 @@
     <!-- Should match "Saved" from "Saved messages" -->
     <string name="saved">Įrašyta</string>
     <string name="attachment_failed_to_load">Nepavyko įkelti priedo</string>
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Pašto prenumeratos sąrašas</string>
 
     <!-- webxdc -->
@@ -509,6 +514,7 @@
     <string name="please_enter_chat_name">Įrašykite pavadinimą.</string>
     <string name="group_add_members">Pridėti dalyvius</string>
     <string name="group_self_not_in_group">Norėdami atlikti šį veiksmą, privalote būti grupės dalyviu.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Šifravimas</string>
     <string name="profile_shared_chats">Bendrinami pokalbiai</string>
     <!-- Separator between the list of actual members and past members -->
@@ -585,8 +591,9 @@
     <string name="instant_onboarding_title">Jūsų profilis</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Sutinku ir sukurti profilį</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Naudoti kitą serverį</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Išvardyti retransliavimo serverius</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Sukurti profilį, kad būtų prisijungta prie „%1$s“.</string>
@@ -688,8 +695,6 @@
     <string name="pref_outgoing_worse">Blogesnė kokybė, mažas dydis</string>
     <string name="pref_vibrate">Vibruoti</string>
     <string name="pref_screen_security">Ekrano saugumas</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Prašyti blokuoti ekrano kopijas paskiausiųjų sąraše ir programėlės viduje</string>
     <string name="pref_screen_security_please_restart_hint">Norėdami pritaikyti ekrano saugumo nustatymą, paleiskite programėlę iš naujo.</string>
     <string name="pref_notifications">Pranešimai</string>
     <string name="pref_mention_notifications">Paminėjimai</string>
@@ -863,11 +868,11 @@
     <string name="ephemeral_timer_weeks_by_you">Jūs nustatėte išnykstančių žinučių laikmatį į %1$s sav.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s nustatė išnykstančių žinučių laikmatį į %1$s sav. </string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Žinutės šiame pokalbyje naudoja klasikinius el. laiškus ir nėra šifruotos ištisinio perdavimo būdu.</string>
     <string name="messages_are_e2ee">Žinutės yra šifruotos ištisinio perdavimo būdu.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Žinutės yra šifruotos ištisinio perdavimo būdu. Bakstelėkite norėdami sužinoti daugiau.</string>
     <string name="chat_protection_enabled_explanation">Visos žinutės šiame pokalbyje yra šifruotos ištisinio perdavimo būdu.\n\nIštisinis šifravimas išlaiko žinutes tarp jūsų ir jūsų pokalbio partnerių privačias. Netgi serveriai, teikėjai ar retransliavimai negali jų perskaityti.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s reikalauja ištisinio šifravimo, kuris kol kas nėra nustatytas šiam pokalbiui. Bakstelėkite norėdami sužinoti daugiau.</string>
     <string name="learn_more">Sužinoti daugiau</string>
 
     <string name="devicemsg_self_deleted">Jūs ištrynėte „Įrašytų žinučių“ pokalbį.\n\nℹ️ Norėdami vėl naudotis „Įrašytų žinučių“ ypatybe, sukurkite naują pokalbį su savimi.</string>
@@ -902,7 +907,6 @@
     <string name="qrshow_join_contact_title">QR pakvietimo kodas</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Nuskenuokite norėdami pradėti pokalbį su %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Nėra interneto ryšio, nepavyksta atlikti QR kodo sąrankos.</string>
     <string name="set_name_and_avatar_explain">Nusistatykite vardą, kurį jūsų adresatai atpažins. Taip pat galite nusistatyti profilio nuotrauką.</string>
     <string name="please_enter_name">Įrašykite vardą.</string>
     <string name="qraccount_qr_code_cannot_be_used">Nuskenuotas QR kodas negali būti naudojamas naujos paskyros nustatymui.</string>

@@ -61,7 +61,7 @@
     <string name="save">Save</string>
     <string name="chat">Chat</string>
     <string name="media">Media</string>
-    <string name="apps_and_media">Apps &amp; Media</string>
+    <string name="apps_and_media">Media &amp; Apps</string>
     <string name="profile">Profile</string>
     <string name="main_menu">Main Menu</string>
     <string name="start_chat">Start Chat</string>
@@ -300,7 +300,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">New Contact</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Add Contact Manually</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Manually added contacts can be used to text to classic email and are not guaranteed end-to-end encrypted.</string>
     <string name="menu_new_chat">New Chat</string>
     <string name="menu_new_group">New Group</string>
@@ -320,10 +322,11 @@
         <item quantity="one">%d view</item>
         <item quantity="other">%d views</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Email</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">New Email</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Subject</string>
     <string name="menu_send">Send</string>
     <string name="menu_toggle_keyboard">Toggle Emoji Keyboard</string>
@@ -346,6 +349,12 @@
     <string name="share_invite_link_explain">Anyone with this link can view your profile and start a chat with you. Only share it with people you trust.</string>
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">Only share with people you know</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Forward via Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Send via Email</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Share via Other Apps</string>
     <string name="invite_friends">Invite Friends</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Contact me on Delta Chat:\n%1$s</string>
@@ -363,7 +372,7 @@
     <string name="menu_export_attachment">Export Attachment</string>
     <string name="menu_export_attachments">Export Attachments</string>
     <string name="menu_all_media">All Media</string>
-    <string name="all_apps_and_media">All Apps &amp; Media</string>
+    <string name="all_apps_and_media">All Media &amp; Apps</string>
     <!-- Command to jump to the original message corresponding to a gallery image or document -->
     <string name="show_in_chat">Show in Chat</string>
     <string name="show_app_in_chat">Show App in Chat</string>
@@ -521,6 +530,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Contacts</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Type email address above</string>
 
     <!-- chatlist and chat view -->
@@ -571,7 +581,24 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Lock Recording</string>
 
-    <!-- mailing lists -->
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">All members can add and remove others.</string>
+    <string name="chat_card_channel_explain">Add members by sending them an invite.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">No chats in common</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">You are both members of %1$s</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">You are both members of %1$s and %2$d other chat</item>
+        <item quantity="other">You are both members of %1$s and %2$d other chats</item>
+    </plurals>
+    <string name="chat_card_set_description">Add description</string>
+    <string name="invite_via_link_or_qr_code">Invite via Link or QR code</string>
+
+    <!-- deprecated -->
     <string name="mailing_list">Mailing List</string>
 
     <!-- webxdc -->
@@ -688,8 +715,9 @@
     <string name="instant_onboarding_title">Your Profile</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Agree &amp; Create Profile</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Use Other Server</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">List Chatmail Servers</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Create a profile to join \"%1$s\".</string>
@@ -740,6 +768,7 @@
     <string name="add_transport">Add Relay</string>
     <string name="remove_transport">Remove Relay</string>
     <string name="edit_transport">Edit Relay</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Enforce Encryption for All Relays</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Relays are used for sending and receiving messages. Having more than one keeps your connection reliable.</string>
@@ -1014,14 +1043,16 @@
     <string name="ephemeral_timer_weeks_by_you">You set disappearing messages timer to %1$s weeks.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">Disappearing messages timer set to %1$s weeks by %2$s.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Messages in this chat use classic email and are not end-to-end encrypted.</string>
     <string name="messages_are_e2ee">Messages are end-to-end encrypted.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Messages are end-to-end encrypted. Tap to learn more.</string>
     <string name="chat_protection_enabled_explanation">All messages in this chat are end-to-end encrypted.\n\nEnd-to-end encryption keeps messages private between you and your chat partners. Not even servers, providers or relays can read them.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s requires end-to-end encryption which is not setup for this chat yet. Tap to learn more.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">To establish end-to-end-encryption, you may meet contacts in person and scan their QR Code to introduce them.</string>
     <string name="learn_more">Learn More</string>
 
+    <string name="devicemsg_no_more_unencrypted">To improve security further, Delta Chat does not support sending and receiving unencrypted messages anymore.\n\nIf you were using unencrypted chats in the past, they are not lost and remain readable. To keep sending and receiving unencrypted email in the future, use a regular email app.</string>
     <string name="devicemsg_self_deleted">You deleted the \"Saved messages\" chat.\n\nℹ️ To use the \"Saved messages\" feature again, create a new chat with yourself.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ Date or time on your device seems to be inaccurate (%1$s).\n\nAdjust your clock ⏰🔧 to ensure your messages are received correctly.</string>

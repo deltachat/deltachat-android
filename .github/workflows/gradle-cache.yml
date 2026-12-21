@@ -57,7 +57,7 @@ jobs:
       # Resolves everything the other workflows need: formatters, foss tests, gplay.
       - name: Resolve dependencies by building
         if: steps.lookup.outputs.cache-hit != 'true'
-        run: ./gradlew --no-daemon spotlessCheck assembleFossDebug assembleFossDebugAndroidTest assembleGplayDebug
+        run: ./gradlew --no-daemon spotlessCheck assembleFossDebug assembleFossDebugAndroidTest assembleGplayDebug compileFossDebugUnitTestJavaWithJavac
 
       - name: Save Gradle cache
         if: steps.lookup.outputs.cache-hit != 'true'

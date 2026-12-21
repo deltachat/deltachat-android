@@ -197,6 +197,8 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
   public void setHiddenHeight(int hiddenHeight) {
     NestedScrollView scrollView = findViewById(R.id.qr_show_scroll);
     View content = findViewById(R.id.qr_show_content);
+    View topSpace = findViewById(R.id.qr_show_top_space);
+    View bottomSpace = findViewById(R.id.qr_show_bottom_space);
 
     int navigationBottom = 0;
     WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(this);
@@ -213,7 +215,11 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
 
     int viewportHeight = scrollView.getHeight() - bottom;
     int availableWidth = content.getWidth() - content.getPaddingLeft() - content.getPaddingRight();
-    int nonQrHeight = content.getHeight() - qrImageView.getHeight();
+    int nonQrHeight =
+        content.getHeight()
+            - qrImageView.getHeight()
+            - topSpace.getHeight()
+            - bottomSpace.getHeight();
     int size =
         Math.max(ViewUtil.dpToPx(240), Math.min(availableWidth, viewportHeight - nonQrHeight));
 
@@ -251,13 +257,9 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
   }
 
   public void withdrawQr() {
-    if (active) {
-      showWithdrawDialog(getContext(), chatId, this::requestClose);
-    }
-  }
+    if (!active) return;
 
-  public static void showWithdrawDialog(Context context, int chatId, Runnable onReset) {
-    DcContext dcContext = DcHelper.getContext(context);
+    Context context = getContext();
     String message;
 
     if (chatId == 0) {
@@ -278,9 +280,7 @@ public class QrShowView extends FrameLayout implements DcEventCenter.DcEventDele
         R.string.reset,
         (dialog, which) -> {
           dcContext.setConfigFromQr(dcContext.getSecurejoinQr(chatId));
-          if (onReset != null) {
-            onReset.run();
-          }
+          requestClose();
         });
     builder.setNegativeButton(R.string.cancel, null);
 

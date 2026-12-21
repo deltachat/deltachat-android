@@ -40,7 +40,6 @@ import org.thoughtcrime.securesms.database.model.ThreadRecord;
 import org.thoughtcrime.securesms.mms.PartAuthority;
 import org.thoughtcrime.securesms.notifications.NotificationCenter;
 import org.thoughtcrime.securesms.providers.PersistentBlobProvider;
-import org.thoughtcrime.securesms.qr.QrActivity;
 import org.thoughtcrime.securesms.recipients.Recipient;
 import org.thoughtcrime.securesms.util.FileUtils;
 import org.thoughtcrime.securesms.util.MediaUtil;
@@ -61,7 +60,6 @@ public class DcHelper {
   public static final String CONFIG_PRIVATE_TAG = "private_tag";
   public static final String CONFIG_STATS_SENDING = "stats_sending";
   public static final String CONFIG_STATS_ID = "stats_id";
-  public static final String CONFIG_FORCE_ENCRYPTION = "force_encryption";
 
   public static DcContext getContext(@NonNull Context context) {
     return ApplicationContext.getInstance(context).getDcContext();
@@ -198,8 +196,6 @@ public class DcHelper {
         170, context.getString(R.string.chat_protection_enabled_tap_to_learn_more));
     dcContext.setStockTranslation(172, context.getString(R.string.chat_new_group_hint));
     dcContext.setStockTranslation(173, context.getString(R.string.member_x_added));
-    dcContext.setStockTranslation(
-        174, context.getString(R.string.invalid_unencrypted_tap_to_learn_more));
     dcContext.setStockTranslation(176, context.getString(R.string.reaction_by_you));
     dcContext.setStockTranslation(177, context.getString(R.string.reaction_by_other));
     dcContext.setStockTranslation(178, context.getString(R.string.member_x_removed));
@@ -221,7 +217,6 @@ public class DcHelper {
     dcContext.setStockTranslation(210, context.getString(R.string.stats_msg_body));
     dcContext.setStockTranslation(220, context.getString(R.string.proxy_enabled));
     dcContext.setStockTranslation(221, context.getString(R.string.proxy_enabled_hint));
-    dcContext.setStockTranslation(230, context.getString(R.string.chat_unencrypted_explanation));
     dcContext.setStockTranslation(232, context.getString(R.string.audio_call));
     dcContext.setStockTranslation(233, context.getString(R.string.video_call));
     dcContext.setStockTranslation(234, context.getString(R.string.audio_call));
@@ -234,6 +229,7 @@ public class DcHelper {
     dcContext.setStockTranslation(244, context.getString(R.string.message_pinned_by_other));
     dcContext.setStockTranslation(246, context.getString(R.string.message_unpinned_by_you));
     dcContext.setStockTranslation(247, context.getString(R.string.message_unpinned_by_other));
+    dcContext.setStockTranslation(250, context.getString(R.string.devicemsg_no_more_unencrypted));
   }
 
   public static File getImexDir() {
@@ -520,22 +516,6 @@ public class DcHelper {
         .setPositiveButton(R.string.ok, null)
         .setCancelable(true)
         .show();
-  }
-
-  public static AlertDialog.Builder prepareInvalidUnencryptedDialog(
-      Context context, AlertDialog.Builder builder) {
-    return builder
-        .setMessage(context.getString(R.string.invalid_unencrypted_explanation))
-        .setNeutralButton(R.string.learn_more, (d, w) -> openHelp(context, "#howtoe2ee"))
-        .setNegativeButton(
-            R.string.qrscan_title,
-            (d, w) -> context.startActivity(new Intent(context, QrActivity.class)))
-        .setPositiveButton(R.string.ok, null)
-        .setCancelable(true);
-  }
-
-  public static void showInvalidUnencryptedDialog(Context context) {
-    prepareInvalidUnencryptedDialog(context, new AlertDialog.Builder(context)).show();
   }
 
   public static void openHelp(Context context, String section) {

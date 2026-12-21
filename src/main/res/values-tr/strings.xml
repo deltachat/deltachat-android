@@ -248,7 +248,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Yeni Kişi</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Elle Kişi Ekle</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Elle eklenen kişiler, klasik e-postaya metin göndermede kullanılabilir ve uçtan uca şifreleme güvencelenmez.</string>
     <string name="menu_new_chat">Yeni Sohbet</string>
     <string name="menu_new_group">Yeni Grup</string>
@@ -268,10 +270,11 @@
         <item quantity="one">%d görüntülenme</item>
         <item quantity="other">%d görüntülenme</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-Posta</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Yeni E-Posta</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Konu</string>
     <string name="menu_send">Gönder</string>
     <string name="menu_toggle_keyboard">Emoji Klavyesine Geç</string>
@@ -290,9 +293,10 @@
     <string name="menu_message_details">İleti Bilgisi</string>
     <string name="menu_copy_to_clipboard">Panoya Kopyala</string>
     <string name="share_invite_link">Çağırma Bağlantısı Paylaş</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Herhangi birisi bu bağlantıyla profilinizi görüntüleyebilir ve sizinle bir sohbet başlatabilir. Onu yalnızca güvendiğiniz insanlarla paylaşın.</string>
     <string name="invite_friends">Arkadaşları Çağır</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Delta Chat üzerinden bana ulaşın:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Seçimi Kopyala</string>
     <string name="menu_copy_link_to_clipboard">Bağlantıyı Kopyala</string>
@@ -435,6 +439,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kişiler</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Yukarıya e-posta adresi yazın</string>
 
     <!-- chatlist and chat view -->
@@ -481,7 +486,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Kaydı Kilitle</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Posta Listesi</string>
 
     <!-- webxdc -->
@@ -521,6 +526,7 @@
     <string name="please_enter_chat_name">Lütfen bir ad girin.</string>
     <string name="group_add_members">Üyeler Ekle</string>
     <string name="group_self_not_in_group">Bu eylemi gerçekleştirmek için grubun bir üyesi olmalısınız.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Şifreleme</string>
     <string name="profile_shared_chats">Ortak\'taki Sohbetler</string>
     <!-- Separator between the list of actual members and past members -->
@@ -597,8 +603,9 @@
     <string name="instant_onboarding_title">Profiliniz</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Kabul Et &amp; Profil Oluştur</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Diğer Sunucuyu Kullan</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Chatmail Sunucularını Listele</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">“%1$s” grubuna katılmak için bir profil oluşturun.</string>
@@ -699,8 +706,6 @@
     <string name="pref_outgoing_worse">Daha kötü kalite, küçük boyut</string>
     <string name="pref_vibrate">Titret</string>
     <string name="pref_screen_security">Ekran Güvenliği</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Son listesinde ve uygulamanın içinde ekran görüntülerinin engellenmesini iste</string>
     <string name="pref_screen_security_please_restart_hint">Ekran güvenliği ayarını uygulamak için lütfen uygulamayı yeniden başlatın.</string>
     <string name="pref_notifications">Bildirimler</string>
     <string name="pref_mention_notifications">Anmalar</string>
@@ -901,11 +906,12 @@
     <string name="ephemeral_timer_weeks_by_you">Kaybolan iletiler zamanlayıcısını %1$s hafta olarak ayarladınız.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s tarafından kaybolan iletiler zamanlayıcısı %1$s hafta olarak ayarlandı.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Bu sohbetteki iletiler klasik e-posta kullanıyor ve uçtan uca şifreli değil.</string>
     <string name="messages_are_e2ee">İletiler uçtan uca şifrelidir.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">İletiler uçtan uca şifreleniyor. Daha fazlasını öğrenmek için dokunun.</string>
     <string name="chat_protection_enabled_explanation">Bu sohbetteki tüm iletiler uçtan uca şifreleniyor.\n\nUçtan uca şifreleme, iletilerinizi sizin ve sohbet ortaklarınızın arasında özel tutar. Sunucular, sağlayıcılar ya da aktarıcılar bile onları okuyamaz.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s, bu sohbet için henüz ayarlanmayan uçtan uca şifrelemeyi gerektirir. Daha fazlasını öğrenmek için dokunun.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Uçtan uca şifrelemeyi kurmak için kişilerle kişisel olarak tanışabilir ve onları tanıtmak için onların QR kodunu tarayabilirsiniz.</string>
     <string name="learn_more">Daha Fazlasını Öğrenin</string>
 
@@ -945,7 +951,6 @@
     <string name="qrshow_join_contact_title">QR Çağrı Kodu</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">%1$s ile sohbet etmek için bunu tarayın</string>
-    <string name="qrshow_join_contact_no_connection_toast">Internet bağlantısı yok; QR kodu ayarlaması gerçekleştirilemiyor.</string>
     <string name="set_name_and_avatar_explain">Kişilerinizin tanıyacağı bir ad ayarlayın. Bir profil görseli de ayarlayabilirsiniz.</string>
     <string name="please_enter_name">Lütfen bir ad girin.</string>
     <string name="qraccount_qr_code_cannot_be_used">Taranan QR kodu, yeni bir profil ayarlamak için kullanılamıyor.</string>

@@ -324,7 +324,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Nowy kontakt</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Dodaj kontakt ręcznie</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Ręcznie dodane kontakty mogą być używane do wysyłania tekstu w klasycznych e-mailach i nie ma gwarancji, że będą one szyfrowane metodą end-to-end.</string>
     <string name="menu_new_chat">Nowy czat</string>
     <string name="menu_new_group">Nowa grupa</string>
@@ -346,10 +348,11 @@
         <item quantity="many">%d wyświetleń</item>
         <item quantity="other">%d wyświetlenia</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-mail</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Nowy e-mail</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Temat</string>
     <string name="menu_send">Wyślij</string>
     <string name="menu_toggle_keyboard">Przełącz klawiaturę emoji</string>
@@ -368,9 +371,18 @@
     <string name="menu_message_details">Szczegóły wiadomości</string>
     <string name="menu_copy_to_clipboard">Kopiuj do schowka</string>
     <string name="share_invite_link">Udostępnij link zaproszenia</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Każdy, kto ma ten link, może zobaczyć twój profil i rozpocząć z tobą czat. Udostępniaj go tylko osobom, którym ufasz.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Udostępniaj tylko osobom, które znasz</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Przekaż przez Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Wyślij e-mailem</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Udostępnij przez inną aplikację</string>
     <string name="invite_friends">Zaproś znajomych</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Skontaktuj się ze mną przez Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopiuj zaznaczenie</string>
     <string name="menu_copy_link_to_clipboard">Kopiuj link</string>
@@ -552,6 +564,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontakty</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Wpisz adres e-mail powyżej</string>
 
     <!-- chatlist and chat view -->
@@ -610,7 +623,26 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Zablokuj nagrywanie</string>
 
-    <!-- mailing lists -->
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Wszyscy członkowie mogą dodawać i usuwać inne osoby.</string>
+    <string name="chat_card_channel_explain">Dodaj członków, wysyłając im zaproszenie.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Brak wspólnych czatów</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Oboje jesteście członkami %1$s</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Oboje jesteście członkami %1$s i %2$d innego czatu</item>
+        <item quantity="few">Oboje jesteście członkami %1$s i %2$d innych czatów</item>
+        <item quantity="many">Oboje jesteście członkami %1$s i %2$d innych czatów</item>
+        <item quantity="other">Oboje jesteście członkami %1$s i %2$d innego czatu</item>
+    </plurals>
+    <string name="chat_card_set_description">Dodaj opis</string>
+    <string name="invite_via_link_or_qr_code">Zaproś poprzez link lub kod QR</string>
+
+    <!-- deprecated -->
     <string name="mailing_list">Lista mailingowa</string>
 
     <!-- webxdc -->
@@ -650,6 +682,7 @@
     <string name="please_enter_chat_name">Wpisz nazwę.</string>
     <string name="group_add_members">Dodaj członków</string>
     <string name="group_self_not_in_group">Musisz być członkiem grupy, aby wykonać tę czynność.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Szyfrowanie</string>
     <string name="profile_shared_chats">Wspólne czaty</string>
     <!-- Separator between the list of actual members and past members -->
@@ -726,8 +759,9 @@
     <string name="instant_onboarding_title">Twój profil</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Zgadzam się i Utwórz profil</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Użyj innego serwera</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Lista serwerów Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Tworzy profil, aby dołączyć do „%1$s”.</string>
@@ -778,6 +812,7 @@
     <string name="add_transport">Dodaj serwer przekaźnikowy</string>
     <string name="remove_transport">Usuń serwer przekaźnikowy</string>
     <string name="edit_transport">Edytuj serwer przekaźnikowy</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Wymuś szyfrowanie dla wszystkich przekaźników</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Przekaźniki służą do wysyłania i odbierania wiadomości. Korzystanie z więcej niż jednego z nich zapewnia niezawodność połączenia.</string>
@@ -845,8 +880,7 @@
     <string name="pref_outgoing_worse">Gorsza jakość, mały rozmiar</string>
     <string name="pref_vibrate">Wibracje</string>
     <string name="pref_screen_security">Zabezpieczenie ekranu</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Poproś o zablokowanie zrzutów ekranu na liście ostatnich i wewnątrz aplikacji</string>
+    <string name="pref_screen_security_explain">Blokuj zrzuty ekranu i uniemożliwiaj typowym asystentom AI skanowanie twoich wiadomości</string>
     <string name="pref_screen_security_please_restart_hint">Aby zastosować ustawienia bezpieczeństwa ekranu, uruchom ponownie aplikację.</string>
     <string name="pref_notifications">Powiadomienia</string>
     <string name="pref_mention_notifications">Wzmianki</string>
@@ -1053,14 +1087,16 @@
     <string name="ephemeral_timer_weeks_by_you">Ustawiono zegar znikających wiadomości na %1$s tyg.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other"> Użytkownik %2$s ustawił zegar znikających wiadomości na %1$s tyg.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Wiadomości w tym czacie są przesyłane za pomocą klasycznych e-maili i nie są szyfrowane metodą end-to-end.</string>
     <string name="messages_are_e2ee">Wiadomości są szyfrowane metodą end-to-end.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Wiadomości będą szyfrowane metodą end-to-end. Dotknij, aby przeczytać więcej.</string>
     <string name="chat_protection_enabled_explanation">Wszystkie wiadomości w tym czacie są szyfrowane metodą end-to-end.\n\nSzyfrowanie end-to-end zapewnia prywatność wiadomości między tobą a twoimi partnerami czatów. Nawet serwery, dostawcy i pośrednicy nie są w stanie ich odczytać.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s wymaga szyfrowania end-to-end, które nie zostało jeszcze skonfigurowane dla tego czatu. Dotknij, aby dowiedzieć się więcej.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Aby ustanowić szyfrowanie end-to-end, możesz spotkać się z kontaktami osobiście i zeskanować ich kod QR, żeby ich zweryfikować.</string>
     <string name="learn_more">Czytaj więcej</string>
 
+    <string name="devicemsg_no_more_unencrypted">Aby jeszcze bardziej zwiększyć bezpieczeństwo, Delta Chat nie obsługuje już wysyłania ani odbierania niezaszyfrowanych wiadomości.\n\nJeśli w przeszłości korzystałeś z niezaszyfrowanych czatów, nie zostały one utracone i nadal można je odczytać. Jeśli chcesz w przyszłości nadal wysyłać i odbierać niezaszyfrowane wiadomości e-mail, użyj do tego standardowej aplikacji pocztowej.</string>
     <string name="devicemsg_self_deleted">Usunięto czat „Zapisane wiadomości”.\n\nℹ️ Aby ponownie użyć funkcji „Zapisane wiadomości”, utwórz nowy czat ze sobą.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ Data lub godzina urządzenia wydaje się być niedokładna (%1$s).\n\nDostosuj zegar ⏰🔧, aby upewnić się, że wiadomości są prawidłowo odbierane.</string>
@@ -1097,7 +1133,8 @@
     <string name="qrshow_join_contact_title">Kod QR zaproszenia</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Zeskanuj go w celu skonfigurowania kontaktu z %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Brak połączenia z Internetem, nie można przeprowadzić konfiguracji kodu QR.</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">Nie możesz zeskanować kodu?</string>
     <string name="set_name_and_avatar_explain">Ustaw nazwę, którą rozpoznają twoje kontakty. Możesz także ustawić zdjęcie profilowe.</string>
     <string name="please_enter_name">Wpisz nazwę.</string>
     <string name="qraccount_qr_code_cannot_be_used">Zeskanowanego kodu QR nie można użyć do założenia nowego konta.</string>
@@ -1182,6 +1219,8 @@
     <string name="global_menu_help_about_desktop">O Delta Chat</string>
     <string name="global_menu_file_open_desktop">Otwórz Delta Chat</string>
     <string name="global_menu_minimize_to_tray">Minimalizuj</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Działanie w tle</string>
     <string name="no_account_selected">Wybierz profil lub utwórz nowy profil</string>
     <string name="no_chat_selected_suggestion_desktop">Wybierz czat lub utwórz nowy czat</string>
     <string name="write_message_desktop">Napisz wiadomość</string>
@@ -1198,6 +1237,8 @@
     <string name="export_backup_desktop">Eksport kopii zapasowej</string>
     <string name="message_detail_sent_desktop">Wysłana</string>
     <string name="message_detail_received_desktop">Odebrana</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Ostatnia aktualizacja</string>
     <string name="menu.view.developer.open.log.folder">Otwórz folder dziennika</string>
     <string name="menu.view.developer.open.current.log.file">Otwórz bieżący plik dziennika</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Ikony w zasobniku systemowym nie można wyłączyć, ponieważ Delta Chat został uruchomiony z opcją --minimized.</string>

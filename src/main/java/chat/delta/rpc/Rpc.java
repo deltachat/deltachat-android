@@ -363,14 +363,6 @@ public class Rpc {
     transport.call("stop_ongoing_process", mapper.valueToTree(accountId));
   }
 
-  public void exportSelfKeys(Integer accountId, String path, String passphrase) throws RpcException {
-    transport.call("export_self_keys", mapper.valueToTree(accountId), mapper.valueToTree(path), mapper.valueToTree(passphrase));
-  }
-
-  public void importSelfKeys(Integer accountId, String path, String passphrase) throws RpcException {
-    transport.call("import_self_keys", mapper.valueToTree(accountId), mapper.valueToTree(path), mapper.valueToTree(passphrase));
-  }
-
   /**
    * Returns the message IDs of all _fresh_ messages of any chat.
    * Typically used for implementing notification summaries
@@ -470,15 +462,6 @@ public class Rpc {
     return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "get_chatlist_entries", mapper.valueToTree(accountId), mapper.valueToTree(listFlags), mapper.valueToTree(queryString), mapper.valueToTree(queryContactId));
   }
 
-  /**
-   * Returns chats similar to the given one.
-   * <p>
-   * Experimental API, subject to change without notice.
-   */
-  public java.util.List<Integer> getSimilarChatIds(Integer accountId, Integer chatId) throws RpcException {
-    return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "get_similar_chat_ids", mapper.valueToTree(accountId), mapper.valueToTree(chatId));
-  }
-
   public java.util.Map<String, ChatListItemFetchResult> getChatlistItemsByEntries(Integer accountId, java.util.List<Integer> entries) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.Map<String, ChatListItemFetchResult>>(){}, "get_chatlist_items_by_entries", mapper.valueToTree(accountId), mapper.valueToTree(entries));
   }
@@ -551,30 +534,8 @@ public class Rpc {
   }
 
   /**
-   * Get QR code (text and SVG) that will offer a SecureJoin invitation.
-   * The QR code is compatible to the OPENPGP4FPR format
-   * so that a basic fingerprint comparison also works e.g. with OpenKeychain.
-   * <p>
-   * The scanning device will pass the scanned content to `checkQr()` then;
-   * if `checkQr()` returns `askVerifyContact` or `askVerifyGroup`
-   * the securejoin protocol can be started using `secure_join()`
-   * <p>
-   * @deprecated as of 2026-03; use create_qr_svg(get_chat_securejoin_qr_code()) instead.
-   * <p>
-   * chat_id: If set to a group-chat-id,
-   * the SecureJoin QR code for the group is returned.
-   * If not set, the setup contact QR code is returned.
-   * See https://securejoin.delta.chat/ for details about both protocols.
-   * <p>
-   * return format: `[code, svg]`
-   */
-  public Pair<String, String> getChatSecurejoinQrCodeSvg(Integer accountId, Integer chatId) throws RpcException {
-    return transport.callForResult(new TypeReference<Pair<String, String>>(){}, "get_chat_securejoin_qr_code_svg", mapper.valueToTree(accountId), mapper.valueToTree(chatId));
-  }
-
-  /**
    * Continue the SecureJoin protocol
-   * started on another device with `get_chat_securejoin_qr_code_svg()`.
+   * started on another device with `get_chat_securejoin_qr_code()`.
    * This function is typically called when `check_qr()` returns
    * type=AskVerifyContact or type=AskVerifyGroup.
    * <p>
@@ -654,11 +615,6 @@ public class Rpc {
    * group
    * <p>
    * - for broadcast channels, all recipients are returned, DC_CONTACT_ID_SELF is not included
-   * <p>
-   * - for mailing lists, the behavior is not documented currently, we will decide on that later.
-   * for now, the UI should not show the list for mailing lists.
-   * (we do not know all members and there is not always a global mailing list address,
-   * so we could return only SELF or the known members; this is not decided yet)
    */
   public java.util.List<Integer> getChatContacts(Integer accountId, Integer chatId) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "get_chat_contacts", mapper.valueToTree(accountId), mapper.valueToTree(chatId));
@@ -691,18 +647,6 @@ public class Rpc {
    */
   public Integer createGroupChat(Integer accountId, String name, Boolean protect) throws RpcException {
     return transport.callForResult(new TypeReference<Integer>(){}, "create_group_chat", mapper.valueToTree(accountId), mapper.valueToTree(name), mapper.valueToTree(protect));
-  }
-
-  /**
-   * Create a new unencrypted group chat.
-   * <p>
-   * Same as [`Self::create_group_chat`], but the chat is unencrypted and can only have
-   * address-contacts. NB: Chats with similar names and the same members are merged on other
-   * devices, but usually users don't create such chats and look up the existing one instead, so
-   * chat split on the first device is acceptable.
-   */
-  public Integer createGroupChatUnencrypted(Integer accountId, String name) throws RpcException {
-    return transport.callForResult(new TypeReference<Integer>(){}, "create_group_chat_unencrypted", mapper.valueToTree(accountId), mapper.valueToTree(name));
   }
 
   /** Deprecated 2025-07 in favor of create_broadcast(). */
@@ -1116,14 +1060,11 @@ public class Rpc {
   }
 
   /**
-   * Add a single contact as a result of an explicit user action.
+   * Deprecated 2026-12. UIs should not offer to create a contact by email address
+   * and should not support mailto: links.
+   * This API is about to be removed.
    * <p>
-   * This will always create or look up an address-contact,
-   * i.e. a contact identified by an email address,
-   * with all messages sent to and from this contact being unencrypted.
-   * If the user just clicked on an email address,
-   * you should first check [`Self::lookup_contact_id_by_addr`]/`lookupContactIdByAddr.`,
-   * and only if there is no contact yet, call this function here.
+   * Add a single contact as a result of an explicit user action.
    * <p>
    * Returns contact id of the created or existing contact.
    */
@@ -1151,11 +1092,8 @@ public class Rpc {
   /**
    * Returns ids of known and unblocked contacts.
    * <p>
-   * By default, key-contacts are listed.
-   * <p>
    * * `list_flags` - A combination of flags:
    * - `DC_GCL_ADD_SELF` - Add SELF unless filtered by other parameters.
-   * - `DC_GCL_ADDRESS` - List address-contacts instead of key-contacts.
    * * `query` - A string to filter the list.
    */
   public java.util.List<Integer> getContactIds(Integer accountId, Integer listFlags, String query) throws RpcException {
@@ -1195,6 +1133,10 @@ public class Rpc {
   }
 
   /**
+   * Deprecated 2026-12. UIs should not offer to create a contact by email address
+   * and should not support mailto: links.
+   * This API is about to be removed.
+   * <p>
    * Looks up a known and unblocked contact with a given e-mail address.
    * To get a list of all known and unblocked contacts, use contacts_get_contacts().
    * <p>
@@ -1224,6 +1166,7 @@ public class Rpc {
    * Imports contacts from a vCard file located at the given path.
    * <p>
    * Returns the ids of created/modified contacts in the order they appear in the vCard.
+   * Contacts without a valid key are skipped.
    */
   public java.util.List<Integer> importVcard(Integer accountId, String path) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "import_vcard", mapper.valueToTree(accountId), mapper.valueToTree(path));
@@ -1233,6 +1176,7 @@ public class Rpc {
    * Imports contacts from a vCard.
    * <p>
    * Returns the ids of created/modified contacts in the order they appear in the vCard.
+   * Contacts without a valid key are skipped.
    */
   public java.util.List<Integer> importVcardContents(Integer accountId, String vcard) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "import_vcard_contents", mapper.valueToTree(accountId), mapper.valueToTree(vcard));
@@ -1304,27 +1248,9 @@ public class Rpc {
     return transport.callForResult(new TypeReference<String>(){}, "get_backup_qr", mapper.valueToTree(accountId));
   }
 
-  /**
-   * Returns the rendered QR code for the running [`CommandApi::provide_backup`].
-   * <p>
-   * This QR code can be used in [`CommandApi::get_backup`] on a second device to
-   * retrieve the backup and setup this second device.
-   * <p>
-   * This call will block until the QR code is ready,
-   * even if there is no concurrent call to [`CommandApi::provide_backup`],
-   * but will fail after 60 seconds to avoid deadlocks.
-   * <p>
-   * @deprecated as of 2026-03; use `create_qr_svg(get_backup_qr())` instead.
-   * <p>
-   * Returns the QR code rendered as an SVG image.
-   */
-  public String getBackupQrSvg(Integer accountId) throws RpcException {
-    return transport.callForResult(new TypeReference<String>(){}, "get_backup_qr_svg", mapper.valueToTree(accountId));
-  }
-
   /** Renders the given text as a QR code SVG image. */
-  public String createQrSvg(String text) throws RpcException {
-    return transport.callForResult(new TypeReference<String>(){}, "create_qr_svg", mapper.valueToTree(text));
+  public String createQrSvg(Integer accountId, String text) throws RpcException {
+    return transport.callForResult(new TypeReference<String>(){}, "create_qr_svg", mapper.valueToTree(accountId), mapper.valueToTree(text));
   }
 
   /**
@@ -1431,6 +1357,12 @@ public class Rpc {
     transport.call("stop_sending_locations");
   }
 
+  /**
+   * Sends a status update for a webxdc instance.
+   * <p>
+   * In a broadcast channel, an update sent by a subscriber goes to the channel owner only,
+   * and its `info`, `document` and `summary` are ignored.
+   */
   public void sendWebxdcStatusUpdate(Integer accountId, Integer instanceMsgId, String updateStr, String descr) throws RpcException {
     transport.call("send_webxdc_status_update", mapper.valueToTree(accountId), mapper.valueToTree(instanceMsgId), mapper.valueToTree(updateStr), mapper.valueToTree(descr));
   }
@@ -1636,7 +1568,8 @@ public class Rpc {
 
   /**
    * for desktop, get stickers from stickers folder,
-   * grouped by the collection/folder they are in.
+   * grouped by the collection/folder they are in,
+   * most recently added first.
    */
   public java.util.Map<String, java.util.List<String>> miscGetStickers(Integer accountId) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.Map<String, java.util.List<String>>>(){}, "misc_get_stickers", mapper.valueToTree(accountId));

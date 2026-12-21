@@ -270,7 +270,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Новий контакт</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Додати контакт вручну</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Контакти, додані вручну, можуть бути використані для надсилання повідомлень на звичайну електронну пошту, і для них не гарантується наскрізне шифрування.</string>
     <string name="menu_new_chat">Новий чат</string>
     <string name="menu_new_group">Нова група</string>
@@ -292,10 +294,11 @@
         <item quantity="many">%d переглядів</item>
         <item quantity="other">%d переглядів</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-Mail</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Новий E-Mail</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Тема</string>
     <string name="menu_send">Послати</string>
     <string name="menu_toggle_keyboard">Увімкнути емодзі-клавіатуру</string>
@@ -314,9 +317,10 @@
     <string name="menu_message_details">Інформація про повідомлення</string>
     <string name="menu_copy_to_clipboard">Копіювати в буфер обміну</string>
     <string name="share_invite_link">Поділитися посиланням на запрошення</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Будь-хто за цим посиланням може переглянути ваш профіль і почати з вами чат. Діліться ним лише з людьми, яким ви довіряєте.</string>
     <string name="invite_friends">Запросити друзів</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Зв\'яжіться зі мною в Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Скопіювати позначене</string>
     <string name="menu_copy_link_to_clipboard">Скопіювати посилання</string>
@@ -482,6 +486,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Контактні особи</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Введіть адресу електронної пошти вище</string>
 
     <!-- chatlist and chat view -->
@@ -534,7 +539,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Заблокувати запис</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Список адресатів</string>
 
     <!-- webxdc -->
@@ -574,6 +579,7 @@
     <string name="please_enter_chat_name">Будь-ласка введіть ім\'я.</string>
     <string name="group_add_members">Додати учасників</string>
     <string name="group_self_not_in_group">Лише учасник групи має змогу виконати цю дію.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Шифрування</string>
     <string name="profile_shared_chats">Спільні з вами чати</string>
     <!-- Separator between the list of actual members and past members -->
@@ -650,8 +656,9 @@
     <string name="instant_onboarding_title">Ваш профіль</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Погодитися та створити профіль</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Інший сервер</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Список серверів Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Створіть профіль, щоб приєднатися до групи \"%1$s\".</string>
@@ -696,6 +703,7 @@
     <string name="add_transport">Додати ретранслятор</string>
     <string name="remove_transport">Видалити ретранслятор</string>
     <string name="edit_transport">Редагувати ретранслятор</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Застосувати політику шифрування для всіх ретрансляторів</string>
     <!-- shown if a QR code was scanned that can be used as a relay -->
     <string name="confirm_add_transport">Додати цей ретранслятор?</string>
@@ -754,8 +762,6 @@
     <string name="pref_outgoing_worse">Гірша якість, менший розмір</string>
     <string name="pref_vibrate">Вібрація</string>
     <string name="pref_screen_security">Безпека екрану</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Запит на блокування скріншотів у списку останніх і всередині програми</string>
     <string name="pref_screen_security_please_restart_hint">Для застосування налаштувань безпеки екрану перезавантажте додаток.</string>
     <string name="pref_notifications">Сповіщення</string>
     <string name="pref_mention_notifications">Згадки</string>
@@ -956,11 +962,12 @@
     <string name="ephemeral_timer_weeks_by_you">Ви встановили таймер зникнення повідомлень на %1$s тижнів.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s встановив (-ла) таймер зникнення повідомлень на %1$s тижнів.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Повідомлення в цьому чаті використовують класичну електронну пошту і не мають наскрізного шифрування.</string>
     <string name="messages_are_e2ee">Повідомлення наскрізно зашифровані.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Відтепер повідомлення гарантовано будуть мати наскрізне шифрування. Торкніться, щоб дізнатися більше.</string>
     <string name="chat_protection_enabled_explanation">Всі повідомлення в цьому чаті наскрізь зашифровані.\n\nНаскрізне шифрування зберігає повідомлення конфіденційними між вами та вашими співрозмовинками. Навіть сервери, провайдери або ретранслятори не можуть їх прочитати.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s вимагає наскрізного шифрування, яке ще не налаштоване для цього чату. Натисніть, щоб дізнатися більше.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Щоб встановити наскрізне шифрування, Ви можете зустрітися з контактами особисто та відсканувати їх QR-код.</string>
     <string name="learn_more">Дізнатися більше</string>
 
@@ -1000,7 +1007,6 @@
     <string name="qrshow_join_contact_title">QR-код запрошення</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Відскануйте код, щоб спілкуватись з %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Відсутнє інтернет з\'єднання, не вдалося налаштувати QR-код.</string>
     <string name="set_name_and_avatar_explain">Встановіть ім’я, яке розпізнають ваші контакти. Ви також можете встановити зображення профілю.</string>
     <string name="please_enter_name">Будь ласка, введіть ім\'я.</string>
     <string name="qraccount_qr_code_cannot_be_used">Вісканований QR-код не може бути використаний для створення нового профілю.</string>

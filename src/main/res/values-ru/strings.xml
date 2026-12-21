@@ -82,7 +82,7 @@
     <string name="activate">Активировать</string>
     <string name="load_remote_content">Загрузка изображений из внешних источников</string>
     <!-- Possible answers to the question are: Never, Always, Once -->
-    <string name="load_remote_content_ask">Изображения, размещенные на внешних источниках, могут быть использованы для слежки за вами.\n\nЭта настройка также позволяет загружать шрифты и другой контент. Если она отключена, вы сможете видеть встроенные или кешированные изображения.\n\nРазрешить загрузку из внешних источников?</string>
+    <string name="load_remote_content_ask">Изображения, размещённые на внешних источниках, могут быть использованы для слежки за вами.\n\nЭта настройка также позволяет загружать шрифты и другой контент. Если она отключена, вы сможете видеть встроенные или кешированные изображения.\n\nРазрешить загрузку из внешних источников?</string>
     <string name="always">Всегда</string>
     <string name="once">Только сейчас</string>
     <string name="not_now">Не сейчас</string>
@@ -121,24 +121,24 @@
     <string name="last_seen_unknown">Последняя активность: Неизвестно</string>
 
     <!-- A contact was seen recently. The string is at places with few space, so stay as short as possible. -->
-    <string name="seen_recently">Был(а) недавно</string>
+    <string name="seen_recently">Был недавно</string>
     <!-- A contact was seen today. The string is at places with few space, so stay as short as possible. -->
-    <string name="seen_today">Был(а) сегодня</string>
+    <string name="seen_today">Был сегодня</string>
     <!-- A contact was seen yesterday. The string is at places with few space, so stay as short as possible. -->
-    <string name="seen_yesterday">Был(а) вчера</string>
+    <string name="seen_yesterday">Был вчера</string>
     <!-- A contact was seen within a week. The string is at places with few space, so stay as short as possible. -->
-    <string name="seen_within_week">Был(а) на этой неделе</string>
+    <string name="seen_within_week">Был на этой неделе</string>
     <!-- A contact was seen within a month. The string is at places with few space, so stay as short as possible. -->
-    <string name="seen_within_month">Был(а) в этом месяце</string>
+    <string name="seen_within_month">Был в этом месяце</string>
     <!-- A contact was seen a number of month ago. The string is at places with few space, so stay as short as possible. -->
     <plurals name="seen_n_months_ago">
         <item quantity="one">Был(а) %d мес. назад</item>
         <item quantity="few">Был(а) %d мес. назад</item>
         <item quantity="many">Был(а) %d мес. назад</item>
-        <item quantity="other">Был(а) %d мес. назад</item>
+        <item quantity="other">Был %d месяцев назад</item>
     </plurals>
     <!-- A contact was seen a long time ago, more than a year. The string is at places with few space, so stay as short as possible. -->
-    <string name="seen_long_ago">Был(а) очень давно</string>
+    <string name="seen_long_ago">Был очень давно</string>
     <!-- A contact was never seen (as added by others to a group or created by a vcard). The string is at places with few space, so stay as short as possible. -->
     <string name="never_seen">Нет активности</string>
 
@@ -147,7 +147,7 @@
         <item quantity="one">Был(а) %d год назад</item>
         <item quantity="few">Был(а) %d года назад</item>
         <item quantity="many">Был(а) %d лет назад</item>
-        <item quantity="other">Был(а) %d лет назад</item>
+        <item quantity="other">Был %d лет назад</item>
     </plurals>
 
     <!-- Call duration as shown in the call bubbles. There is some risk to mix with the sending time, so the word "Duration" may be helpful. Might also be "Duration: %d minutes", "%d-minute duration", "%d-minute length" or "%d-minute call" -->
@@ -222,7 +222,7 @@
         <item quantity="other">%d выбрано</item>
     </plurals>
     <string name="selected">Выбрано</string>
-    <string name="self">Я</string>
+    <string name="self">Вы</string>
     <string name="draft">Черновик</string>
     <string name="image">Изображение</string>
     <!-- Used in summaries as "Draft: Reply", similar as "Draft: Image". Use a noun here, not a verb (not: "to reply") -->
@@ -324,7 +324,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Новый контакт</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Добавить контакт вручную</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Контакты, добавленные вручную, можно использовать для отправки текстовых сообщений по обычной электронной почте, без гарантированного сквозного шифрования.</string>
     <string name="menu_new_chat">Новый чат</string>
     <string name="menu_new_group">Новая группа</string>
@@ -346,10 +348,11 @@
         <item quantity="many">%d просмотров</item>
         <item quantity="other">%d просмотров</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Электронная почта</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Новое письмо</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Тема</string>
     <string name="menu_send">Отправить</string>
     <string name="menu_toggle_keyboard">Эмодзи клавиатура</string>
@@ -368,9 +371,18 @@
     <string name="menu_message_details">Информация о сообщении</string>
     <string name="menu_copy_to_clipboard">Копировать в буфер обмена</string>
     <string name="share_invite_link">Поделиться ссылкой-приглашением</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">Кто угодно, у кого есть эта ссылка, сможет просмотреть ваш профиль и начать с вами беседу. Делитесь ею только с теми людьми, которым вы доверяете.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Поделиться только с людьми которых вы знаете</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Отправить через Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Отправить по эл.почте</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Поделиться через другие приложения</string>
     <string name="invite_friends">Пригласить друзей</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Свяжитесь со мной через Delta Chat:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Копировать выделенное</string>
     <string name="menu_copy_link_to_clipboard">Копировать ссылку</string>
@@ -435,7 +447,7 @@
     <!-- Verb "to pin", making something sticky, not a noun or abbreviation for "pin number". -->
     <string name="pin">Закрепить</string>
     <!-- Adj. of "pin", describing a state of being pinned. -->
-    <string name="pinned">Закреплено</string>
+    <string name="pinned">Закреплён</string>
     <string name="pin_for_everyone_ask">Закрепить сообщение для всех в чате?</string>
     <string name="pin_for_everyone">Закрепить для всех</string>
     <!-- Opposite of "Pin", removing the sticky-state from a chat or message. -->
@@ -445,7 +457,7 @@
     <string name="message_pinned_by_you">Вы закрепили сообщение</string>
     <string name="message_pinned_by_other">Сообщение закреплено %1$s</string>
     <string name="message_unpinned_by_you">Вы открепили сообщение</string>
-    <string name="message_unpinned_by_other">Сообщение откреплено %1$s</string>
+    <string name="message_unpinned_by_other">%1$s открепил сообщение</string>
     <string name="ConversationFragment_quoted_message_not_found">Исходное сообщение не найдено</string>
     <string name="reply_privately">Ответить лично</string>
     <string name="source_code">Исходный код</string>
@@ -506,7 +518,7 @@
     <string name="call_requires_camera_permission">Для видеозвонков требуется разрешение на использование камеры</string>
     <string name="call_requires_mic_permission">Для совершения звонков требуется разрешение на использование микрофона</string>
     <string name="call_grant_mic_permission">Нажмите, чтобы предоставить доступ к микрофону</string>
-    <string name="call_requires_connection">Не удалось начать вызов. Убедитесь, что ваше устройство подключено к интернету, и повторите попытку.</string>
+    <string name="call_requires_connection">Не удалось начать вызов. Убедитесь, что ваше устройство подключено к интернету и повторите попытку.</string>
     <!-- Used e.g. in a notifications to describe an ongoing call. "Call" is a noun here, in the meaning of "This is the call with ..." where the placeholder is replaced by the name of the contact. -->
     <string name="call_with">Звонок от %1$s</string>
     <!-- Use e.g. in a notifications during ringing. Placeholder is relaced by the name of the contact being called. -->
@@ -552,6 +564,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Контакты</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Введите адрес электронной почты выше</string>
 
     <!-- chatlist and chat view -->
@@ -610,7 +623,26 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Заблокировать запись</string>
 
-    <!-- mailing lists -->
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Все участники могут добавить и удалить других.</string>
+    <string name="chat_card_channel_explain">Добавить участников отправив им приглашение.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Нет общих чатов</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Вы оба участники %1$s</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Вы оба являетесь участниками чатов %1$s и %2$d </item>
+        <item quantity="few">Вы оба являетесь участниками чатов %1$s и %2$d </item>
+        <item quantity="many">Вы оба являетесь участниками чатов %1$s и %2$d </item>
+        <item quantity="other">Вы оба являетесь участниками чатов %1$s и %2$d других чатов</item>
+    </plurals>
+    <string name="chat_card_set_description">Добавить описание</string>
+    <string name="invite_via_link_or_qr_code">Пригласить по ссылке или QR коду</string>
+
+    <!-- deprecated -->
     <string name="mailing_list">Список рассылки</string>
 
     <!-- webxdc -->
@@ -650,6 +682,7 @@
     <string name="please_enter_chat_name">Пожалуйста, введите имя.</string>
     <string name="group_add_members">Добавить участников</string>
     <string name="group_self_not_in_group">Вы должны быть участником группы, чтобы выполнить это действие.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Шифрование</string>
     <string name="profile_shared_chats">Общие чаты</string>
     <!-- Separator between the list of actual members and past members -->
@@ -726,8 +759,9 @@
     <string name="instant_onboarding_title">Ваш профиль</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Принять и создать профиль</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Использовать другой сервер</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Список серверов Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Создайте профиль, чтобы присоединиться к \"%1$s\".</string>
@@ -778,6 +812,7 @@
     <string name="add_transport">Добавить релей</string>
     <string name="remove_transport">Удалить релей</string>
     <string name="edit_transport">Редактировать релей</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Принудительное шифрование для всех релеев</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Релеи обеспечивают передачу сообщений. Наличие нескольких релеев повышает отказоустойчивость соединения.</string>
@@ -819,10 +854,10 @@
     <string name="ask_send_files_to_chat">Отправить %1$d файла(ов) в \"%2$s\"?</string>
     <string name="ask_send_files_to_selected_chats">Отправить %1$d файл(ов) в %2$d чата(ов)?</string>
     <!-- Used in notifications when videos are being prepared before they are recoded -->
-    <string name="video_preparing">Подготовка медиа...</string>
+    <string name="video_preparing">Подготовка медиафайлов…</string>
     <!-- Used in notifications when videos are being recoded for smaller sizes before sending -->
-    <string name="video_compressing">Сжатие видео...</string>
-    <string name="video_recode_busy">Другое видео все еще обрабатывается, пожалуйста подождите.</string>
+    <string name="video_compressing">Сжатие видео…</string>
+    <string name="video_recode_busy">Другое видео ещё обрабатывается, пожалуйста, подождите.</string>
     <string name="share_text_multiple_chats">Отправить текст в %1$d чата(ов)?\n\n\"%2$s\"</string>
     <string name="share_abort">Общий доступ прерван из-за отсутствия необходимых разрешений.</string>
 
@@ -845,8 +880,7 @@
     <string name="pref_outgoing_worse">Низкое качество, экономия данных</string>
     <string name="pref_vibrate">Вибрация</string>
     <string name="pref_screen_security">Безопасность экрана</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Запрос на блокировку скриншотов в списке недавних и внутри приложения</string>
+    <string name="pref_screen_security_explain">Блокировать снимки экрана и предотвратить доступ вашего ИИ от сканирования ваших сообщений</string>
     <string name="pref_screen_security_please_restart_hint">Перезапустите приложение для применения настроек безопасности экрана.</string>
     <string name="pref_notifications">Уведомления</string>
     <string name="pref_mention_notifications">Упоминания</string>
@@ -888,9 +922,9 @@
     <string name="pref_backup">Резервное копирование</string>
     <string name="pref_backup_explain">Резервное копирование чатов на внешний носитель</string>
     <string name="pref_backup_export_explain">Резервная копия поможет вам восстановить данные на этом или на другом устройстве.\n\nРезервная копия содержит все сообщения, контакты и чаты, а также параметры сквозного шифрования Autocrypt. Храните файл резервной копии в безопасном месте или удалите его при первой возможности.</string>
-    <string name="pref_backup_export_this">Экспортировать профиль</string>
+    <string name="pref_backup_export_this">Экспортировать этот профиль</string>
     <!-- the placeholder will be replaced by the number of profiles to export; the number is always larger than 1 -->
-    <string name="pref_backup_export_all">Экспорт всех %1$d профилей</string>
+    <string name="pref_backup_export_all">Экспортировать все профили (%1$d)</string>
     <!-- deprecated, use pref_backup_export_this instead -->
     <string name="pref_backup_export_start_button">Начать резервное копирование</string>
     <string name="pref_backup_written_to_x">Резервная копия успешно записана в \"%1$s\".</string>
@@ -1053,14 +1087,16 @@
     <string name="ephemeral_timer_weeks_by_you">Вы включили автоудаление сообщений через %1$s недель.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s включает автоудаление сообщений через %1$s недель.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Сообщения в этом чате используют обычную электронную почту и не зашифрованы сквозным шифрованием.</string>
     <string name="messages_are_e2ee">Сообщения защищены сквозным шифрованием.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Сообщения защищены сквозным шифрованием. Нажмите, чтобы узнать больше.</string>
     <string name="chat_protection_enabled_explanation">Все сообщения в этом чате зашифрованы сквозным шифрованием.\n\nСквозное шифрование обеспечивает конфиденциальность переписки между вами и вашими собеседниками. Ни серверы, ни провайдеры, ни релеи не смогут прочитать сообщения.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s требуется сквозное шифрование, которое ещё не настроено для данного чата. Нажмите, чтобы узнать больше.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Чтобы установить сквозное шифрование, вы можете встретиться с контактами лично и отсканировать их QR-код, чтобы подтвердить их личность.</string>
     <string name="learn_more">Узнать больше</string>
 
+    <string name="devicemsg_no_more_unencrypted">В целях повышения безопасности, Delta Chat больше не поддерживает отправку и получение незашифрованных сообщений.\n\nIf Если раньше вы использовали незашифрованные чаты, они не потеряны и остаются доступными для чтения. Чтобы и дальше отправлять и получать незашифрованные сообщения, используйте обычное почтовое приложение.</string>
     <string name="devicemsg_self_deleted">Вы удалили чат \"Сохраненные сообщения\".\n\nℹ️ Чтобы снова использовать функцию \"Сохраненные сообщения\", создайте новый чат с собой.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ Вероятно, дата или время на вашем устройстве установлены неверно (%1$s).\n\nНастройте часы ⏰🔧 чтобы ваши сообщения доставлялись правильно.</string>
@@ -1097,7 +1133,8 @@
     <string name="qrshow_join_contact_title">QR-код приглашения</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Отсканируйте, чтобы начать чат с %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">Нет соединения с интернетом, невозможно выполнить настройку QR-кода.</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">Не можете сканировать код?</string>
     <string name="set_name_and_avatar_explain">Укажите имя, которое будут видеть ваши контакты. Вы также можете установить изображение профиля.</string>
     <string name="please_enter_name">Введите имя.</string>
     <string name="qraccount_qr_code_cannot_be_used">Отсканированный QR-код не может быть использован для создания нового профиля.</string>
@@ -1122,7 +1159,7 @@
     <!-- notifications -->
     <string name="notify_reply_button">Ответить</string>
     <string name="notify_new_message">Новое сообщение</string>
-    <string name="notify_background_connection_enabled">Соединение в фоновом режиме включено</string>
+    <string name="notify_background_connection_enabled">Фоновое соединение активно</string>
     <string name="notify_priority_high">Высокий</string>
     <string name="notify_priority_max">Максимальный</string>
     <string name="notify_name_and_message">Имя и сообщение</string>
@@ -1182,6 +1219,8 @@
     <string name="global_menu_help_about_desktop">О Delta Chat</string>
     <string name="global_menu_file_open_desktop">Открыть Delta Chat</string>
     <string name="global_menu_minimize_to_tray">Свернуть</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Свернуть</string>
     <string name="no_account_selected">Выберите или создайте новый профиль</string>
     <string name="no_chat_selected_suggestion_desktop">Выберите или создайте новый чат</string>
     <string name="write_message_desktop">Напишите сообщение</string>
@@ -1198,6 +1237,8 @@
     <string name="export_backup_desktop">Экспорт резервной копии</string>
     <string name="message_detail_sent_desktop">Отправлено</string>
     <string name="message_detail_received_desktop">Получено</string>
+    <!-- Title for the time, a mini-app has received its last update -->
+    <string name="last_updated">Последнее обновление</string>
     <string name="menu.view.developer.open.log.folder">Открыть папку журналов</string>
     <string name="menu.view.developer.open.current.log.file">Открыть текущий файл журнала</string>
     <string name="explain_desktop_minimized_disabled_tray_pref" tools:ignore="TypographyDashes">Значок в системном трее нельзя отключить, поскольку Delta Chat был запущен с параметром --minimized.</string>

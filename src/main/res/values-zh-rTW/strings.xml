@@ -231,7 +231,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">新增聯絡人</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">手動新增聯絡人</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">手動添加的聯絡人可用於向傳統電子郵件發送文本，並且不能保證端到端加密。</string>
     <string name="menu_new_chat">新增聊天</string>
     <string name="menu_new_group">新增群組</string>
@@ -250,10 +252,11 @@
     <plurals name="n_views">
         <item quantity="other">%d次觀看</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">郵件</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">新郵件</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">主題</string>
     <string name="menu_send">送出</string>
     <string name="menu_toggle_keyboard">切換表情符號鍵盤</string>
@@ -272,9 +275,10 @@
     <string name="menu_message_details">訊息詳細內容</string>
     <string name="menu_copy_to_clipboard">複製至剪貼簿</string>
     <string name="share_invite_link">分享邀請連結</string>
+    <!-- deprecated -->
     <string name="share_invite_link_explain">任何擁有此連結的人都可以查看您的個人資料並與您開始聊天。僅與您信任的人分享。</string>
     <string name="invite_friends">邀請朋友</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">在 Delta Chat 上與我聯繫：\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">複製選取範圍</string>
     <string name="menu_copy_link_to_clipboard">複製連結</string>
@@ -411,6 +415,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">聯絡人清單</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">在上面輸入電子郵件位址</string>
 
     <!-- chatlist and chat view -->
@@ -454,7 +459,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">鎖定錄製</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">郵寄列表</string>
 
     <!-- webxdc -->
@@ -491,6 +496,7 @@
     <string name="group_create_button">建立群組</string>
     <string name="group_add_members">新增成員</string>
     <string name="group_self_not_in_group">你必須先加入群組，才能執行本功能。</string>
+    <!-- deprecated -->
     <string name="profile_encryption">加密</string>
     <string name="profile_shared_chats">共享的對話</string>
     <!-- Separator between the list of actual members and past members -->
@@ -567,8 +573,9 @@
     <string name="instant_onboarding_title">你的個人檔案</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">同意並創建賬戶</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">使用其他伺服器</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">列出 Chatmail 伺服器</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">創建個人資料以加入群組 “%1$s ”</string>
@@ -669,8 +676,6 @@
     <string name="pref_outgoing_worse">低品質</string>
     <string name="pref_vibrate">振動</string>
     <string name="pref_screen_security">螢幕安全性</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">要求系統在本通訊軟體中及應用程式列表中禁止擷圖</string>
     <string name="pref_screen_security_please_restart_hint">請重新啟動本 app 以啟用螢幕安全設定。</string>
     <string name="pref_notifications">通知設定</string>
     <string name="pref_mention_notifications">提到</string>
@@ -866,10 +871,11 @@
     <string name="ephemeral_timer_weeks_by_you">您將自動刪除訊息計時器設置為%1$s週。</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s將自動刪除訊息計時器設置為%1$s週。</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">此聊天中的訊息使用傳統電子郵件，並未進行端對端加密。</string>
     <string name="chat_protection_enabled_tap_to_learn_more">從現在開始，保證消息進行端到端加密。輕觸以瞭解更多資訊。</string>
     <string name="chat_protection_enabled_explanation">現在可以保證此聊天中的所有消息都是端到端加密的。\n\n端到端加密使您和您的聊天夥伴之間的消息保持私密。甚至您的電子郵件供應商也無法讀取它們。</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s需要端到端加密，但尚未為此聊天設置。輕觸以瞭解更多資訊。</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">要建立端到端加密，您可以當面掃描聯絡人的QR碼。</string>
     <string name="learn_more">瞭解更多</string>
 
@@ -909,7 +915,6 @@
     <string name="qrshow_join_contact_title">QR 圖碼邀請碼</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">掃描 QRCode 以新增 %1$s</string>
-    <string name="qrshow_join_contact_no_connection_toast">沒有互聯網連接，無法執行QR碼設置。</string>
     <string name="set_name_and_avatar_explain">設置聯絡人可以識別的名稱。您還可以設置大頭貼。</string>
     <string name="please_enter_name">請輸入名稱。</string>
     <string name="qraccount_qr_code_cannot_be_used">掃描的 QR 碼不能用於建立新賬戶。</string>

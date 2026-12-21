@@ -163,6 +163,7 @@
     <string name="group_name">Naziv grupe</string>
     <string name="group_avatar">Grupni avatar</string>
     <string name="group_add_members">Dodaj članove</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Šifriranje</string>
     <!-- deprecated, use string "contact" -->
     <string name="tab_contact">Kontakt</string>
@@ -185,8 +186,6 @@
     <string name="pref_enter_sends_explain">Pritisak na Enter će poslati tekst poruku</string>
     <string name="pref_vibrate">Vibracija</string>
     <string name="pref_screen_security">Sigurnost ekrana</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Onemogući snimanje ekrana na popisu nedavnih i unutar aplikacije</string>
     <string name="pref_notifications">Obavijesti</string>
     <string name="pref_notifications_show">Prikaži</string>
     <string name="pref_notifications_priority">Prioritet</string>

@@ -51,7 +51,7 @@
     <item
         android:id="@+id/menu_all_media"
         android:title="@string/apps_and_media"
-        android:icon="@drawable/ic_apps_24"
+        android:icon="@drawable/ic_media_gallery_24"
         app:showAsAction="always" />
 
     <item

@@ -280,7 +280,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Uusi yhteystieto</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Lisää yhteystieto manuaalisesti</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Manuaalisesti lisättyjä yhteystietoja voidaan käyttää tavanomaisiin sähköposteihin ja niiden päästä-päähän salausta ei ole taattu.</string>
     <string name="menu_new_chat">Uusi keskustelu</string>
     <string name="menu_new_group">Uusi ryhmä</string>
@@ -300,10 +302,11 @@
         <item quantity="one">Nähty %d kerran</item>
         <item quantity="other">Nähty %d kertaa</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Sähköposti</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Uusi sähköposti</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Aihe</string>
     <string name="menu_send">Lähetä</string>
     <string name="menu_toggle_keyboard">Näytä emoji-näppäimistö</string>
@@ -323,7 +326,7 @@
     <string name="menu_copy_to_clipboard">Kopioi leikepöydälle</string>
     <string name="share_invite_link">Jaa kutsulinkki</string>
     <string name="invite_friends">Kutsu kavereita</string>
-    <!-- %1$s is replaced by the user's invitation link ("https://i.delta.chat/...") -->
+    <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Ota yhteys Delta Chatin kautta:\n%1$s</string>
     <string name="menu_copy_selection_to_clipboard">Kopioi valinta</string>
     <string name="menu_copy_link_to_clipboard">Kopioi linkki</string>
@@ -478,6 +481,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Yhteystiedot</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Kirjoita sähköpostiosoite ylle</string>
 
     <!-- chatlist and chat view -->
@@ -526,7 +530,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Lukitse äänitys</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Sähköpostilista</string>
 
     <!-- webxdc -->
@@ -564,6 +568,7 @@
     <string name="please_enter_chat_name">Syötä nimi.</string>
     <string name="group_add_members">Lisää jäseniä</string>
     <string name="group_self_not_in_group">Sinun täytyy olla ryhmän jäsen suorittaaksesi tämän toiminnon.</string>
+    <!-- deprecated -->
     <string name="profile_encryption">Salaus</string>
     <string name="profile_shared_chats">Jaetut keskustelut</string>
     <!-- Separator between the list of actual members and past members -->
@@ -639,8 +644,9 @@
     <string name="instant_onboarding_title">Profiilisi</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Hyväksy &amp; luo profiili</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Käytä toista palvelinta</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Listaa chatmail -palvelimet</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Liity ryhmään \"%1$s\" luomalla profiili.</string>
@@ -689,6 +695,7 @@
     <string name="add_transport">Lisää rele</string>
     <string name="remove_transport">Poista rele</string>
     <string name="edit_transport">Muokkaa relettä</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Pakota salaus kaikkiin releisiin</string>
     <!-- shown if a QR code was scanned that can be used as a relay -->
     <string name="confirm_add_transport">Lisätäänkö tämä rele?</string>
@@ -744,8 +751,6 @@
     <string name="pref_outgoing_worse">Huonompi laatu, pienempi koko</string>
     <string name="pref_vibrate">Värinä</string>
     <string name="pref_screen_security">Näytön turvallisuus</string>
-    <!-- Translators: Must indicate that there is no guarantee as the system may not honor our request. -->
-    <string name="pref_screen_security_explain">Pyydä järjestelmää estämään näyttökuvien ottaminen sovelluksessa ja äskettäiset -näkymässä</string>
     <string name="pref_screen_security_please_restart_hint">Näyttölukon käyttöönotto vaatii sovelluksen uudelleenkäynnistyksen.</string>
     <string name="pref_notifications">Ilmoitukset</string>
     <string name="pref_mention_notifications">Maininnat</string>
@@ -945,7 +950,7 @@
     <string name="messages_are_e2ee">Viestit ovat päästä päähän -salattuja.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Tästä eteenpäin viestit on taatusti päästä-päähän salattuja. Lisätietoja napauttamalla.</string>
     <string name="chat_protection_enabled_explanation">Kaikki viestit tässä keskustelussa ovat taatusti päästä-päähän salattuja.\n\nPäästä-päähän -salaus pitää viestisi sinun ja keskustelukumppanisi välillä. Edes sähköpostipalveluntarjoaja ei pysty niitä lukemaan.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s vaatii päästä-päähän -salausta joka ei enää ole käytössä tässä keskustelussa. Lue lisää napauttamalla.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Päästä-päähän salauksen saat käyttöön tapaamalla yhteystietosi ja skannaamalla hänen QR -koodinsa.</string>
     <string name="learn_more">Lue lisää</string>
 
@@ -984,7 +989,6 @@
     <string name="qrshow_join_contact_title">QR-kutsukoodi</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Skannaa aloittaaksesi keskustelun käyttäjän %1$s kanssa</string>
-    <string name="qrshow_join_contact_no_connection_toast">Ei internetyhteyttä, QR-koodin luominen ei onnistu.</string>
     <string name="set_name_and_avatar_explain">Aseta nimi jonka yhteystietosi tunnistavat. Voit myös asettaa profiilikuvan.</string>
     <string name="please_enter_name">Syötä nimi.</string>
     <string name="qraccount_qr_code_cannot_be_used">Uutta tiliä ei voida luoda skannatulla QR-koodilla.</string>
