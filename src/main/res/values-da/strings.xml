@@ -254,6 +254,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontakter</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Indtast e-mailadresse ovenover</string>
 
     <!-- chatlist and chat view -->

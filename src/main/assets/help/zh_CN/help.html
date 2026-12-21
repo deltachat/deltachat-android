@@ -88,20 +88,14 @@
   </li>
   <li><a href="#e2ee">加密和安全</a>
     <ul>
-      <li><a href="#端到端加密使用了哪些标准-">端到端加密使用了哪些标准 ？</a>
-        <ul>
-          <li><a href="#我如何知道信息是否经过端到端加密whene2e">我如何知道信息是否经过端到端加密？{#whene2e}</a></li>
-        </ul>
-      </li>
-      <li><a href="#没有端到端加密-我还能接收或发送信息吗">没有端到端加密 ，我还能接收或发送信息吗？</a></li>
+      <li><a href="#端到端加密使用了哪些标准-">端到端加密使用了哪些标准 ？</a></li>
+      <li><a href="#whene2e">Are messages end-to-end encrypted?</a></li>
       <li><a href="#附件图片文件音频等是否已端到端加密">附件（图片、文件、音频等）是否已端到端加密？</a></li>
       <li><a href="#openpgp-secure">OpenPGP 安全吗？</a>
         <ul>
           <li><a href="#您是否考虑过使用-openpgp-的替代版端到端加密-openpgp-alternatives">您是否考虑过使用 OpenPGP 的替代版端到端加密 ？{#openpgp-alternatives}</a></li>
         </ul>
       </li>
-      <li><a href="#delta-chat-是否容易受到-efail-攻击">Delta Chat 是否容易受到 EFAIL 攻击？</a></li>
-      <li><a href="#带有邮件图标的邮件是否会在互联网上公开显示tls">带有邮件图标的邮件是否会在互联网上公开显示？{#tls}</a></li>
       <li><a href="#message-metadata">Delta Chat 如何保护消息中的元数据？</a></li>
       <li><a href="#device-seizure">当设备被查封时，如何保护元数据和联系人？</a>
         <ul>
@@ -454,7 +448,7 @@ For more info, please refer to the respective page from your <a href="https://ch
 
 <ul>
   <li>
-    <p>从右上角的菜单中选择<strong>新建聊天</strong>，然后选择<strong>新建群组</strong>或在 Android/iOS 上点击相应的按钮。</p>
+    <p>Select <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>New chat</strong> and then <strong>New group</strong>.</p>
   </li>
   <li>
     <p>在随后的屏幕上，选择<strong>群组成员</strong>并起一个<strong>群组名称</strong>。您也可以选择一个<strong>群组头像</strong>。</p>
@@ -557,7 +551,7 @@ you can also create a <a href="#multiple-accounts">dedicated profile</a> for joi
 
 <ul>
   <li>
-    <p>Tap <strong>New Chat</strong> and choose <strong>New Channel</strong>.</p>
+    <p>Tap <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>New Chat</strong> and choose <strong>New Channel</strong>.</p>
   </li>
   <li>
     <p>Enter a <strong>name</strong>, optionally set an <strong>image</strong> and <strong>description</strong>, and hit the <strong>Create</strong> button.</p>
@@ -961,8 +955,8 @@ you can configure relays at <strong>Settings → Advanced → Relays</strong>:</
 
 <ul>
   <li>
-    <p>You can <strong>remove</strong> a relay from the relay list (by long-tapping on it)
-and choosing the remove action. Before you remove your last relay,
+    <p>To <strong>remove</strong> a relay, long-tap or right click it
+and choose the remove action. Before you remove your last relay,
 you will need to add another relay first.</p>
   </li>
   <li>
@@ -1004,13 +998,12 @@ while chatmail clients use email servers for ephemeral instant message forwardin
 除非你准备好处理收件箱中的加密邮件、
 双重通知、误删邮件或类似的烦恼。</p>
 
-<p>您可以在 ** 新配置文件 → 使用其他服务器 → 使用经典邮件作为中继** 配置用于聊天的电子邮件地址。
-请注意，经典电子邮件提供商一般不支持 <a href="#instant-delivery">推送通知</a>
-并有其他限制，请参阅<a href="https://providers.delta.chat">提供商概述</a>。
-Chatmail 使用默认的 INBOX 进行中继；请确保提供商的设置也是如此。 
-使用传统电子邮件地址的聊天配置文件允许收发未加密信息。
-这些信息及其在聊天中出现的信息都会用电子邮件图标标记
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
+<p>You can configure a email address for chatting at <strong>New Profile → Use Other Server → Use Classic Mail as Relay</strong>.
+Note that classic email providers will generally not support <a href="#instant-delivery">Push Notifications</a>
+and have other limitations.
+Chatmail uses the default INBOX for relay; ensure the provider setup does too.</p>
+
+<p>Also note that Delta Chat does not support sending or receiving unencrypted emails.</p>
 
 <h4 id="我想管理自己的服务器delta-chat-您有什么建议">我想管理自己的服务器Delta Chat 。您有什么建议？</h4>
 
@@ -1086,21 +1079,12 @@ Chatmail 使用默认的 INBOX 进行中继；请确保提供商的设置也是�
 
 <p>Delta Chat 不会查询、发布或与任何 OpenPGP 密钥服务器交互。</p>
 
-<h4 id="我如何知道信息是否经过端到端加密whene2e">我如何知道信息是否经过端到端加密？{#whene2e}</h4>
+<h3 id="whene2e">Are messages end-to-end encrypted?</h3>
 
-<p>Delta Chat 中的所有消息 <strong>默认都采用端到端加密</strong>。
-自 Delta Chat 版本 2 发布系列（2025 年 7 月）起， 
-端到端加密消息上不再有锁或类似的标记。</p>
+<p>All messages in Delta Chat are <strong>end-to-end encrypted</strong>.</p>
 
-<h3 id="没有端到端加密-我还能接收或发送信息吗">没有端到端加密 ，我还能接收或发送信息吗？</h3>
-
-<p>如果您使用默认的 <a href="https://chatmail.at/relays">chatmail 中继</a>，
-则不可能在没有端到端加密的情况下接收或发送消息。</p>
-
-<p>如果您使用的是 <a href="#classic-email">classic 电子邮件服务器</a>、
-您可以发送和接收带有或不带端到端加密 的邮件。
-没有端到端加密 的邮件会用电子邮件图标标出
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
+<p>Delta Chat does not send or download unencrypted messages.
+See the <a href="https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding#delta-chat-will-soon-stop-supporting-unencrypted-email">november 2026 announcement of dropping support for unencrypted email</a>.</p>
 
 <h3 id="附件图片文件音频等是否已端到端加密">附件（图片、文件、音频等）是否已端到端加密？</h3>
 
@@ -1139,43 +1123,14 @@ Delta Chat 实际使用的是 Rust 语言编写的 OpenPGP 实现库 <a href="ht
 因此，这不是一个轻而易举的决定。 
 而且必须为用户带来切实的改进。</p>
 
-<p>Delta Chat 采用整体“可用安全性”方法，
-并与广泛的活动家团体以及
-<a href="https://teamusec.de">TeamUSEC</a> 等知名研究人员合作
-，以改进针对安全威胁的实际用户结果。
-用于建立端到端加密的线路协议和标准
-只是“用户结果”的一部分，
-另请参阅我们对 <a href="#device-seizure">设备查封</a>
-和 <a href="#message-metadata">消息元数据</a> 问题的回答。</p>
-
-<h3 id="delta-chat-是否容易受到-efail-攻击">Delta Chat 是否容易受到 EFAIL 攻击？</h3>
-
-<p>不，<a href="https://delta.chat/en/2018-05-15-delta-chat-not-vulnerable-to-efail">Delta Chat 从未受到任何 EFAIL 攻击</a>
-因为所使用的 OpenPGP 实现了 <a href="https://github.com/rpgp/rpgp">rPGP</a>
-在加密消息时“修改检测代码”
-并且如果“修改检测代码”不正确则返回 <a href="https://docs.rs/pgp/latest/pgp/errors/enum.Error.html#variant.MdcError">错误</a>。</p>
-
-<p>Delta Chat 也从未容易受到“直接泄露”EFAIL 攻击，
-因为它只解密 <code class="language-plaintext highlighter-rouge">multipart/encrypted</code> 消息，
-这些消息正好包含一个加密和签名的部分，
-如 Autocrypt Level 1 规范所定义。</p>
-
-<h3 id="带有邮件图标的邮件是否会在互联网上公开显示tls">带有邮件图标的邮件是否会在互联网上公开显示？{#tls}</h3>
-
-<p>如果您发送或接收电子邮件时没有端到端加密 （使用传统电子邮件服务器）、
-它们仍然受到手机或有线电视公司的保护，他们无法阅读或修改您的电子邮件。
-但您和收件人的电子邮件提供商
-可以阅读、分析或修改您的邮件，包括任何附件。</p>
-
-<p>Delta Chat 默认使用严格的
-<a href="https://en.wikipedia.org/wiki/Transport_Layer_Security">TLS 加密</a>，
-这可以保护你的设备和电子邮件提供商之间的连接安全。
-Delta Chat 的所有 TLS 处理都经过了独立的 <a href="#security-audits">安全审计</a>。
-此外，你的和接收者的电子邮件提供商之间的连接
-通常也会进行传输加密。
-如果所涉及的电子邮件服务器支持 <a href="https://datatracker.ietf.org/doc/html/rfc8461">MTA-STS</a>，
-则将在电子邮件提供商之间强制执行传输加密，
-在这种情况下，即使消息未进行端到端加密，Delta Chat 通信也永远不会以明文形式暴露给互联网。</p>
+<p>Delta Chat takes a holistic “usable security” approach 
+and works with a wide range of activist groupings as well as 
+renowned researchers such as <a href="https://teamusec.de">TeamUSEC</a> 
+to improve actual user outcomes against security threats. 
+The wire protocol and standard for establishing end-to-end encryption is
+only one part of “user outcomes”,
+see also our answers to <a href="#device-seizure">device-seizure</a>
+and <a href="#message-metadata">message-metadata</a> questions.</p>
 
 <h3 id="message-metadata">Delta Chat 如何保护消息中的元数据？</h3>
 

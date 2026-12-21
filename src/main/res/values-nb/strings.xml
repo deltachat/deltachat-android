@@ -248,7 +248,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Ny kontakt</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Legg til kontakt manuelt</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Manuelle kontakter kan brukes til å sende tekst til klassisk e-post og er ikke garantert ende-til-ende-kryptert</string>
     <string name="menu_new_chat">Ny chat</string>
     <string name="menu_new_group">Ny gruppe</string>
@@ -268,10 +270,11 @@
         <item quantity="one">%d utsikt</item>
         <item quantity="other">%d visninger</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-post</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Ny e-post</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Emne</string>
     <string name="menu_send">Send</string>
     <string name="menu_toggle_keyboard">Slå på/av emoji-tastatur</string>
@@ -442,6 +445,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontakter</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Skriv e-postadresse over</string>
 
     <!-- chatlist and chat view -->
@@ -488,7 +492,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Lås opptak</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">E-postliste</string>
 
     <!-- this is a warning that is shown when one tries to send something to a chat that is not yet accepted. -->

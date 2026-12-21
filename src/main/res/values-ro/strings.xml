@@ -303,6 +303,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Contacte</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Introduceți adresa de e-mail de mai sus</string>
 
     <!-- chatlist and chat view -->
@@ -350,7 +351,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Blocarea înregistrării</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Lista de corespondență</string>
 
     <!-- webxdc -->

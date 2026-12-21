@@ -83,13 +83,10 @@
   <li><a href="#e2ee">Шифрование и безопасность</a>
     <ul>
       <li><a href="#какие-стандарты-используются-для-сквозного-шифрования">Какие стандарты используются для сквозного шифрования?</a></li>
-      <li><a href="#whene2e">Как узнать, зашифрованы ли сообщения с помощью сквозного шифрования?</a></li>
-      <li><a href="#могу-ли-я-получать-или-отправлять-сообщения-без-сквозного-шифрования">Могу ли я получать или отправлять сообщения без сквозного шифрования?</a></li>
+      <li><a href="#whene2e">Are messages end-to-end encrypted?</a></li>
       <li><a href="#зашифрованы-ли-вложения-изображения-файлы-аудио-и-т-д-сквозным-шифрованием">Зашифрованы ли вложения (изображения, файлы, аудио и т. д.) сквозным шифрованием?</a></li>
       <li><a href="#openpgp-secure">OpenPGP безопасен?</a></li>
       <li><a href="#openpgp-alternatives">Рассматривали ли вы альтернативы OpenPGP для сквозного шифрования?</a></li>
-      <li><a href="#подвержен-ли-delta-chat-уязвимости-efail">Подвержен ли Delta Chat уязвимости EFAIL?</a></li>
-      <li><a href="#tls">Видны ли в Интернете сообщения, отмеченные значком почты?</a></li>
       <li><a href="#message-metadata">Как Delta Chat защищает метаданные в сообщениях?</a></li>
       <li><a href="#device-seizure">Как защитить метаданные и контакты при изъятии устройства?</a></li>
       <li><a href="#кто-видит-мой-ip-адрес">Кто видит мой IP-адрес?</a></li>
@@ -450,7 +447,7 @@
 
 <ul>
   <li>
-    <p>Выберите <strong>Новый чат</strong>, а затем <strong>Новая группа</strong> из меню в правом верхнем углу или нажмите соответствующую кнопку на Android/iOS.</p>
+    <p>Select <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>New chat</strong> and then <strong>New group</strong>.</p>
   </li>
   <li>
     <p>На следующем экране выберите <strong>участников группы</strong> и придумайте <strong>название группы</strong>. Вы также можете выбрать <strong>аватар группы</strong>.</p>
@@ -558,7 +555,7 @@
 
 <ul>
   <li>
-    <p>Нажмите <strong>Новый чат</strong> и выберите <strong>Новый канал</strong>.</p>
+    <p>Tap <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>New Chat</strong> and choose <strong>New Channel</strong>.</p>
   </li>
   <li>
     <p>Введите <strong>название</strong>, по желанию добавьте <strong>изображение</strong> и <strong>описание</strong>, а затем нажмите кнопку <strong>Создать</strong>.</p>
@@ -975,9 +972,9 @@ Push-уведомления автоматически активируются 
 
 <ul>
   <li>
-    <p>Релей можно <strong>удалить</strong> из списка (длительным нажатием на него),
-выбрав соответствующее действие. Прежде чем удалить последний релей,
-необходимо сначала добавить другой.</p>
+    <p>To <strong>remove</strong> a relay, long-tap or right click it
+and choose the remove action. Before you remove your last relay,
+you will need to add another relay first.</p>
   </li>
   <li>
     <p>Вы можете <strong>добавить</strong> релей, отсканировав его QR-код или вставив ссылку-приглашение;
@@ -1018,13 +1015,12 @@ Push-уведомления автоматически активируются 
 если вы не готовы к зашифрованным сообщениям во входящих,
 двойным уведомлениям, случайному удалению писем или подобным неудобствам.</p>
 
-<p>Вы можете настроить адрес электронной почты для чата в разделе <strong>Новый профиль → Использовать другой сервер → Использовать электронную почту как релей</strong>.
-Обратите внимание, что провайдеры классической почты обычно не поддерживают <a href="#instant-delivery">Push-уведомления</a>
-и имеют другие ограничения, см. раздел <a href="https://providers.delta.chat">Обзор провайдеров</a>.
-Chatmail использует INBOX по умолчанию для ретрансляции; убедитесь, что настройки провайдера этому соответствуют. 
-Профиль чата, использующий классический адрес электронной почты, позволяет отправлять и получать незашифрованные сообщения.
-Эти сообщения и чаты, в которых они появляются, помечаются значком электронной почты
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
+<p>You can configure a email address for chatting at <strong>New Profile → Use Other Server → Use Classic Mail as Relay</strong>.
+Note that classic email providers will generally not support <a href="#instant-delivery">Push Notifications</a>
+and have other limitations.
+Chatmail uses the default INBOX for relay; ensure the provider setup does too.</p>
+
+<p>Also note that Delta Chat does not support sending or receiving unencrypted emails.</p>
 
 <h3 id="я-хочу-управлять-своим-собственным-сервером-для-delta-chat-что-вы-посоветуете">Я хочу управлять своим собственным сервером для Delta Chat. Что вы посоветуете?</h3>
 
@@ -1096,21 +1092,12 @@ Chatmail использует INBOX по умолчанию для ретран�
 
 <p>Delta Chat не запрашивает, не публикует и не взаимодействует с какими-либо серверами ключей OpenPGP.</p>
 
-<h3 id="whene2e">Как узнать, зашифрованы ли сообщения с помощью сквозного шифрования?</h3>
+<h3 id="whene2e">Are messages end-to-end encrypted?</h3>
 
-<p>Все сообщения в Delta Chat <strong>по умолчанию шифруются сквозным шифрованием</strong>.
-С момента выхода серии релизов Delta Chat версии 2 (июль 2025 года) 
-на сообщениях со сквозным шифрованием больше не отображаются замки или другие подобные индикаторы.</p>
+<p>All messages in Delta Chat are <strong>end-to-end encrypted</strong>.</p>
 
-<h3 id="могу-ли-я-получать-или-отправлять-сообщения-без-сквозного-шифрования">Могу ли я получать или отправлять сообщения без сквозного шифрования?</h3>
-
-<p>Если вы используете стандартные <a href="https://chatmail.at/relays">релеи chatmail</a>,
-невозможно получать или отправлять сообщения без сквозного шифрования.</p>
-
-<p>Если вы вместо этого используете <a href="#classic-email">классический почтовый сервер</a>,
-вы можете отправлять и получать сообщения с использованием или без сквозного шифрования.
-Сообщения, не имеющие сквозного шифрования, отмечены значком электронной почты
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
+<p>Delta Chat does not send or download unencrypted messages.
+See the <a href="https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding#delta-chat-will-soon-stop-supporting-unencrypted-email">november 2026 announcement of dropping support for unencrypted email</a>.</p>
 
 <h3 id="зашифрованы-ли-вложения-изображения-файлы-аудио-и-т-д-сквозным-шифрованием">Зашифрованы ли вложения (изображения, файлы, аудио и т. д.) сквозным шифрованием?</h3>
 
@@ -1149,45 +1136,14 @@ Delta Chat вместо этого использует реализацию Ope
 Так что это будет непростое решение 
 и оно должно принести пользователям ощутимые улучшения.</p>
 
-<p>Delta Chat использует комплексный подход “удобной безопасности” 
-и работает с широким кругом групп активистов, а также 
-известными исследователями, такими как <a href="https://teamusec.de">TeamUSEC</a>, 
-для улучшения фактических результатов пользователей в борьбе с угрозами безопасности. 
-Протокол передачи данных и стандарт для установления сквозного шифрования:
-только одна часть “результатов пользователя”,
-см. также наши ответы на <a href="#device-seizure">захват устройства</a>
-и <a href="#message-metadata">метаданные сообщения</a>.</p>
-
-<h3 id="подвержен-ли-delta-chat-уязвимости-efail">Подвержен ли Delta Chat уязвимости EFAIL?</h3>
-
-<p>Нет, <a href="https://delta.chat/en/2018-05-15-delta-chat-not-vulnerable-to-efail">Delta Chat никогда не был уязвим к EFAIL</a>
-потому что его реализация OpenPGP <a href="https://github.com/rpgp/rpgp">rPGP</a> 
-использует код обнаружения модификации при шифровании сообщений
-и возвращает <a href="https://docs.rs/pgp/latest/pgp/errors/enum.Error.html#variant.MdcError">ошибку</a>
-если код обнаружения модификаций не совпадает.</p>
-
-<p>Delta Chat также никогда не был уязвим к атаке “Direct Exfiltration” EFAIL,
-потому что он расшифровывает только <code class="language-plaintext highlighter-rouge">многочастные/зашифрованные</code> сообщения,
-которые содержат ровно одну зашифрованную и подписанную часть,
-как определено спецификацией Autocrypt Level 1.</p>
-
-<h3 id="tls">Видны ли в Интернете сообщения, отмеченные значком почты?</h3>
-
-<p>Если вы отправляете или получаете электронные сообщения без сквозного шифрования (используя классический почтовый сервер),
-они всё равно защищены от операторов сотовой связи или интернет-провайдеров, которые не могут прочитать или изменить ваши электронные сообщения. 
-Однако и ваш почтовый провайдер, и почтовый провайдер вашего получателя 
-могут читать, анализировать или изменять ваши сообщения, включая любые вложения.</p>
-
-<p>Delta Chat по умолчанию использует строгое 
-<a href="https://en.wikipedia.org/wiki/Transport_Layer_Security">TLS-шифрование</a>, 
-которое защищает соединения между вашим устройством и провайдером электронной почты. 
-Вся обработка TLS в Delta Chat прошла независимый <a href="#security-audits">аудит безопасности</a>.
-Более того, соединение между вашим устройством и провайдером электронной почты получателя
-как правило, также будет зашифровано.
-Если задействованные серверы электронной почты поддерживают <a href="https://datatracker.ietf.org/doc/html/rfc8461">MTA-STS</a>,
-то между провайдерами электронной почты будет применяться протокол защиты транспортного уровня. 
-В этом случае сообщения Delta Chat никогда не будут переданы в открытом виде через Интернет,
-даже если сообщение не было зашифровано сквозным шифрованием.</p>
+<p>Delta Chat takes a holistic “usable security” approach 
+and works with a wide range of activist groupings as well as 
+renowned researchers such as <a href="https://teamusec.de">TeamUSEC</a> 
+to improve actual user outcomes against security threats. 
+The wire protocol and standard for establishing end-to-end encryption is
+only one part of “user outcomes”,
+see also our answers to <a href="#device-seizure">device-seizure</a>
+and <a href="#message-metadata">message-metadata</a> questions.</p>
 
 <h3 id="message-metadata">Как Delta Chat защищает метаданные в сообщениях?</h3>
 

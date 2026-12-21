@@ -312,7 +312,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">איש קשר חדש</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">הוספת איש קשר באופן ידני</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">ניתן להשתמש באנשי הקשר שנוספו ידנית כדי לשלוח הודעות טקסט לכתובות דוא\"ל קלאסיות, אך אין ערובה לכך שהן מוצפנות מקצה לקצה.</string>
     <string name="menu_new_chat">צ\'אט חדש</string>
     <string name="menu_new_group">קבוצה חדשה</string>
@@ -333,10 +335,11 @@
         <item quantity="two">%d צפיות</item>
         <item quantity="other">%d צפיות</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">דוא\"ל</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">דוא\"ל חדש</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">נושא</string>
     <string name="menu_send">שלח</string>
     <string name="menu_toggle_keyboard">הפעל/כבה את מקלדת האמוג\'י</string>
@@ -359,6 +362,12 @@
     <string name="share_invite_link_explain">כל מי שיש לו את הקישור הזה יכול לצפות בפרופיל שלך ולפתוח איתך בצ\'אט. שתף אותו רק עם אנשים שאתה בוטח בהם.</string>
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">שתף רק עם אנשים שאתה מכיר</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">העבר באמצעות Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">שלח בדוא\"ל</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">שתף באפליקציות אחרות</string>
     <string name="invite_friends">הזמן חברים</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">צרו איתי קשר ב- Delta Chat :\n%1$s</string>
@@ -538,6 +547,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">אנשי קשר</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">הזן את כתובת הדוא\"ל למעלה</string>
 
     <!-- chatlist and chat view -->
@@ -595,6 +605,8 @@
     <!-- For the "cards" shown atop of chats -->
     <string name="chat_card_group_explain">כל המשתתפים יכולים להוסיף או להסיר אחרים.</string>
     <string name="chat_card_channel_explain">הוסף חברים על ידי שליחה של הזמנה.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
     <!-- For one-to-one chats, showing information about groups in common -->
     <string name="chat_card_no_shared_chats">אין צ\'אטים במשותף</string>
     <!-- The placeholder will be replaced by a group name -->
@@ -608,7 +620,7 @@
     <string name="chat_card_set_description">הוסף תיאור</string>
     <string name="invite_via_link_or_qr_code">הזמן באמצעות קישור או קוד QR</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">רשימת תפוצה</string>
 
     <!-- webxdc -->
@@ -725,8 +737,9 @@
     <string name="instant_onboarding_title">הפרופיל שלך</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">מסכים &amp; צור פרופיל</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">השתמש בשרת אחר</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">רשימת שרתים של Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">צרו פרופיל כדי להצטרף לקבוצה \"%1$s\".</string>
@@ -777,6 +790,7 @@
     <string name="add_transport">הוסף ממסר</string>
     <string name="remove_transport">הסרת ממסר</string>
     <string name="edit_transport">ערוך ממסר</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">אכיפת הצפנה על כל השרתים הממסרים</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">ממסרים משמשים לשליחת וקבלת מסרונים. שימוש ביותר מאחד שומר על אמינות החיבור.</string>
@@ -1051,14 +1065,16 @@
     <string name="ephemeral_timer_weeks_by_you">הגדרת את טיימר ההיעלמות של ההודעות ל- %1$s שבועות.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">טיימר ההודעות הנעלמות הוגדר ל- %1$s שבועות על ידי %2$s.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">ההודעות בצ\'אט זה נשלחות באמצעות דואר אלקטרוני רגיל ואינן מוצפנות מקצה לקצה.</string>
     <string name="messages_are_e2ee">ההודעות מוצפנות מקצה לקצה.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">ההודעות מוצפנות מקצה לקצה. הקש כדי לקבל מידע נוסף.</string>
     <string name="chat_protection_enabled_explanation">כל ההודעות בצ\'אט זה מוצפנות מקצה לקצה.\n\nהצפנה מקצה לקצה שומרת על פרטיות ההודעות בינך לבין שותפיך לצ\'אט. אפילו שרתים, ספקים או מתווכים אינם יכולים לקרוא אותן.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ שירות \" %1$s \" דורש הצפנה מקצה לקצה, אשר טרם הוגדרה בצ\'אט זה. הקש כדי לקבל מידע נוסף.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">כדי להגדיר הצפנה מקצה לקצה, תוכל להיפגש עם אנשי הקשר באופן אישי ולסרוק את קוד ה-QR שלהם כדי להוסיף אותם.</string>
     <string name="learn_more">למידע נוסף</string>
 
+    <string name="devicemsg_no_more_unencrypted">בכדי לשפר את האבטחה, Delta Chat אינה תומכת עוד בשליחת וקבלת מסרונים שאינם מוצפנים.\n\nאם השתמשת בעבר בצ\'אטים לא מוצפנים, הם עדיין זמינים וניתנים לקריאה. בכדי להמשיך ולשלוח דוא\"ל לא מוצפן, השתמש בתוכנת דוא\"ל רגילה.</string>
     <string name="devicemsg_self_deleted">מחקת את הצ\'אט \"הודעות שמורות\".\n\nℹ️ כדי להשתמש שוב בתכונה \"הודעות שמורות\", צור צ\'אט חדש עם עצמך.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ נראה כי התאריך או השעה במכשיר שלך אינם מדויקים (%1$s).\n\nכוון את השעון שלך ⏰🔧 כדי להבטיח שההודעות שלך יתקבלו כהלכה.</string>

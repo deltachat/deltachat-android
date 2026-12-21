@@ -280,7 +280,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Uusi yhteystieto</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Lisää yhteystieto manuaalisesti</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Manuaalisesti lisättyjä yhteystietoja voidaan käyttää tavanomaisiin sähköposteihin ja niiden päästä-päähän salausta ei ole taattu.</string>
     <string name="menu_new_chat">Uusi keskustelu</string>
     <string name="menu_new_group">Uusi ryhmä</string>
@@ -300,10 +302,11 @@
         <item quantity="one">Nähty %d kerran</item>
         <item quantity="other">Nähty %d kertaa</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Sähköposti</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Uusi sähköposti</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Aihe</string>
     <string name="menu_send">Lähetä</string>
     <string name="menu_toggle_keyboard">Näytä emoji-näppäimistö</string>
@@ -478,6 +481,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Yhteystiedot</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Kirjoita sähköpostiosoite ylle</string>
 
     <!-- chatlist and chat view -->
@@ -526,7 +530,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Lukitse äänitys</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Sähköpostilista</string>
 
     <!-- webxdc -->
@@ -640,8 +644,9 @@
     <string name="instant_onboarding_title">Profiilisi</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Hyväksy &amp; luo profiili</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Käytä toista palvelinta</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Listaa chatmail -palvelimet</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Liity ryhmään \"%1$s\" luomalla profiili.</string>
@@ -690,6 +695,7 @@
     <string name="add_transport">Lisää rele</string>
     <string name="remove_transport">Poista rele</string>
     <string name="edit_transport">Muokkaa relettä</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Pakota salaus kaikkiin releisiin</string>
     <!-- shown if a QR code was scanned that can be used as a relay -->
     <string name="confirm_add_transport">Lisätäänkö tämä rele?</string>
@@ -944,7 +950,7 @@
     <string name="messages_are_e2ee">Viestit ovat päästä päähän -salattuja.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Tästä eteenpäin viestit on taatusti päästä-päähän salattuja. Lisätietoja napauttamalla.</string>
     <string name="chat_protection_enabled_explanation">Kaikki viestit tässä keskustelussa ovat taatusti päästä-päähän salattuja.\n\nPäästä-päähän -salaus pitää viestisi sinun ja keskustelukumppanisi välillä. Edes sähköpostipalveluntarjoaja ei pysty niitä lukemaan.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s vaatii päästä-päähän -salausta joka ei enää ole käytössä tässä keskustelussa. Lue lisää napauttamalla.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Päästä-päähän salauksen saat käyttöön tapaamalla yhteystietosi ja skannaamalla hänen QR -koodinsa.</string>
     <string name="learn_more">Lue lisää</string>
 

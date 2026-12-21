@@ -252,6 +252,7 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Novo contato</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Adicionar contacto manualmente</string>
     <string name="menu_new_chat">Nova conversa</string>
     <string name="menu_new_group">Novo grupo</string>
@@ -272,10 +273,11 @@
         <item quantity="many">%d visualizações</item>
         <item quantity="other">%d visualizações</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-mail</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Novo e-mail</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Assunto</string>
     <string name="menu_send">Enviar</string>
     <string name="menu_toggle_keyboard">Ativar teclado de emojis</string>
@@ -444,6 +446,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Contatos</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Digite o e-mail acima</string>
 
     <!-- chatlist and chat view -->
@@ -491,7 +494,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Travar gravação</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Lista de e-mail</string>
 
     <!-- webxdc -->
