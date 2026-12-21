@@ -534,30 +534,8 @@ public class Rpc {
   }
 
   /**
-   * Get QR code (text and SVG) that will offer a SecureJoin invitation.
-   * The QR code is compatible to the OPENPGP4FPR format
-   * so that a basic fingerprint comparison also works e.g. with OpenKeychain.
-   * <p>
-   * The scanning device will pass the scanned content to `checkQr()` then;
-   * if `checkQr()` returns `askVerifyContact` or `askVerifyGroup`
-   * the securejoin protocol can be started using `secure_join()`
-   * <p>
-   * @deprecated as of 2026-03; use create_qr_svg(get_chat_securejoin_qr_code()) instead.
-   * <p>
-   * chat_id: If set to a group-chat-id,
-   * the SecureJoin QR code for the group is returned.
-   * If not set, the setup contact QR code is returned.
-   * See https://securejoin.delta.chat/ for details about both protocols.
-   * <p>
-   * return format: `[code, svg]`
-   */
-  public Pair<String, String> getChatSecurejoinQrCodeSvg(Integer accountId, Integer chatId) throws RpcException {
-    return transport.callForResult(new TypeReference<Pair<String, String>>(){}, "get_chat_securejoin_qr_code_svg", mapper.valueToTree(accountId), mapper.valueToTree(chatId));
-  }
-
-  /**
    * Continue the SecureJoin protocol
-   * started on another device with `get_chat_securejoin_qr_code_svg()`.
+   * started on another device with `get_chat_securejoin_qr_code()`.
    * This function is typically called when `check_qr()` returns
    * type=AskVerifyContact or type=AskVerifyGroup.
    * <p>
@@ -1188,6 +1166,7 @@ public class Rpc {
    * Imports contacts from a vCard file located at the given path.
    * <p>
    * Returns the ids of created/modified contacts in the order they appear in the vCard.
+   * Contacts without a valid key are skipped.
    */
   public java.util.List<Integer> importVcard(Integer accountId, String path) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "import_vcard", mapper.valueToTree(accountId), mapper.valueToTree(path));
@@ -1197,6 +1176,7 @@ public class Rpc {
    * Imports contacts from a vCard.
    * <p>
    * Returns the ids of created/modified contacts in the order they appear in the vCard.
+   * Contacts without a valid key are skipped.
    */
   public java.util.List<Integer> importVcardContents(Integer accountId, String vcard) throws RpcException {
     return transport.callForResult(new TypeReference<java.util.List<Integer>>(){}, "import_vcard_contents", mapper.valueToTree(accountId), mapper.valueToTree(vcard));
@@ -1266,24 +1246,6 @@ public class Rpc {
    */
   public String getBackupQr(Integer accountId) throws RpcException {
     return transport.callForResult(new TypeReference<String>(){}, "get_backup_qr", mapper.valueToTree(accountId));
-  }
-
-  /**
-   * Returns the rendered QR code for the running [`CommandApi::provide_backup`].
-   * <p>
-   * This QR code can be used in [`CommandApi::get_backup`] on a second device to
-   * retrieve the backup and setup this second device.
-   * <p>
-   * This call will block until the QR code is ready,
-   * even if there is no concurrent call to [`CommandApi::provide_backup`],
-   * but will fail after 60 seconds to avoid deadlocks.
-   * <p>
-   * @deprecated as of 2026-03; use `create_qr_svg(get_backup_qr())` instead.
-   * <p>
-   * Returns the QR code rendered as an SVG image.
-   */
-  public String getBackupQrSvg(Integer accountId) throws RpcException {
-    return transport.callForResult(new TypeReference<String>(){}, "get_backup_qr_svg", mapper.valueToTree(accountId));
   }
 
   /** Renders the given text as a QR code SVG image. */
@@ -1395,6 +1357,12 @@ public class Rpc {
     transport.call("stop_sending_locations");
   }
 
+  /**
+   * Sends a status update for a webxdc instance.
+   * <p>
+   * In a broadcast channel, an update sent by a subscriber goes to the channel owner only,
+   * and its `info`, `document` and `summary` are ignored.
+   */
   public void sendWebxdcStatusUpdate(Integer accountId, Integer instanceMsgId, String updateStr, String descr) throws RpcException {
     transport.call("send_webxdc_status_update", mapper.valueToTree(accountId), mapper.valueToTree(instanceMsgId), mapper.valueToTree(updateStr), mapper.valueToTree(descr));
   }
