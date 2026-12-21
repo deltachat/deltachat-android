@@ -240,7 +240,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Ny kontakt</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Lägg till kontakt manuellt</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Manuellt tillagda kontakter kan användas för att sms:a till klassisk e-post och är inte garanterat totalsträckskrypterat.</string>
     <string name="menu_new_chat">Ny chatt</string>
     <string name="menu_new_group">Ny grupp</string>
@@ -260,10 +262,11 @@
         <item quantity="one">%d visning</item>
         <item quantity="other">%d visningar</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-post</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Ny e-post</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Ämne</string>
     <string name="menu_send">Skicka</string>
     <string name="menu_toggle_keyboard">Byt emoji-tangentbord</string>
@@ -419,6 +422,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontakter</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Skriv in e-postadressen ovan</string>
 
     <!-- chatlist and chat view -->
@@ -465,7 +469,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Lås inspelning</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Mejllista</string>
 
     <!-- webxdc -->
@@ -579,8 +583,9 @@
     <string name="instant_onboarding_title">Din profil</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Godkänn &amp; Skapa profil</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Använd annan server</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Lista chatmail-servrar</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Skapa en profil för att ansluta till gruppen \"%1$s\".</string>
@@ -876,10 +881,11 @@
     <string name="ephemeral_timer_weeks_by_you">Du satte tiduret för meddelandeborttagning till %1$s veckor.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">Tiduret för meddelandeborttagning är satt till %1$s veckor av %2$s.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Meddelanden i denna chatt använder klassisk e-post och är inte totalsträckskrypterade.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Meddelanden är garanterat totalsträckskrypterade från och med nu. Tryck för att få veta mer.</string>
     <string name="chat_protection_enabled_explanation">Det är nu garanterat att alla meddelanden i den här chatten är totalsträckskrypterade.\n\nTotalsträckskryptering håller meddelanden privata mellan dig och dina chattpartners. Inte ens din e-postleverantör kan läsa dem.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s kräver totalsträckskryptering som inte är kofigurerad för den här chatten ännu. Tryck för att lära dig mer.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">För att skapa totalsträckskryptering kan du träffa kontakter personligen och skanna deras QR-kod för att introducera dem.</string>
     <string name="learn_more">Lär dig mer</string>
 

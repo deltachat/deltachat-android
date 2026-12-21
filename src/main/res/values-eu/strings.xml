@@ -300,7 +300,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Kontaktu berria</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Gehitu kontaktua eskuz</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Eskuz gehitutako kontaktuak eposta helbide klasikoetara idazteko erabil daitezke, eta ez da bermatzen muturretik muturrera zifratuta egotea.</string>
     <string name="menu_new_chat">Txat berria</string>
     <string name="menu_new_group">Talde berria</string>
@@ -320,10 +322,11 @@
         <item quantity="one">Ikustaldi %d</item>
         <item quantity="other">%d ikustaldi</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Posta elektronikoa</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Posta elektroniko berria</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Gaia</string>
     <string name="menu_send">Bidali</string>
     <string name="menu_toggle_keyboard">Txandakatu emoji teklatua</string>
@@ -344,6 +347,14 @@
     <string name="share_invite_link">Partekatu gonbidapen esteka</string>
     <!-- deprecated -->
     <string name="share_invite_link_explain">Esteka hau duen edonork ikus dezake zure profila eta txat bat hasi zurekin. Partekatu konfiantzazko pertsonekin bakarrik.</string>
+    <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
+    <string name="share_invite_link_hint">Partekatu ezagutzen duzun jendearekin bakarrik.</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Birbidali Delta Chat bidez</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Bidali posta elektroniko bidez</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Partekatu beste aplikazio batzuen bidez</string>
     <string name="invite_friends">Gonbidatu lagunak</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Jarri nirekin harremanetan Delta Chat bidez:\n%1$s</string>
@@ -519,6 +530,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontaktuak</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Idatzi e-mail helbidea goian</string>
 
     <!-- chatlist and chat view -->
@@ -569,7 +581,22 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Blokeatu grabazioa</string>
 
-    <!-- mailing lists -->
+    <!-- For the "cards" shown atop of chats -->
+    <string name="chat_card_group_explain">Kide guztiek dute aukera kide berriak gehitzeko edo kideak ezabatzeko.</string>
+    <string name="chat_card_channel_explain">Gehitu kideak gonbidapena bidaliz.</string>
+    <!-- For one-to-one chats, showing information about groups in common -->
+    <string name="chat_card_no_shared_chats">Ez duzue txat komunik.</string>
+    <!-- The placeholder will be replaced by a group name -->
+    <string name="chat_card_shared_chats">Biok %1$s taldeko kide zarete.</string>
+    <!-- The first placeholder will be replaced by a group name, the second one by the number of other chats in common -->
+    <plurals name="chat_card_shared_chats_and_more">
+        <item quantity="one">Biok \" %1$s \" eta \" %2$d \" beste txat baten kideak zarete.</item>
+        <item quantity="other">Biok %1$s -eko eta %2$d -eko beste txat batzuetako kideak zarete.</item>
+    </plurals>
+    <string name="chat_card_set_description">Gehitu deskribapena</string>
+    <string name="invite_via_link_or_qr_code">Gonbidatu esteka edo QR kode baten bidez</string>
+
+    <!-- deprecated -->
     <string name="mailing_list">Mailin zerrenda</string>
 
     <!-- webxdc -->
@@ -686,8 +713,9 @@
     <string name="instant_onboarding_title">Zure kontua</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Ados eta sortu kontua</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Erabili beste zerbitzari bat</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Zerrendatu txatmail zerbitzariak</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Sortu kontu bat \"%1$s\" taldean sartzeko.</string>
@@ -738,6 +766,7 @@
     <string name="add_transport">Gehitu errelea</string>
     <string name="remove_transport">Ezabatu errelea</string>
     <string name="edit_transport">Editatu errelea</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Behartu zifraketa errele guztietarako</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Erreleak mezuak bidaltzeko eta jasotzeko erabiltzen dira. Bat baino gehiago izateak zure konexioa fidagarria izatea bermatzen du.</string>
@@ -805,6 +834,7 @@
     <string name="pref_outgoing_worse">Kalitate txarragoa, tamaina txikia</string>
     <string name="pref_vibrate">Bibratu</string>
     <string name="pref_screen_security">Pantaila-segurtasuna</string>
+    <string name="pref_screen_security_explain">Blokeatu pantaila-argazkiak, eta eragotzi ohiko AA morroiek zure mezuak aztertzea.</string>
     <string name="pref_screen_security_please_restart_hint">Pantailaren segurtasun-ezarpenak aplikatzeko berrabiarazi aplikazioa.</string>
     <string name="pref_notifications">Jakinarazpenak</string>
     <string name="pref_mention_notifications">Aipamenak</string>
@@ -1011,14 +1041,16 @@
     <string name="ephemeral_timer_weeks_by_you">Mezuen desagerpen-denbora %1$s astekoa dela ezarri duzu.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s(e)k mezuen desagerpen-denbora %1$s astekoa dela ezarri du.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Txat honetako mezuek ohiko eposta helbidea erabiltzen dute eta ez daude muturretik muturrera zifratuta.</string>
     <string name="messages_are_e2ee">Mezuak muturretik muturrera zifratuta daude.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Mezuak muturretik muturrera zifratuta daude. Sakatu gehiago jakiteko.</string>
     <string name="chat_protection_enabled_explanation">Txat honetako mezu guztiak muturretik muturrera zifratuta daude.\n\nMuturretik muturrera zifratzeak mezuak pribatu mantentzen ditu zure eta zure txat kideen artean. Zerbitzariek, hornitzaileek edo erreleek ere ezin dituzte irakurri.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s(e)k muturretik muturrera zifratzea behar du, eta txat honetan oraindik ez dago konfiguratuta. Sakatu gehiago jakiteko.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Muturretik muturrera zifratzeko, kontaktuekin aurrez aurre elkartu zaitezke eta haien QR kodea eskaneatu dezakezu elkar egiaztatzeko.</string>
     <string name="learn_more">Ikasi gehiago</string>
 
+    <string name="devicemsg_no_more_unencrypted">Segurtasuna are gehiago hobetzeko, Delta Chat-ek jada ez du uzten zifratu gabeko mezurik bidaltzen ez jasotzen.\n\nNoizbait zifratu gabeko txatak erabili badituzu, hortxe jarraituko dute, irakurgarri; ez dira galdu. Aurrerantzean ere zifratu gabeko mezu elektronikoak bidaltzen eta jasotzen jarraitu nahi baduzu, erabili ohiko posta elektronikoko aplikazio bat.</string>
     <string name="devicemsg_self_deleted">\"Gordetako mezuak\" txata ezabatu duzu.\n\nℹ️ \"Gordetako mezuak\" funtzioa berriro erabiltzeko, sortu txat berri bat zure buruarekin.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ Zure gailuko data edo ordua okerra dela dirudi (%1$s).\n\nEgokitu zure erlojua ⏰🔧 zure mezuak zuzen jasotzen direla ziurtatzeko.</string>
@@ -1055,6 +1087,8 @@
     <string name="qrshow_join_contact_title">QR gonbidapen-kodea</string>
     <!-- This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice" -->
     <string name="qrshow_join_contact_hint">Eskaneatu hau %1$s erabiltzailearen kontaktua ezartzeko</string>
+    <!-- Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already -->
+    <string name="qrshow_cant_scan_code">Ezin duzu eskaneatu?</string>
     <string name="set_name_and_avatar_explain">Ezarri zure kontaktuak ezagutuko duten izen bat. Abatar bat ere ezar dezakezu.</string>
     <string name="please_enter_name">Mesedez, sartu izen bat.</string>
     <string name="qraccount_qr_code_cannot_be_used">Eskaneatutako QR kodea ezin da kontu berri bat ezartzeko erabili.</string>
@@ -1099,12 +1133,12 @@
     <!-- permissions -->
     <string name="perm_required_title">Baimena behar da</string>
     <string name="perm_continue">Jarraitu</string>
-    <string name="perm_explain_access_to_camera_denied">Delta Chat-ek kamerara sarbidea behar du argazkiak edo bideoak ateratzeko, baina behin betiko ukatu zaio. Joan aplikazioaren ezarpen menura, hautatu \"Baimenak\" eta gaitu \"Kamera\".</string>
+    <string name="perm_explain_access_to_camera_denied">Argazkiak egin edo bideoak grabatu ahal izateko, joan aplikazioen ezarpenetara, hautatu \"Baimenak\", eta gaitu \"Kamera\".</string>
     <!-- give the user an idea where to find the "Microphone" option. the hint is only shown if access was initially denied by the user. pick up wordings really used on the systems, but do not be overly precise: things shift around often and there are too many system we support to track every detail and click path -->
-    <string name="perm_explain_access_to_mic_denied">Delta Chat-ek mikrofonoa erabiltzeko baimena behar du ahots-mezuak bidali ahal izateko, baina behin betiko ukatu zaio. Joan aplikazioaren ezarpenetara, hautatu \"Baimenak\" eta gaitu \"Mikrofonoa\".</string>
-    <string name="perm_explain_access_to_storage_denied">Delta Chat-ek biltegiratze baimena behar du argazkiak, bideoak edo audioa erantsi edo esportatzeko, baina behin betiko ukatu zaio. Joan aplikazioaren ezarpen menura, hautatu \"baimenak\", eta gaitu \"Biltegiratzea\"</string>
-    <string name="perm_explain_access_to_location_denied">Delta Chat-ek kokaleku aatzitzeko baimena behar du kokalekua eransteko, baina behin betiko ukatu zaio. Joan aplikazioaren ezarpen menura, hautatu \"baimenak\", eta gaitu \"Kokalekua\".</string>
-    <string name="perm_explain_access_to_notifications_denied">Jakinarazpenak jasotzeko, hona jo \"Sistemaren ezarpenak / Aplikazioak / Delta Chat\" eta gaitu \"Jakinarazpenak\".</string>
+    <string name="perm_explain_access_to_mic_denied">Audio-mezuak bidali ahal izateko, joan aplikazioen ezarpenetara, hautatu \"Baimenak\", eta gaitu \"Mikrofonoa\".</string>
+    <string name="perm_explain_access_to_storage_denied">Fitxategiak bidali edo jaso ahal izateko, joan aplikazioen ezarpenetara, hautatu \"Baimenak\", eta gaitu \"Biltegiratzea\"</string>
+    <string name="perm_explain_access_to_location_denied">Kokalekua erantsi ahal izateko, joan aplikazioen ezarpenetara, hautatu \"Baimenak\", eta gaitu \"Kokalekua\".</string>
+    <string name="perm_explain_access_to_notifications_denied">Jakinarazpenak jasotzeko, jo hona: \"Sistemaren ezarpenak / Aplikazioak / Delta Chat\". Han, gaitu \"Jakinarazpenak\".</string>
     <string name="perm_explain_local_network_denied">Delta Chat-ek \"Inguruko gailuak\" baimena behar du tokiko sareko gailuetara konektatzeko. Aplikazioak / Delta Chat / Baimenak atalean ezar dezakezu.</string>
 
     <!-- ImageEditorHud -->
@@ -1139,6 +1173,8 @@
     <string name="global_menu_help_about_desktop">Delta Chat-i buruz</string>
     <string name="global_menu_file_open_desktop">Ireki Delta Chat</string>
     <string name="global_menu_minimize_to_tray">Txikitu</string>
+    <!-- Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background" -->
+    <string name="move_to_background">Eraman atzeko planora</string>
     <string name="no_account_selected">Aukeratu profil bat profil berria sortzeko</string>
     <string name="no_chat_selected_suggestion_desktop">Hautatu txat bat edo sortu txat berri bat</string>
     <string name="write_message_desktop">Idatzi mezu bat</string>

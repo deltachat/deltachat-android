@@ -312,7 +312,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Nuevo contacto</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Añadir contacto manualmente</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Los contactos añadidos manualmente se pueden utilizar para enviar mensajes a contactos que usan clientes de correo electrónico clásico y no se garantiza que estén cifrados de extremo a extremo.</string>
     <string name="menu_new_chat">Nuevo chat</string>
     <string name="menu_new_group">Nuevo grupo</string>
@@ -333,10 +335,11 @@
         <item quantity="many">%d visualizaciones</item>
         <item quantity="other">%d visualizaciones</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Correo electrónico</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Nuevo correo electrónico</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Asunto</string>
     <string name="menu_send">Enviar</string>
     <string name="menu_toggle_keyboard">Alternar teclado emoji</string>
@@ -538,6 +541,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Contactos</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Escriba la dirección de correo arriba</string>
 
     <!-- chatlist and chat view -->
@@ -592,7 +596,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Bloquear grabación</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Lista de correo</string>
 
     <!-- webxdc -->
@@ -709,8 +713,9 @@
     <string name="instant_onboarding_title">Tu perfil</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Aceptar y crear perfil</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Usar otro servidor</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Listar servidores Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Crear un perfil para unirse al grupo \"%1$s\".</string>
@@ -761,6 +766,7 @@
     <string name="add_transport">Añadir Retransmisor</string>
     <string name="remove_transport">Eliminar Retransmisor</string>
     <string name="edit_transport">Editar Retransmisor</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Exigir el cifrado para todos los retransmisores</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Los retransmisores se utilizan para enviar y recibir mensajes. Disponer de más de uno garantiza la fiabilidad de la conexión.</string>
@@ -1035,11 +1041,12 @@
     <string name="ephemeral_timer_weeks_by_you">Estableciste el temporizador de la desaparición de mensajes en %1$s semanas.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">Temporizador de la desaparición de mensajes establecido en %1$s semanas por %2$s.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Los mensajes en este chat usan el correo electrónico clásico y no están cifrados de extremo a extremo.</string>
     <string name="messages_are_e2ee">Los mensajes están cifrados de extremo a extremo.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">A partir de ahora se garantiza que los mensajes están cifrados de extremo a extremo . Toca para obtener más información.</string>
     <string name="chat_protection_enabled_explanation">Todos los mensajes de este chat están cifrados de extremo a extremo.\n\nEl cifrado de extremo a extremo mantiene los mensajes privados entre tú y tus interlocutores. Ni siquiera los servidores, proveedores o retransmisores pueden leerlos.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s requiere cifrado de extremo a extremo que aún no está configurado para este chat. Toca para obtener más información.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Para establecer un cifrado de extremo a extremo, puede reunirse con los contactos en persona y escanear su código QR.</string>
     <string name="learn_more">Aprender más</string>
 

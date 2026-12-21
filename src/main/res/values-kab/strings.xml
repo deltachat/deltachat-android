@@ -243,7 +243,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Anermis amaynut</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Rnu anermis s ufus</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Inermisen yettwarnan s ufus zemren ad ttwasqedcen i uḍris n yimayl aklasiki, yerna ur ttwaḍemnen ara tawgelhant seg yixef ɣer wayeḍ.</string>
     <string name="menu_new_chat">Adiwenni usrid amaynut</string>
     <string name="menu_new_group">Agraw amaynut</string>
@@ -263,10 +265,11 @@
         <item quantity="one">%d n tmeẓriwt</item>
         <item quantity="other">%d n tmeẓriwin</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Imayl</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Imayl amaynut</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Asentel</string>
     <string name="menu_send">Azen</string>
     <string name="menu_toggle_keyboard">Ldi/Fer anasiw n yimujit </string>
@@ -427,6 +430,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Inermisen</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Aru tansa imayl s ufella</string>
 
     <!-- chatlist and chat view -->
@@ -473,7 +477,7 @@
     <!-- For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues -->
     <string name="lock_recording">Sekkeṛ asekles</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Tabdart n tnezwit</string>
 
     <!-- webxdc -->
@@ -587,8 +591,9 @@
     <string name="instant_onboarding_title">Amaɣnu-ik·im</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Qebleɣ &amp; Rnu amaɣnu</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Seqdec aqeddac nniḍen</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Umuɣ n yiqeddacen n Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Rnu amaɣnu akken ad tkecmeḍ ɣer ugraw \"%1$s\".</string>
@@ -884,11 +889,12 @@
     <string name="ephemeral_timer_weeks_by_you">Tesbeddeḍ amkud n yiznan ue nettdum ara ɣer %1$s n yimalas.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">Amkud n yiznan ur nettdum ara yettwasbed ar %1$s n yimalas sɣur %2$s.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Iznan deg udiwenni-a sseqdacen imayl aklasiki, ur ttwawgelhen ara seg yixef ɣer yixef.</string>
     <string name="messages_are_e2ee">Iznan tteddun s wudem n uwgelhen seg yixef ɣer yixef.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Iznan ttwawgelhen seg yixef ɣer yixef. Sit akken ad tissineḍ ugar.</string>
     <string name="chat_protection_enabled_explanation">Iznan akk yellan deg udiwenni-a ttwawgelhen seg yixef ɣer yixef.\n\nAwgelhen n yixef ɣer yixef yettaǧǧa iznan d usligen gar-ak·am d yecriken n udiwenni. Ula d iqeddacen, isaǧǧawen neɣ imsawaḍen ur zemren ad ten-ɣren.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️%1$s Yesra awgelhen n yixef ɣer yixef ur nelli ara yakan i udiwenni-a. Sit akken ad tissineḍ ugar.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Akken ad tesbeddeḍ awgelhen n yixef ɣer yixef, tzemreḍ ad temlileḍ inermisen s timmad-nsen u ad ḍummeḍ tangalt-nsen QR akken ad ten-id-tesmendeḍ.</string>
     <string name="learn_more">Issin ugar</string>
 

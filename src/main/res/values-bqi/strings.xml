@@ -224,6 +224,7 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">هومدنگ نۊ</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">ٱووردن هومدنگ و هالت دستی</string>
     <string name="menu_new_chat">گوفت وو لوفت نۊ</string>
     <string name="menu_new_group">جرگه نۊ</string>
@@ -238,10 +239,11 @@
     <string name="new_channel">تورگه نۊ</string>
     <!-- consider keeping the term "channel" as in WhatsApp or Telegram -->
     <string name="channel_name">نوم تورگه</string>
+    <!-- deprecated -->
     <string name="email">ایمیل</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">ایمیل نۊ</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">سرتال</string>
     <string name="menu_send">فشناڌن</string>
     <string name="menu_toggle_keyboard">آلشت تخته کیلیت ایموجی یل</string>
@@ -340,7 +342,7 @@
     <string name="saved_messages">پیوما زفت بیڌه</string>
     <!-- Should match "Saved" from "Saved messages" -->
     <string name="saved">زفت وابی</string>
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">نومگه پوستی</string>
 
     <!-- title shown above a list of chats where one should be selected (eg. when sharing files from a webxdc). the placeholder will be replaced by a file name -->

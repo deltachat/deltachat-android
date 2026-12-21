@@ -61,7 +61,7 @@
     <string name="save">Захаваць</string>
     <string name="chat">Чат</string>
     <string name="media">Медыяфайлы</string>
-    <string name="apps_and_media">Праграмы і медыяфайлы</string>
+    <string name="apps_and_media">Медыяфайлы і праграмы</string>
     <string name="profile">Профіль</string>
     <string name="main_menu">Галоўнае меню</string>
     <string name="start_chat">Напісаць</string>
@@ -324,7 +324,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Новы кантакт</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Дадаць кантакт уручную</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Кантакты, дададзеныя ўручную, можна выкарыстоўваць для адпраўкі тэкставых паведамленняў па звычайнай электроннай пошце і для іх не гарантавана скразное шыфраванне.</string>
     <string name="menu_new_chat">Новы чат</string>
     <string name="menu_new_group">Новая суполка</string>
@@ -346,10 +348,11 @@
         <item quantity="many">%d праглядаў</item>
         <item quantity="other">%d праглядаў</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Электронная пошта</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Новы ліст</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Тэма</string>
     <string name="menu_send">Адправіць</string>
     <string name="menu_toggle_keyboard">Укл./выкл. клавіятуру эмодзі</string>
@@ -372,6 +375,12 @@
     <string name="share_invite_link_explain">Кожны, хто мае гэтую спасылку, зможа паглядзець ваш профіль і напісаць вам. Абагульвайце яе толькі з тымі, каму давяраеце.</string>
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">Абагульвайце яе толькі з тымі, каго ведаеце</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Пераслаць праз Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Даслаць па эл. пошце</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Абагуліць праз іншыя праграмы</string>
     <string name="invite_friends">Запрасіць сяброў</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Напішыце мне ў Delta Chat:\n%1$s</string>
@@ -389,7 +398,7 @@
     <string name="menu_export_attachment">Экспартаваць далучаны файл</string>
     <string name="menu_export_attachments">Экспартаваць далучаныя файлы</string>
     <string name="menu_all_media">Усе медыяфайлы</string>
-    <string name="all_apps_and_media">Усе праграмы і медыяфайлы</string>
+    <string name="all_apps_and_media">Усе медыяфайлы і праграмы</string>
     <!-- Command to jump to the original message corresponding to a gallery image or document -->
     <string name="show_in_chat">Паказаць у чаце</string>
     <string name="show_app_in_chat">Паказаць праграму ў чаце</string>
@@ -555,6 +564,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Кантакты</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Увядзіце адрас электроннай пошты вышэй</string>
 
     <!-- chatlist and chat view -->
@@ -616,6 +626,8 @@
     <!-- For the "cards" shown atop of chats -->
     <string name="chat_card_group_explain">Усе ўдзельнікі могуць дадаваць і выдаляць іншых.</string>
     <string name="chat_card_channel_explain">Дадавайце ўдзельнікаў, дасылаючы ім запрашальную спасылку.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
     <!-- For one-to-one chats, showing information about groups in common -->
     <string name="chat_card_no_shared_chats">Няма агульных чатаў</string>
     <!-- The placeholder will be replaced by a group name -->
@@ -630,7 +642,7 @@
     <string name="chat_card_set_description">Дадайце апісанне</string>
     <string name="invite_via_link_or_qr_code">Запрасіце праз спасылку або QR-код</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Спіс рассылання</string>
 
     <!-- webxdc -->
@@ -747,8 +759,9 @@
     <string name="instant_onboarding_title">Ваш профіль</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Згадзіцца і стварыць профіль</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Выкарыстоўваць іншы сервер</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Спіс сервераў Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Стварыце профіль, каб далучыцца да чата «%1$s».</string>
@@ -799,6 +812,7 @@
     <string name="add_transport">Дадаць прамежкавы сервер</string>
     <string name="remove_transport">Выдаліць прамежкавы сервер</string>
     <string name="edit_transport">Рэдагаваць прамежкавы сервер</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Прымусова ўключыць шыфраванне для ўсіх прамежкавых сервераў</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Прамежкавыя серверы выкарыстоўваюцца для адпраўкі і атрымання паведамленняў. Калі вы будзеце мець больш за адзін сервер, то злучэнне будзе больш надзейным.</string>
@@ -1073,14 +1087,16 @@
     <string name="ephemeral_timer_weeks_by_you">Вы задалі таймер самазнішчэння паведамленняў на %1$s тыд.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">Таймер самазнішчэння паведамленняў зададзены на %1$s тыд карыстальнікам %2$s.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Паведамленні ў гэтым чаце адпраўляюцца па звычайнай эл. пошце і без скразнога шыфравання.</string>
     <string name="messages_are_e2ee">Паведамленні зашыфраваныя.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Паведамленні зашыфраваныя. Націсніце, каб даведацца больш.</string>
     <string name="chat_protection_enabled_explanation">Усе паведамленні ў гэтым чаце зашыфраваныя.\n\nСкразное шыфраванне захоўвае паведамленні паміж вамі і вашымі суразмоўцамі прыватнымі. Нават серверы або пастаўшчыкі не могуць прачытаць іх.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s патрабуе скразное шыфраванне, якое яшчэ не наладжана для гэтага чата. Націсніце, каб даведацца больш.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Каб устанавіць скразное шыфраванне, вы можаце сустрэцца з кантактамі асабіста і адсканаваць іхны QR-код, каб спраўдзіць іхныя асобы.</string>
     <string name="learn_more">Даведацца больш</string>
 
+    <string name="devicemsg_no_more_unencrypted">Каб палепшыць бяспеку ў далейшым, Delta Chat больш не падтрымлівае адпраўку і атрыманне незашыфраваных паведамленняў.\n\nКалі вы карысталіся незашыфраванымі чатамі раней, яны не знікнуць і іх можна будзе чытаць. Каб адпраўляць і атрымліваць незашыфраваныя электронныя лісты ў будучыні, выкарыстоўвайце звычайную праграму для працы з электроннай поштай.</string>
     <string name="devicemsg_self_deleted">Вы выдалілі чат «Захаваныя паведамленні».\n\nℹ️ Каб выкарыстоўваць функцыю «Захаваныя паведамленні» зноў, стварыце новы чат з сабою.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ Дата ці час на вашай прыладзе, здаецца, памылковыя (%1$s).\n\nНаладзьце ваш гадзіннік ⏰🔧, каб забяспечыць правільнае атрыманне паведамленняў.</string>

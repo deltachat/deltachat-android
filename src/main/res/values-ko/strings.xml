@@ -277,6 +277,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">연락처</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">위에 이메일 주소를 입력하세요.</string>
 
     <!-- chatlist and chat view -->
@@ -315,7 +316,7 @@
     <!-- Should match "Saved" from "Saved messages" -->
     <string name="saved">저장됨</string>
     <string name="attachment_failed_to_load">첨부 파일을 불러오지 못했습니다.</string>
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">메일 목록</string>
 
     <!-- webxdc -->

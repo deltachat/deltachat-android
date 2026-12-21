@@ -324,7 +324,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">Nowy kontakt</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">Dodaj kontakt ręcznie</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">Ręcznie dodane kontakty mogą być używane do wysyłania tekstu w klasycznych e-mailach i nie ma gwarancji, że będą one szyfrowane metodą end-to-end.</string>
     <string name="menu_new_chat">Nowy czat</string>
     <string name="menu_new_group">Nowa grupa</string>
@@ -346,10 +348,11 @@
         <item quantity="many">%d wyświetleń</item>
         <item quantity="other">%d wyświetlenia</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">E-mail</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">Nowy e-mail</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">Temat</string>
     <string name="menu_send">Wyślij</string>
     <string name="menu_toggle_keyboard">Przełącz klawiaturę emoji</string>
@@ -372,6 +375,12 @@
     <string name="share_invite_link_explain">Każdy, kto ma ten link, może zobaczyć twój profil i rozpocząć z tobą czat. Udostępniaj go tylko osobom, którym ufasz.</string>
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">Udostępniaj tylko osobom, które znasz</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Przekaż przez Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Wyślij e-mailem</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Udostępnij przez inną aplikację</string>
     <string name="invite_friends">Zaproś znajomych</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Skontaktuj się ze mną przez Delta Chat:\n%1$s</string>
@@ -555,6 +564,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Kontakty</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Wpisz adres e-mail powyżej</string>
 
     <!-- chatlist and chat view -->
@@ -616,6 +626,8 @@
     <!-- For the "cards" shown atop of chats -->
     <string name="chat_card_group_explain">Wszyscy członkowie mogą dodawać i usuwać inne osoby.</string>
     <string name="chat_card_channel_explain">Dodaj członków, wysyłając im zaproszenie.</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
     <!-- For one-to-one chats, showing information about groups in common -->
     <string name="chat_card_no_shared_chats">Brak wspólnych czatów</string>
     <!-- The placeholder will be replaced by a group name -->
@@ -630,7 +642,7 @@
     <string name="chat_card_set_description">Dodaj opis</string>
     <string name="invite_via_link_or_qr_code">Zaproś poprzez link lub kod QR</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">Lista mailingowa</string>
 
     <!-- webxdc -->
@@ -747,8 +759,9 @@
     <string name="instant_onboarding_title">Twój profil</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">Zgadzam się i Utwórz profil</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">Użyj innego serwera</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">Lista serwerów Chatmail</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">Tworzy profil, aby dołączyć do „%1$s”.</string>
@@ -799,6 +812,7 @@
     <string name="add_transport">Dodaj serwer przekaźnikowy</string>
     <string name="remove_transport">Usuń serwer przekaźnikowy</string>
     <string name="edit_transport">Edytuj serwer przekaźnikowy</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Wymuś szyfrowanie dla wszystkich przekaźników</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Przekaźniki służą do wysyłania i odbierania wiadomości. Korzystanie z więcej niż jednego z nich zapewnia niezawodność połączenia.</string>
@@ -1073,14 +1087,16 @@
     <string name="ephemeral_timer_weeks_by_you">Ustawiono zegar znikających wiadomości na %1$s tyg.</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other"> Użytkownik %2$s ustawił zegar znikających wiadomości na %1$s tyg.</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">Wiadomości w tym czacie są przesyłane za pomocą klasycznych e-maili i nie są szyfrowane metodą end-to-end.</string>
     <string name="messages_are_e2ee">Wiadomości są szyfrowane metodą end-to-end.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Wiadomości będą szyfrowane metodą end-to-end. Dotknij, aby przeczytać więcej.</string>
     <string name="chat_protection_enabled_explanation">Wszystkie wiadomości w tym czacie są szyfrowane metodą end-to-end.\n\nSzyfrowanie end-to-end zapewnia prywatność wiadomości między tobą a twoimi partnerami czatów. Nawet serwery, dostawcy i pośrednicy nie są w stanie ich odczytać.</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s wymaga szyfrowania end-to-end, które nie zostało jeszcze skonfigurowane dla tego czatu. Dotknij, aby dowiedzieć się więcej.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">Aby ustanowić szyfrowanie end-to-end, możesz spotkać się z kontaktami osobiście i zeskanować ich kod QR, żeby ich zweryfikować.</string>
     <string name="learn_more">Czytaj więcej</string>
 
+    <string name="devicemsg_no_more_unencrypted">Aby jeszcze bardziej zwiększyć bezpieczeństwo, Delta Chat nie obsługuje już wysyłania ani odbierania niezaszyfrowanych wiadomości.\n\nJeśli w przeszłości korzystałeś z niezaszyfrowanych czatów, nie zostały one utracone i nadal można je odczytać. Jeśli chcesz w przyszłości nadal wysyłać i odbierać niezaszyfrowane wiadomości e-mail, użyj do tego standardowej aplikacji pocztowej.</string>
     <string name="devicemsg_self_deleted">Usunięto czat „Zapisane wiadomości”.\n\nℹ️ Aby ponownie użyć funkcji „Zapisane wiadomości”, utwórz nowy czat ze sobą.</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ Data lub godzina urządzenia wydaje się być niedokładna (%1$s).\n\nDostosuj zegar ⏰🔧, aby upewnić się, że wiadomości są prawidłowo odbierane.</string>

@@ -83,13 +83,10 @@
   <li><a href="#e2ee">Zifratzea eta segurtasuna</a>
     <ul>
       <li><a href="#zer-estandar-darabiltza-muturretik-muturrera-zifratzeko">Zer estandar darabiltza muturretik muturrera zifratzeko?</a></li>
-      <li><a href="#whene2e">Nola jakin dezaket mezuak muturretik muturrera zifratuta dauden?</a></li>
-      <li><a href="#jarraitu-dezaket-muturretik-muturrera-zifratu-gabeko-mezuak-bidaltzen">Jarraitu dezaket muturretik muturrera zifratu gabeko mezuak bidaltzen?</a></li>
+      <li><a href="#whene2e">Mezuak muturretik muturrera zifratuta daude?</a></li>
       <li><a href="#muturretik-muturrera-zifratuta-al-daude-eranskinak-argazkiak-fitxategiak-audioak-etab">Muturretik muturrera zifratuta al daude eranskinak (argazkiak, fitxategiak, audioak, etab.)?</a></li>
       <li><a href="#openpgp-secure">Segurua al da OpenPGP?</a></li>
       <li><a href="#openpgp-alternatives">Hartu al duzue kontuan muturretik muturrera zifratzeko beste aukeraren bat erabiltzea OpenPGP-ren ordez?</a></li>
-      <li><a href="#ba-al-du-delta-chatek-efail-segurtasun-ahulezia">Ba al du Delta Chatek EFAIL segurtasun-ahulezia?</a></li>
-      <li><a href="#tls">Epostaren ikonoaz markatuta dauden mezuak Interneten agerian geratzen dira?</a></li>
       <li><a href="#message-metadata">Nola babesten ditu Delta Chatek mezuen metadatuak?</a></li>
       <li><a href="#device-seizure">Zer egin dezaket metadatuak eta kontaktuak babesteko gailua besteren batek bereganatzeko arriskutik?</a></li>
       <li><a href="#nork-ikusten-du-nire-ip-helbidea">Nork ikusten du nire IP helbidea?</a></li>
@@ -452,7 +449,7 @@ eta <a href="#edit">norberaren mezuak ezabatu</a> kide guztien gailuetatik.</p>
 
 <ul>
   <li>
-    <p>Hautatu <strong>Txat berria</strong> eta, gero, <strong>Talde berria</strong>.</p>
+    <p>Hautatu <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>Txat berria</strong> eta, gero, <strong>Talde berria</strong>.</p>
   </li>
   <li>
     <p>Hurrengo pantailan, hautatu <strong>taldeko kideak</strong> eta idatzi <strong>taldearen izena</strong>. Gainera, <strong>taldearen abatarra</strong> ere hautatu dezakezu hor.</p>
@@ -560,7 +557,7 @@ kanalera batzeko <a href="#multiple-accounts">berariazko profil bat</a> sor deza
 
 <ul>
   <li>
-    <p>Sakatu <strong>Txat berria</strong> eta aukeratu <strong>Kanal berria</strong>.</p>
+    <p>Sakatu <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>Txat berria</strong> eta aukeratu <strong>Kanal berria</strong>.</p>
   </li>
   <li>
     <p>Idatzi <strong>izena</strong>; nahi izanez gero, <strong>irudi bat</strong> eta <strong>deskribapena</strong> ere jar ditzakezu. Gero, sakatu <strong>Sortu</strong> botoia.</p>
@@ -981,9 +978,9 @@ Dena den, nahi baduzu, hemen konfigura ditzakezu erreleak:
 
 <ul>
   <li>
-    <p>Erreleen zerrendan dituzunetako bat <strong>kendu</strong> nahi baduzu, sakatu errele horren
-gainean eta hautatu ezabatzeko aukera. Azken errelea kendu aurretik,
-lehenik beste errele bat gehitu beharko duzu.</p>
+    <p>Errele bat <strong>kendu</strong> nahi baduzu, sakatu errele horren gainean 
+(edo egin klik eskuineko botoiarekin), eta hautatu ezabatzeko aukera. 
+Azken errelea kendu aurretik, lehenik beste errele bat gehitu beharko duzu.</p>
   </li>
   <li>
     <p>Errele bat <strong>gehitu</strong> nahi baduzu, eskaneatu haren QR kodea edo itsatsi gonbidapen-esteka;
@@ -1029,14 +1026,12 @@ eposta klasikoko aplikazioetan</strong>, non eta ez zauden prest borrokan aritze
 sartuko diren mezu zifratuekin, jakinarazpen bikoiztuekin, nahi gabe ezabatutako mezu elektronikoekin
 eta halako arazotxoekin.</p>
 
-<p>Txateatzeko eposta-helbide bat konfiguratu nahi baduzu, joan hona: <strong>Gehitu kontua → Sortu kontu berria →
-Erabili beste zerbitzari bat → Erabili eposta klasikoa errele gisa</strong>.
-Kontuan izan eposta klasikoaren hornitzaileek normalean ez dituztela onartzen <a href="#instant-delivery">push jakinarazpenak</a>
-eta bestelako muga batzuk ere badituztela; ikusi <a href="https://providers.delta.chat">hornitzaileen deskribapen orokorra</a>.
-Txatmailek sarrerako ontzi lehenetsia errele bezala erabiltzen du; ziurtatu hornitzailearen konfigurazioan ere hala dagoela.
-Txat-profil batek eposta klasikoko helbidea darabilenean, zifratu gabeko mezuak bidali eta jaso ditzake;
-horrelako mezuek, bai eta mezu horiek dauden txatek, epostaren ikonoaren marka izaten dute:
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
+<p>Txateatzeko eposta-helbide bat konfiguratu nahi baduzu, joan hona: <strong>Gehitu kontua → Sortu kontu berria → Erabili beste zerbitzari bat → Erabili eposta klasikoa errele gisa</strong>.
+Kontuan izan eposta klasikoaren hornitzaileek normalean ez dituztela onartzen <a href="#instant-delivery">push jakinarazpenak</a> 
+eta bestelako muga batzuk ere badituztela.
+Txatmailek sarrerako ontzi lehenetsia errele bezala erabiltzen du; ziurtatu hornitzailearen konfigurazioan ere hala dagoela.</p>
+
+<p>Kontuan izan, halaber, Delta Chatek ez duela onartzen zifratu gabeko mezurik bidaltzea ez jasotzea.</p>
 
 <h3 id="delta-chaterako-neure-zerbitzaria-kudeatu-nahi-dut-zer-gomendatzen-didazue">Delta Chaterako neure zerbitzaria kudeatu nahi dut. Zer gomendatzen didazue?</h3>
 
@@ -1108,22 +1103,12 @@ hartzaileek muturretik muturrerako zifratzea erabil dezakete kontaktu horrekin.<
 
 <p>Delta Chatek ez du inongo OpenPGP gako-zerbitzarirekin daturik kontsultatzen, argitaratzen edo elkarreraginik izaten.</p>
 
-<h3 id="whene2e">Nola jakin dezaket mezuak muturretik muturrera zifratuta dauden?</h3>
+<h3 id="whene2e">Mezuak muturretik muturrera zifratuta daude?</h3>
 
-<p>Delta Chateko mezu guztiak <strong>lehenespenez muturretik muturrera zifratuta</strong> daude.
-Delta Chat 2 bertsioko serieak atera zirenetik (2025eko uztaila) 
-muturretik muturrera zifratutako mezuek jada ez daramate giltzarrapoaren ikonorik,
-ez bestelako ezein markarik.</p>
+<p>Delta Chateko mezu guztiak <strong>muturretik muturrera zifratuta</strong> daude.</p>
 
-<h3 id="jarraitu-dezaket-muturretik-muturrera-zifratu-gabeko-mezuak-bidaltzen">Jarraitu dezaket muturretik muturrera zifratu gabeko mezuak bidaltzen?</h3>
-
-<p><a href="https://chatmail.at/relays">Txatmail-errele</a> lehenetsiak erabiltzen ari bazara,
-ezinezkoa da muturretik muturrera zifratu gabeko mezurik jaso edo bidaltzea.</p>
-
-<p>Aldiz, <a href="#classic-email">eposta klasikoko zerbitzariak</a> erabiltzen ari bazara,
-muturretik muturrera zifratutako nahiz zifratu gabeko mezuak bidali eta jaso ditzakezu.
-Muturretik muturrera zifratu gabeko mezuek epostaren ikonoaren marka izaten dute:
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
+<p>Delta Chatek ez du zifratu gabeko mezurik bidaltzen ez deskargatzen.
+Kontsultatu <a href="https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding#delta-chat-will-soon-stop-supporting-unencrypted-email">2026ko azaroko iragarpena, zifratu gabeko posta elektronikoarentzako euskarria bertan behera uzteari buruzkoa</a>.</p>
 
 <h3 id="muturretik-muturrera-zifratuta-al-daude-eranskinak-argazkiak-fitxategiak-audioak-etab">Muturretik muturrera zifratuta al daude eranskinak (argazkiak, fitxategiak, audioak, etab.)?</h3>
 
@@ -1166,40 +1151,10 @@ eta erabiltzaileentzako hobekuntza nabarmenak ekarri beharko lituzke.</p>
 eta askotariko kolektibo aktibistekin lankidetzan jarduten du, baita 
 ikertzaile ospetsuekin ere –<a href="https://teamusec.de">TeamUSEC</a>, adibidez–, 
 segurtasun-mehatxuen aurrean erabiltzaileen benetako emaitzak hobetzeko. 
-Muturretik muturrera zifratzeko estandarra eta protokoloa “erabiltzailearentzako emaitza”
-horren zati bat besterik ez da;
+Muturretik muturrera zifratzeko estandarra eta protokoloa “erabiltzailearentzako emaitza” 
+horren zati bat besterik ez da; 
 ikus <a href="#device-seizure">gailua besteren batek bereganatzeaz</a>
 eta <a href="#message-metadata">mezuen metadatuez</a> egindako galderen erantzunak.</p>
-
-<h3 id="ba-al-du-delta-chatek-efail-segurtasun-ahulezia">Ba al du Delta Chatek EFAIL segurtasun-ahulezia?</h3>
-
-<p>Ez, <a href="https://delta.chat/en/2018-05-15-delta-chat-not-vulnerable-to-efail">Delta Chatek ez du inoiz EFAIL segurtasun-ahuleziarik izan</a>;
-izan ere, Delta Chatek darabilen OpenPGP-ren inplementazioak, <a href="https://github.com/rpgp/rpgp">rPGP-k</a>,
-mezuak enkriptatzean Aldaketak Detektatzeko Kodea erabiltzen du,
-eta <a href="https://docs.rs/pgp/latest/pgp/errors/enum.Error.html#variant.MdcError">errore bat</a>
-bueltatzen du kode hori okerra bada.</p>
-
-<p>Bestalde, “Direct Exfiltration” moduko EFAIL segurtasun-ahuleziarik ere ez du izan inoiz Delta Chatek;
-izan ere, <code class="language-plaintext highlighter-rouge">multipart/encrypted</code> erako mezuak bakarrik deszifratzen ditu,
-eta halakoek hain zuzen alde bat zifratua eta sinatua dute,
-Autocrypt Level 1 espezifikazioan definitu bezala.</p>
-
-<h3 id="tls">Epostaren ikonoaz markatuta dauden mezuak Interneten agerian geratzen dira?</h3>
-
-<p>Eposta-mezu klasikoak bidaltzen edo jasotzen dituzunean (eposta klasikoko zerbitzari bat erabiliz),
-muturretik muturrera zifratu gabeak izanda ere mezu horiek babestuta daude telefonia-konpainietatik
-(mugikorra nahiz kable bidezkoa); ezin dituzte eposta-mezu horiek irakurri ez aldatu.
-Eposta-hornitzaileek, ordea, bai; zure hornitzaileak nahiz mezuaren hartzailearenak zure mezuak
-irakurri, aztertu edo aldatu ditzake, baita mezuan erantsitako fitxategiak ere.</p>
-
-<p>Delta Chatek lehenespenez <a href="https://en.wikipedia.org/wiki/Transport_Layer_Security">TLS zifratze</a> zorrotza darabil,
-eta zure gailuaren eta eposta-hornitzailearen arteko konexioak babestuta geratzen dira.
-Delta Chaten TLS-erabilera osoari <a href="#security-audits">segurtasun-auditoria</a> independenteak egin zaizkio.
-Gainera, zure eposta-hornitzailearen eta hartzailearenaren arteko konexioa ere zifratuta egon ohi da garraio osoan.
-Erabilitako eposta-zerbitzariek <a href="https://datatracker.ietf.org/doc/html/rfc8461">MTA-STS</a> onartzen badute,
-garraio-zifratzea aplikatuko da eposta-hornitzaileen artean, eta, kasu horretan,
-Delta Chateko mezuak ez dira inoiz testu sinple gisa Interneten agerian geratuko,
-ezta muturretik muturrera zifratuta ez badaude ere.</p>
 
 <h3 id="message-metadata">Nola babesten ditu Delta Chatek mezuen metadatuak?</h3>
 

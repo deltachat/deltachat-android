@@ -83,13 +83,10 @@
   <li><a href="#e2ee">Crittografia e Sicurezza</a>
     <ul>
       <li><a href="#quali-standards-vengono-utilizzati-per-la-crittografia-end-to-end">Quali standards vengono utilizzati per la crittografia end-to-end?</a></li>
-      <li><a href="#whene2e">Come posso sapere se i messaggi sono crittografati end-to-end?</a></li>
-      <li><a href="#posso-ancora-ricevere-o-inviare-messaggi-senza-crittografia-end-to-end">Posso ancora ricevere o inviare messaggi senza crittografia end-to-end?</a></li>
+      <li><a href="#whene2e">I messaggi sono crittografati end-to-end?</a></li>
       <li><a href="#gli-allegati-immagini-file-audio-ecc-sono-crittografati-end-to-end">Gli allegati (immagini, file, audio, ecc.) sono crittografati end-to-end?</a></li>
       <li><a href="#openpgp-secure">OpenPGP è sicuro?</a></li>
       <li><a href="#openpgp-alternatives">Avete considerato l’utilizzo di alternative a OpenPGP per la crittografia end-to-end?</a></li>
-      <li><a href="#delta-chat-è-vulnerabile-agli-efail">Delta Chat è vulnerabile agli EFAIL?</a></li>
-      <li><a href="#tls">I messaggi contrassegnati dall’icona della posta sono esposti su Internet?</a></li>
       <li><a href="#message-metadata">In che modo Delta Chat protegge i metadati nei messaggi?</a></li>
       <li><a href="#device-seizure">Come proteggere i metadati e contatti quando un dispositivo viene sequestrato?</a></li>
       <li><a href="#chi-vede-il-mio-indirizzo-ip">Chi vede il mio Indirizzo IP?</a></li>
@@ -448,7 +445,7 @@ ed <a href="#edit">eliminare i propri messaggi</a> dai dispositivi di tutti i me
 
 <ul>
   <li>
-    <p>Seleziona <strong>Nuova chat</strong> e poi <strong>Nuovo gruppo</strong> dal menu nell’angolo in alto a destra o premi il pulsante corrispondente su Android/iOS.</p>
+    <p>Seleziona <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>Nuova chat</strong> e poi <strong>Nuovo gruppo</strong>.</p>
   </li>
   <li>
     <p>Nella schermata successiva, seleziona i <strong>membri del gruppo</strong> e definisci un <strong>nome del gruppo</strong>. Puoi anche selezionare un <strong>avatar di gruppo</strong>.</p>
@@ -556,7 +553,7 @@ puoi anche creare un <a href="#multiple-accounts">profilo dedicato</a> per unirt
 
 <ul>
   <li>
-    <p>Tocca <strong>Nuova Chat</strong> e scegli <strong>Nuovo Canale</strong>.</p>
+    <p>Tocca <img style="vertical-align:middle; width:1.2em; margin:1px" src="../new-chat-icon.png" alt="" /> <strong>Nuova Chat</strong> e scegli <strong>Nuovo Canale</strong>.</p>
   </li>
   <li>
     <p>Inserisci un <strong>nome</strong>, imposta facoltativamente un’<strong>immagine</strong> e una <strong>descrizione</strong>, e fai clic sul pulsante <strong>Crea</strong>.</p>
@@ -967,8 +964,8 @@ puoi configurare i ripetitori in <strong>Impostazioni → Avanzate → Ripetitor
 
 <ul>
   <li>
-    <p>Puoi <strong>rimuovere</strong> un ripetitore dall’elenco dei ripetitori (tenendolo premuto a lungo)
-e selezionando l’azione di rimozione. Prima di rimuovere l’ultimo ripetitore,
+    <p>Per <strong>rimuovere</strong> un ripetitore, tieni premuto a lungo o fai clic con il pulsante destro del mouse su di esso
+e scegli l’azione “Rimuovi”. Prima di rimuovere l’ultimo ripetitore,
 dovrai prima aggiungerne un altro.</p>
   </li>
   <li>
@@ -1010,13 +1007,12 @@ e renderebbe più complicato rendere la messaggistica basata su chatmail più re
 a meno che tu non sia disposto ad affrontare messaggi crittografati nella posta in arrivo,
 doppie notifiche, email eliminate accidentalmente o fastidi simili.</p>
 
-<p>Puoi configurare un indirizzo email per la chat in <strong>Crea Nuovo Profilo → Usa Altro Server → Accesso E-Mail Classico come inoltro</strong>.
-Tieni presente che i fornitori email classici generalmente non supportano le <a href="#instant-delivery">Notifiche Push</a>
-e presentano altre limitazioni, consulta <a href="https://providers.delta.chat">Panoramica Fornitori</a>.
-Chatmail utilizza la POSTA IN ARRIVO predefinita per gli inoltri; assicurati che anche la configurazione del fornitore la faccia.
-Un profilo chat che utilizza un indirizzo email classico consente di inviare e ricevere messaggi non crittografati.
-Questi messaggi e le chat in cui compaiono sono contrassegnati da un’icona email.
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
+<p>È possibile configurare un indirizzo email per chattare in <strong>Nuovo Profilo → Usa Altro Server → Usa Mail Classica come Ripetitore</strong>.
+Si noti che i provider email classica generalmente non supportano le <a href="#instant-delivery">Notifiche Push</a>
+e presentano altre limitazioni.
+Chatmail utilizza la cartella INBOX predefinita per l’inoltro; assicurati che anche la configurazione del provider preveda tale impostazione.</p>
+
+<p>Si noti inoltre che Delta Chat non supporta l’invio o la ricezione di email non crittografate.</p>
 
 <h3 id="vorrei-gestire-il-mio-server-per-delta-chat-cosa-mi-consigliate">Vorrei gestire il mio server per Delta Chat. Cosa mi consigliate?</h3>
 
@@ -1089,21 +1085,12 @@ consente ai destinatari di utilizzare la crittografia end-to-end con il contatto
 
 <p>Delta Chat non esegue query, pubblica o interagisce con alcun server di chiavi OpenPGP.</p>
 
-<h3 id="whene2e">Come posso sapere se i messaggi sono crittografati end-to-end?</h3>
+<h3 id="whene2e">I messaggi sono crittografati end-to-end?</h3>
 
-<p>Tutti i messaggi in Delta Chat sono <strong>crittografati end-to-end per impostazione predefinita</strong>.
-Dalla serie di rilasci della Versione 2 di Delta Chat (Luglio 2025)
-non ci sono più lucchetti o marcatori simili, sui messaggi crittografati end-to-end.</p>
+<p>Tutti i messaggi in Delta Chat sono <strong>crittografati end-to-end</strong>.</p>
 
-<h3 id="posso-ancora-ricevere-o-inviare-messaggi-senza-crittografia-end-to-end">Posso ancora ricevere o inviare messaggi senza crittografia end-to-end?</h3>
-
-<p>Se si utilizzano i <a href="https://chatmail.at/relays">relays di chatmail</a>,
-è impossibile ricevere o inviare messaggi senza la crittografia end-to-end.</p>
-
-<p>Se invece utilizzi un <a href="#classic-email">server email classico</a>,
-puoi inviare e ricevere messaggi con o senza crittografia end-to-end.
-I messaggi privi di crittografia end-to-end sono contrassegnati dall’icona di un’e-mail
-<img style="vertical-align:middle; width:1.2em; margin:1px" src="../email-icon.png" alt="email" />.</p>
+<p>Delta Chat non invia né scarica messaggi non crittografati.
+Vedi l’annuncio di <a href="https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding#delta-chat-will-soon-stop-supporting-unencrypted-email">novembre 2026 relativo all’interruzione del supporto per le email non crittografate</a>.</p>
 
 <h3 id="gli-allegati-immagini-file-audio-ecc-sono-crittografati-end-to-end">Gli allegati (immagini, file, audio, ecc.) sono crittografati end-to-end?</h3>
 
@@ -1140,45 +1127,13 @@ ma adottarle significherebbe interrompere l’interoperabilità della crittograf
 Quindi non sarebbe una decisione facile da prendere
 e devono esserci miglioramenti tangibili per gli utenti.</p>
 
-<p>Delta Chat adotta un approccio olistico di “sicurezza utilizzabile”.
-e lavora anche con una vasta gamma di gruppi di attivisti
-ricercatori rinomati come <a href="https://teamusec.de">TeamUSEC</a>
-per migliorare i risultati effettivi degli utenti contro le minacce alla sicurezza.
-Il protocollo dei messaggi e lo standard per stabilire la crittografia end-to-end è
-solo una parte dei “risultati utente”,
-vedi anche le nostre risposte a <a href="#device-seizure">device-seizure</a>
-e domande su <a href="#message-metadata">metadati-messaggio</a>.</p>
-
-<h3 id="delta-chat-è-vulnerabile-agli-efail">Delta Chat è vulnerabile agli EFAIL?</h3>
-
-<p>No, <a href="https://delta.chat/en/2018-05-15-delta-chat-not-vulnerable-to-efail">Delta Chat non è mai stato vulnerabile all’EFAIL</a>
-perché la sua implementazione OpenPGP <a href="https://github.com/rpgp/rpgp">rPGP</a>
-utilizza il codice di rilevamento delle modifiche durante la crittografia dei messaggi
-e restituisce <a href="https://docs.rs/pgp/latest/pgp/errors/enum.Error.html#variant.MdcError">un errore</a>
-se il codice di rilevamento della modifica non è corretto.</p>
-
-<p>Inoltre, Delta Chat non è mai stata vulnerabile all’attacco EFAIL “Direct Exfiltration”
-perché decodifica solo i messaggi “multipart/encrypted”.
-che contengono esattamente una parte crittografata e firmata,
-come definito dalla specifica Autocrypt Level 1.</p>
-
-<h3 id="tls">I messaggi contrassegnati dall’icona della posta sono esposti su Internet?</h3>
-
-<p>Se invii o ricevi messaggi email senza crittografia end-to-end (utilizzando un server email classico),
-questi sono comunque protetti dalle compagnie telefoniche o via cavo che non possono leggere o modificare i tuoi messaggi.
-Tuttavia, sia il tuo fornitore email che quello del destinatario
-potrebbero leggere, analizzare o modificare i tuoi messaggi, inclusi eventuali allegati.</p>
-
-<p>Delta Chat utilizza per impostazione predefinita una rigorosa
-<a href="https://en.wikipedia.org/wiki/Transport_Layer_Security">crittografia TLS</a>
-che protegge le connessioni tra il tuo dispositivo e il tuo fornitore email.
-Tutta la gestione TLS di Delta Chat è stata sottoposta a <a href="#security-audits">verifica di sicurezza</a> indipendenti.
-Inoltre, anche la connessione tra il tuo fornitore email e quello del destinatario
-sarà in genere crittografata tramite trasporto.
-Se i server email coinvolti supportano <a href="https://datatracker.ietf.org/doc/html/rfc8461">MTA-STS</a>
-la crittografia tramite trasporto verrà applicata tra i fornitori email,
-nel qual caso le comunicazioni di Delta Chat non saranno mai esposte in chiaro su Internet,
-anche se il messaggio non è stato crittografato end-to-end.</p>
+<p>Delta Chat adotta un approccio olistico alla “sicurezza fruibile”
+e collabora con un’ampia gamma di gruppi di attivisti, nonché con ricercatori di fama internazionale come <a href="https://teamusec.de">teamusec</a>
+per migliorare concretamente i risultati per gli utenti in termini di protezione dalle minacce alla sicurezza.
+Il protocollo di rete e lo standard per la crittografia end-to-end sono
+solo una parte dei “risultati per gli utenti”,
+vedi anche le nostre risposte alle domande su <a href="#device-seizure">sequestro di dispositivi</a>
+e <a href="#message-metadata">metadati dei messaggi</a>.</p>
 
 <h3 id="message-metadata">In che modo Delta Chat protegge i metadati nei messaggi?</h3>
 

@@ -61,7 +61,7 @@
     <string name="save">保存</string>
     <string name="chat">聊天</string>
     <string name="media">媒体</string>
-    <string name="apps_and_media">应用和媒体</string>
+    <string name="apps_and_media">媒体和应用</string>
     <string name="profile">账号</string>
     <string name="main_menu">主菜单</string>
     <string name="start_chat">开始聊天</string>
@@ -288,7 +288,9 @@
 
     <!-- menu labels (or icon, buttons...) -->
     <string name="menu_new_contact">新建联系人</string>
+    <!-- deprecated -->
     <string name="menu_new_classic_contact">手动添加联系人</string>
+    <!-- deprecated -->
     <string name="new_classic_contact_explain">手动添加的联系人可用于向传统电子邮件发送文本，并且不能保证端到端加密。</string>
     <string name="menu_new_chat">新建聊天</string>
     <string name="menu_new_group">新建群组</string>
@@ -307,10 +309,11 @@
     <plurals name="n_views">
         <item quantity="other">%d 次查看</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">邮件</string>
-    <!-- "New" as in "Create New Email"; shown together with "New Group" and "New Channel" -->
+    <!-- deprecated -->
     <string name="new_email">新建邮件</string>
-    <!-- the "Subject" of an email, use the term common in classic email apps -->
+    <!-- deprecated -->
     <string name="subject">主题</string>
     <string name="menu_send">发送</string>
     <string name="menu_toggle_keyboard">切换表情符号键盘</string>
@@ -333,6 +336,12 @@
     <string name="share_invite_link_explain">任何有此链接的人都可查看您的账号并开始与您聊天。请仅与您信任的人分享。</string>
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">仅与您认识的人分享</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">通过 Delta Chat 转发</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">通过电子邮件发送</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">通过其他应用分享</string>
     <string name="invite_friends">邀请好友</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">在 Delta Chat 上联系我：\n%1$s</string>
@@ -350,7 +359,7 @@
     <string name="menu_export_attachment">导出附件</string>
     <string name="menu_export_attachments">导出附件</string>
     <string name="menu_all_media">所有媒体</string>
-    <string name="all_apps_and_media">所有应用和媒体</string>
+    <string name="all_apps_and_media">所有媒体和应用</string>
     <!-- Command to jump to the original message corresponding to a gallery image or document -->
     <string name="show_in_chat">在聊天中显示</string>
     <string name="show_app_in_chat">在聊天中显示应用</string>
@@ -504,6 +513,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">联系人</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">在上方输入电子邮件地址</string>
 
     <!-- chatlist and chat view -->
@@ -553,6 +563,8 @@
     <!-- For the "cards" shown atop of chats -->
     <string name="chat_card_group_explain">所有成员均可添加或移除他人。</string>
     <string name="chat_card_channel_explain">通过发送邀请来添加成员。</string>
+    <!-- %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members" -->
+    <string name="chat_card_subtitle">%1$s · %2$s</string>
     <!-- For one-to-one chats, showing information about groups in common -->
     <string name="chat_card_no_shared_chats">没有共有聊天</string>
     <!-- The placeholder will be replaced by a group name -->
@@ -564,7 +576,7 @@
     <string name="chat_card_set_description">添加描述</string>
     <string name="invite_via_link_or_qr_code">通过链接或二维码邀请</string>
 
-    <!-- mailing lists -->
+    <!-- deprecated -->
     <string name="mailing_list">邮件列表</string>
 
     <!-- webxdc -->
@@ -681,8 +693,9 @@
     <string name="instant_onboarding_title">您的账号</string>
     <!-- Confirmation button on the instant onboarding screen -->
     <string name="instant_onboarding_create">同意并创建账号</string>
-    <!-- Secondary, link-like button to open a page with other possible instances -->
+    <!-- deprecated -->
     <string name="instant_onboarding_show_more_instances">使用其他服务器</string>
+    <!-- deprecated -->
     <string name="instant_onboarding_other_server">列出聊天邮件服务器</string>
     <!-- Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name -->
     <string name="instant_onboarding_group_info">创建账号加入“%1$s”。</string>
@@ -733,6 +746,7 @@
     <string name="add_transport">添加中继</string>
     <string name="remove_transport">移除中继</string>
     <string name="edit_transport">编辑中继</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">对所有中继强制加密</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">中继用于发送和接收消息。多于1个中继有助保持连接稳定。</string>
@@ -1007,14 +1021,16 @@
     <string name="ephemeral_timer_weeks_by_you">你将消息定时销毁计时器设为 %1$s 周</string>
     <!-- %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact -->
     <string name="ephemeral_timer_weeks_by_other">%2$s 将消息定时销毁计时器设为 %1$s 周</string>
+    <!-- deprecated -->
     <string name="chat_unencrypted_explanation">此聊天中的消息使用传统电子邮件，未进行端到端加密。</string>
     <string name="messages_are_e2ee">消息是端到端加密的。</string>
     <string name="chat_protection_enabled_tap_to_learn_more">消息是端到端加密的。点按即可了解详情。</string>
     <string name="chat_protection_enabled_explanation">此聊天中的所有消息都是端到端加密的。\n\n端到端加密可确保您与聊天对象之间的消息保持私密。即使是服务器、提供者或中继也无法读取。</string>
-    <string name="invalid_unencrypted_tap_to_learn_more">⚠️ %1$s 需要端到端加密，但此聊天尚未设置。点按即可了解详情。</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">要建立端到端加密，您可以亲自和联系人碰面并扫描联系人的二维码。</string>
     <string name="learn_more">了解更多</string>
 
+    <string name="devicemsg_no_more_unencrypted">为了进一步提高安全性，Delta Chat 不再支持发送和接收未加密的消息。\n\n如果您过去使用未加密的聊天，它们不会丢失并且仍然可读。为了在将来继续发送和接收未加密的电子邮件，请使用常规电子邮件应用。</string>
     <string name="devicemsg_self_deleted">您已删除“保存的消息”聊天。\n\nℹ️ 要再次使用“保存的消息”功能，请创建一个与自己的新聊天。</string>
     <!-- %1%s will be replaced by date and time in some human-readable format -->
     <string name="devicemsg_bad_time">⚠️ 设备的日期或时间似乎不准确 （%1$s）。\n\n请调整时钟 ⏰🔧 以确保能够正确接收消息。</string>

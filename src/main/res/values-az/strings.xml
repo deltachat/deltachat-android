@@ -181,6 +181,7 @@
     <string name="ask_remove_members">%1$s qrupdan silmək? </string>
     <!-- contact list -->
     <string name="contacts_title">Kontaktlar</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">E-poçt ünvanını yazın</string>
 
     <!-- chatlist and chat view -->
