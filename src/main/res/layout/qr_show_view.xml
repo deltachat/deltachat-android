@@ -57,7 +57,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:ellipsize="end"
                 android:gravity="center"
+                android:maxLines="1"
                 android:text="@string/qrshow_cant_scan_code"
                 android:textAlignment="center"
                 android:textSize="18sp" />
@@ -69,6 +71,8 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="-8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/share_invite_link"
                 android:textAllCaps="false"
                 android:fontFamily="sans-serif"
