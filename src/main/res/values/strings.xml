@@ -1180,6 +1180,7 @@
     <string name="no_account_selected">Select a profile or create a new profile</string>
     <string name="no_chat_selected_suggestion_desktop">Select a chat or create a new chat</string>
     <string name="write_message_desktop">Write a message</string>
+    <!-- deprecated -->
     <string name="encryption_info_title_desktop">Encryption Info</string>
     <string name="delete_message_desktop">Delete Message</string>
     <string name="more_info_desktop">More Info</string>
