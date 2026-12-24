@@ -1,0 +1,19 @@
+Delta Chat är en tillförlitlig decentraliserad meddelandeapp som är enkel och rolig att använda för vänner, familjer, grupper och organisationer. Delta Chat utvecklas av en engagerad gemenskap av bidragsgivare inom fri programvara med öppen källkod. Tillsammans släpper de förbättringar och nya funktioner flera gånger om året i många appbutiker och på plattformar världen över.
+
+Funktioner i korthet
+
+• Privat. Kom igång direkt utan telefonnummer eller andra privata uppgifter.
+
+• Vänner och familj. Chatta bara med personer du känner. Okända användare kan inte skicka meddelanden till eller följa dig utan ömsesidigt samtycke.
+
+• Flexibel. Stöder flera chattprofiler och är enkel att konfigurera på flera enheter.
+
+• Utbyggbar. Lägg till verktyg som inköpslistor, kalendrar eller spelappar i valfri chatt.
+
+• Tillförlitlig. Fungerar även under dåliga nätverksförhållanden och när nätverket utsätts för angrepp.
+
+• Säker. Granskad totalsträckskryptering skyddar mot angrepp på nätverk och servrar.
+
+• Självständig. Kan användas med din egen e-postadress eller server.
+
+• Fri programvara med öppen källkod. Bygger på internetstandarder.
