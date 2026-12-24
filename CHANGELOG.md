@@ -1,5 +1,9 @@
 # Delta Chat Android Changelog
 
+## Next
+
+* Fix: Preserve chronological order when forwarding multiple messages to "Saved Messages" chat
+
 ## v2.73.0
 2026-12
 
