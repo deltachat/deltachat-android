@@ -23,6 +23,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.thoughtcrime.securesms.ConversationListRelayingActivity;
 import org.thoughtcrime.securesms.connect.DcHelper;
@@ -51,6 +52,9 @@ public class SendRelayedMessageUtil {
       int[] forwardedMessageIDs = getForwardedMessageIDs(activity);
       resetRelayingMessageContent(activity);
       if (forwardedMessageIDs == null || forwardedMsgAccId <= 0) return true;
+
+      // sort by id to ensure chronological order
+      Arrays.sort(forwardedMessageIDs);
 
       Util.runOnAnyBackgroundThread(
           () -> {
