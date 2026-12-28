@@ -191,8 +191,6 @@ public class DcContext {
     return new DcContact(getContactCPtr(contact_id));
   }
 
-  public native int createContact(String name, String addr);
-
   public native void blockContact(int id, int block);
 
   public native String getContactEncrInfo(int contact_id);
