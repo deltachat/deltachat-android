@@ -517,17 +517,6 @@ JNIEXPORT jlong Java_com_b44t_messenger_DcContext_getContactCPtr(JNIEnv *env, jo
 }
 
 
-JNIEXPORT jint Java_com_b44t_messenger_DcContext_createContact(JNIEnv *env, jobject obj, jstring name, jstring addr)
-{
-    CHAR_REF(name);
-    CHAR_REF(addr);
-        jint ret = (jint)dc_create_contact(get_dc_context(env, obj), namePtr, addrPtr);
-    CHAR_UNREF(addr);
-    CHAR_UNREF(name);
-    return ret;
-}
-
-
 JNIEXPORT void Java_com_b44t_messenger_DcContext_blockContact(JNIEnv *env, jobject obj, jint contact_id, jint block)
 {
     dc_block_contact(get_dc_context(env, obj), contact_id, block);
