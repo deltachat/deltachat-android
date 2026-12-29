@@ -23,6 +23,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.telecom.DisconnectCause;
 import android.text.TextUtils;
 import android.util.Log;
@@ -112,6 +113,7 @@ public class CallCoordinator implements DcEventCenter.DcEventDelegate {
   private final MutableLiveData<Boolean> answeredElsewhere = new MutableLiveData<>(false);
   private final MutableLiveData<Boolean> isFrontCamera = new MutableLiveData<>(true);
   private final MutableLiveData<Boolean> mediaCaptureReady = new MutableLiveData<>(false);
+  private final MutableLiveData<Boolean> callActive = new MutableLiveData<>(false);
 
   // Audio Routing Support
   private final MediatorLiveData<CallEndpointCompat> currentAudioEndpoint =
@@ -132,6 +134,7 @@ public class CallCoordinator implements DcEventCenter.DcEventDelegate {
   private Observer<Boolean> answerMediaObserver;
   private final List<CallSession> sessions = new ArrayList<>();
   private CallSession activeSession;
+  private volatile long callConnectedAtElapsedRealtime;
 
   private CallViewModel activeCallViewModel;
 
@@ -336,6 +339,22 @@ public class CallCoordinator implements DcEventCenter.DcEventDelegate {
     return connectionState;
   }
 
+  public LiveData<Boolean> getCallActive() {
+    return callActive;
+  }
+
+  public synchronized int getActiveCallAccountId() {
+    return activeSession != null ? activeSession.accId : -1;
+  }
+
+  public synchronized int getActiveCallChatId() {
+    return activeSession != null && activeSession.chatId != null ? activeSession.chatId : -1;
+  }
+
+  public long getCallConnectedAtElapsedRealtime() {
+    return callConnectedAtElapsedRealtime;
+  }
+
   public LiveData<VideoTrack> getLocalVideoTrack() {
     return localVideoTrack;
   }
@@ -428,6 +447,10 @@ public class CallCoordinator implements DcEventCenter.DcEventDelegate {
 
   public void updateConnectionState(PeerConnection.PeerConnectionState state) {
     Log.d(TAG, "updateConnectionState: " + state);
+    if (state == PeerConnection.PeerConnectionState.CONNECTED
+        && callConnectedAtElapsedRealtime == 0) {
+      callConnectedAtElapsedRealtime = SystemClock.elapsedRealtime();
+    }
     connectionState.postValue(state);
 
     // Handle connection failures
@@ -1212,6 +1235,8 @@ public class CallCoordinator implements DcEventCenter.DcEventDelegate {
       return;
     }
     activeSession = null;
+    callConnectedAtElapsedRealtime = 0;
+    callActive.postValue(false);
 
     mainHandler.post(
         () -> {
@@ -1322,6 +1347,7 @@ public class CallCoordinator implements DcEventCenter.DcEventDelegate {
     connectionState.postValue(PeerConnection.PeerConnectionState.NEW);
     answeredElsewhere.postValue(false); // clearLiveData() must not reset answeredElsewhere
     mediaCaptureReady.postValue(false);
+    callConnectedAtElapsedRealtime = 0;
     clearLiveData();
   }
 
@@ -1361,6 +1387,7 @@ public class CallCoordinator implements DcEventCenter.DcEventDelegate {
     DcChat dcChat = dcContext.getChat(chatId);
     String calleeName = getNameFromChat(dcChat);
     displayName.postValue(calleeName);
+    callActive.postValue(true);
 
     // This is fine because icon is UI only and not used elsewhere
     new Thread(
@@ -1428,6 +1455,7 @@ public class CallCoordinator implements DcEventCenter.DcEventDelegate {
     String callerName = getNameFromChat(dcChat);
 
     displayName.postValue(callerName);
+    callActive.postValue(true);
 
     return session;
   }

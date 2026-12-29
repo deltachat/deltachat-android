@@ -41,6 +41,13 @@ public class CallUtil {
   }
 
   @RequiresApi(api = Build.VERSION_CODES.O)
+  public static void openCallActivity(Context context) {
+    Intent intent = new Intent(context, CallActivity.class);
+    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+    context.startActivity(intent);
+  }
+
+  @RequiresApi(api = Build.VERSION_CODES.O)
   private static void startCall(Context context, int chatId, boolean startsWithVideo) {
     if (chatId < 0) {
       Log.e(TAG, "Cannot start call: wrong chatId");
@@ -51,9 +58,7 @@ public class CallUtil {
 
     if (coordinator.hasActiveCall()) {
       Toast.makeText(context, R.string.already_in_call, Toast.LENGTH_SHORT).show();
-      Intent intent = new Intent(context, CallActivity.class);
-      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      context.startActivity(intent);
+      openCallActivity(context);
       return;
     }
 

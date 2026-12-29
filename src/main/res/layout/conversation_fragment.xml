@@ -6,6 +6,12 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
+    <org.thoughtcrime.securesms.calls.OutgoingCallBar
+        android:id="@+id/outgoing_call_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+
     <org.thoughtcrime.securesms.components.PinnedMessagesBanner
         android:id="@+id/pinned_messages_banner"
         android:layout_width="match_parent"

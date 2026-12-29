@@ -62,6 +62,7 @@ import com.google.zxing.integration.android.IntentIntegrator;
 import com.google.zxing.integration.android.IntentResult;
 import java.util.ArrayList;
 import java.util.Date;
+import org.thoughtcrime.securesms.calls.OutgoingCallBar;
 import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.SearchToolbar;
 import org.thoughtcrime.securesms.connect.AccountManager;
@@ -151,6 +152,9 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
     searchToolbar = findViewById(R.id.search_toolbar);
     searchAction = findViewById(R.id.search_action);
     fragmentContainer = findViewById(R.id.fragment_container);
+
+    OutgoingCallBar outgoingCallBar = findViewById(R.id.outgoing_call_bar);
+    outgoingCallBar.bind(this);
 
     // add margin to avoid content hidden behind system bars
     ViewUtil.applyWindowInsetsAsMargin(searchToolbar, true, true, true, false);
