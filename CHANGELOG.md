@@ -22,6 +22,7 @@
 * Change Apps, Media and QR icons
 * Message details now open in a clean, scrollable bottom sheet
 * Allow sending webxdc update from broadcast subscribers
+* Update the welcome text
 * Fix: wrong theme colors in the "Message Info" dialog in dark theme
 * Fix: avoid crashes for some notifications if the contact is unnamed
 * Fix: don't say "set for everyone" when changing disappearing messages timer in "Saved Messages" chat
