@@ -1,6 +1,7 @@
 package org.thoughtcrime.securesms.calls;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.KeyguardManager;
 import android.app.PictureInPictureParams;
 import android.content.Context;
@@ -16,7 +17,9 @@ import android.os.PowerManager;
 import android.provider.Settings;
 import android.util.Log;
 import android.util.Rational;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.WindowManager;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -39,6 +42,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.button.MaterialButton;
@@ -49,6 +53,7 @@ import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.EglUtils;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.permissions.LocalNetworkPermission;
+import org.thoughtcrime.securesms.util.AccessibilityUtil;
 import org.thoughtcrime.securesms.util.Prefs;
 import org.webrtc.RendererCommon;
 import org.webrtc.SurfaceViewRenderer;
@@ -63,6 +68,11 @@ public class CallActivity extends AppCompatActivity {
   private static final int CAMERA_PERMISSION_REQUEST_CODE = 1002;
   private static final int CAMERA_MID_CALL_PERMISSION_REQUEST_CODE = 1003;
   private static final int LOCAL_NETWORK_PERMISSION_REQUEST_CODE = 1004;
+  private static final String STATE_LOCAL_VIDEO_POSITION_X = "local_video_position_x";
+  private static final String STATE_LOCAL_VIDEO_POSITION_Y = "local_video_position_y";
+  private static final String STATE_LOCAL_VIDEO_SWAPPED = "local_video_swapped";
+  private static final String STATE_CALL_OVERLAY_VISIBLE = "call_overlay_visible";
+  private static final int CALL_OVERLAY_ANIMATION_DURATION_MS = 400;
 
   public static final String ACTION_ANSWER_CALL = BuildConfig.APPLICATION_ID + ".ANSWER_CALL";
   public static final String ACTION_DECLINE_CALL = BuildConfig.APPLICATION_ID + ".DECLINE_CALL";
@@ -92,6 +102,15 @@ public class CallActivity extends AppCompatActivity {
   private ConstraintLayout topBar;
   private LinearLayout bottomLayoutContainer;
   private CardView localVideoContainer;
+
+  // Translation of the local video preview, kept across PiP, background and activity recreation.
+  private float localVideoPositionX;
+  private float localVideoPositionY;
+  private int localVideoMargin;
+  private boolean localVideoSwapped;
+  private Insets systemBarInsets = Insets.NONE;
+
+  private ImageButton backButton;
   private ImageButton endCallButton;
   private MaterialButton answerButton;
   private MaterialButton declineButton;
@@ -112,6 +131,8 @@ public class CallActivity extends AppCompatActivity {
   private boolean intentHandled = false;
   private boolean doNotAutoFinish = false;
   private boolean localNetworkAsked = false;
+  private boolean callOverlayVisible = true;
+  private int callOverlayAnimationId;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -128,6 +149,13 @@ public class CallActivity extends AppCompatActivity {
 
     setContentView(R.layout.activity_call);
 
+    if (savedInstanceState != null) {
+      localVideoPositionX = savedInstanceState.getFloat(STATE_LOCAL_VIDEO_POSITION_X);
+      localVideoPositionY = savedInstanceState.getFloat(STATE_LOCAL_VIDEO_POSITION_Y);
+      localVideoSwapped = savedInstanceState.getBoolean(STATE_LOCAL_VIDEO_SWAPPED);
+      callOverlayVisible = savedInstanceState.getBoolean(STATE_CALL_OVERLAY_VISIBLE, true);
+    }
+
     setupWindowFlags();
 
     setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
@@ -141,6 +169,7 @@ public class CallActivity extends AppCompatActivity {
     // PiP listener
     addOnPictureInPictureModeChangedListener(
         pipModeInfo -> {
+          resetCallOverlayAnimation();
           boolean isInPipMode = pipModeInfo.isInPictureInPictureMode();
 
           if (isInPipMode) {
@@ -247,12 +276,42 @@ public class CallActivity extends AppCompatActivity {
   private void setupInsets() {
     View rootView = findViewById(R.id.call_root_view);
 
+    int topBarPaddingLeft = topBar.getPaddingLeft();
+    int topBarPaddingTop = topBar.getPaddingTop();
+    int topBarPaddingRight = topBar.getPaddingRight();
+    int topBarPaddingBottom = topBar.getPaddingBottom();
+
+    int controlsPaddingLeft = bottomLayoutContainer.getPaddingLeft();
+    int controlsPaddingTop = bottomLayoutContainer.getPaddingTop();
+    int controlsPaddingRight = bottomLayoutContainer.getPaddingRight();
+    int controlsPaddingBottom = bottomLayoutContainer.getPaddingBottom();
+
+    int promptPaddingLeft = incomingCallPrompt.getPaddingLeft();
+    int promptPaddingTop = incomingCallPrompt.getPaddingTop();
+    int promptPaddingRight = incomingCallPrompt.getPaddingRight();
+    int promptPaddingBottom = incomingCallPrompt.getPaddingBottom();
+
     ViewCompat.setOnApplyWindowInsetsListener(
         rootView,
         (v, windowInsets) -> {
-          Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+          systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
 
-          v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+          v.setPadding(0, 0, 0, 0);
+          topBar.setPadding(
+              topBarPaddingLeft + systemBarInsets.left,
+              topBarPaddingTop + systemBarInsets.top,
+              topBarPaddingRight + systemBarInsets.right,
+              topBarPaddingBottom);
+          bottomLayoutContainer.setPadding(
+              controlsPaddingLeft + systemBarInsets.left,
+              controlsPaddingTop,
+              controlsPaddingRight + systemBarInsets.right,
+              controlsPaddingBottom + systemBarInsets.bottom);
+          incomingCallPrompt.setPadding(
+              promptPaddingLeft + systemBarInsets.left,
+              promptPaddingTop,
+              promptPaddingRight + systemBarInsets.right,
+              promptPaddingBottom + systemBarInsets.bottom);
 
           return windowInsets;
         });
@@ -311,6 +370,7 @@ public class CallActivity extends AppCompatActivity {
     topBar = findViewById(R.id.top_bar);
     bottomLayoutContainer = findViewById(R.id.call_controls_layout);
     localVideoContainer = findViewById(R.id.local_video_container);
+    localVideoMargin = getResources().getDimensionPixelSize(R.dimen.call_local_video_margin);
 
     localVideoView = findViewById(R.id.local_video_view);
     remoteVideoView = findViewById(R.id.remote_video_view);
@@ -325,6 +385,7 @@ public class CallActivity extends AppCompatActivity {
 
     answerModeSelector = findViewById(R.id.answer_mode_selector);
 
+    backButton = findViewById(R.id.back_button);
     endCallButton = findViewById(R.id.end_call_button);
     answerButton = findViewById(R.id.answer_button);
     declineButton = findViewById(R.id.decline_button);
@@ -336,10 +397,12 @@ public class CallActivity extends AppCompatActivity {
     initializeVideoRenderers();
     setupButtonListeners();
     setupAccessibility();
+    setupLocalVideoInteraction();
+    setupMainAreaTap();
   }
 
   private void initializeVideoRenderers() {
-    // Local video (the small one)
+    // Local video preview (the small one)
     localVideoView.init(EglUtils.getEglBase().getEglBaseContext(), null);
     localVideoView.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
     localVideoView.setZOrderMediaOverlay(true);
@@ -354,6 +417,8 @@ public class CallActivity extends AppCompatActivity {
   }
 
   private void setupButtonListeners() {
+    backButton.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+
     answerButton.setOnClickListener(
         v -> {
           if (viewModel != null) {
@@ -435,7 +500,7 @@ public class CallActivity extends AppCompatActivity {
                   case CONNECTING:
                   case CONNECTED:
                   case RECONNECTING:
-                    enterPictureInPictureMode(createPipParams());
+                    minimizeCall();
                     break;
 
                   case INITIALIZING:
@@ -456,6 +521,237 @@ public class CallActivity extends AppCompatActivity {
     videoButton.setContentDescription(getString(R.string.camera));
     switchCameraButton.setContentDescription(getString(R.string.switch_camera));
     speakerButton.setContentDescription(getString(R.string.audio_output));
+  }
+
+  /** Handles dragging the local video preview and tapping it to swap the video sources. */
+  @SuppressLint("ClickableViewAccessibility")
+  private void setupLocalVideoInteraction() {
+    View rootView = findViewById(R.id.call_root_view);
+    rootView.addOnLayoutChangeListener(
+        (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+            applyLocalVideoPosition(false));
+
+    int touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
+    localVideoContainer.setOnTouchListener(
+        new View.OnTouchListener() {
+          private float downRawX;
+          private float downRawY;
+          private float startTranslationX;
+          private float startTranslationY;
+          private boolean dragging;
+
+          @Override
+          public boolean onTouch(View v, MotionEvent event) {
+            switch (event.getActionMasked()) {
+              case MotionEvent.ACTION_DOWN:
+                downRawX = event.getRawX();
+                downRawY = event.getRawY();
+                startTranslationX = v.getTranslationX();
+                startTranslationY = v.getTranslationY();
+                dragging = false;
+                return true;
+
+              case MotionEvent.ACTION_MOVE:
+                if (!dragging) {
+                  float dx = event.getRawX() - downRawX;
+                  float dy = event.getRawY() - downRawY;
+                  if (dx * dx + dy * dy > (float) touchSlop * touchSlop) {
+                    dragging = true;
+                  }
+                }
+                if (dragging) {
+                  localVideoPositionX = startTranslationX + event.getRawX() - downRawX;
+                  localVideoPositionY = startTranslationY + event.getRawY() - downRawY;
+                  applyLocalVideoPosition(true);
+                }
+                return true;
+
+              case MotionEvent.ACTION_UP:
+                if (!dragging) {
+                  toggleLocalVideoSource();
+                }
+                dragging = false;
+                return true;
+
+              case MotionEvent.ACTION_CANCEL:
+                dragging = false;
+                return true;
+
+              default:
+                return false;
+            }
+          }
+        });
+  }
+
+  /** Toggles the call header and controls when the main call area is tapped. */
+  @SuppressLint("ClickableViewAccessibility")
+  private void setupMainAreaTap() {
+    View rootView = findViewById(R.id.call_root_view);
+    int touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
+
+    rootView.setOnTouchListener(
+        new View.OnTouchListener() {
+          private float downX;
+          private float downY;
+          private boolean tapCandidate;
+
+          @Override
+          public boolean onTouch(View v, MotionEvent event) {
+            switch (event.getActionMasked()) {
+              case MotionEvent.ACTION_DOWN:
+                downX = event.getX();
+                downY = event.getY();
+                tapCandidate =
+                    !isPointInCallOverlay(downX, downY) && canToggleCallOverlay();
+                return tapCandidate;
+
+              case MotionEvent.ACTION_MOVE:
+                if (tapCandidate) {
+                  float dx = event.getX() - downX;
+                  float dy = event.getY() - downY;
+                  if (dx * dx + dy * dy > (float) touchSlop * touchSlop) {
+                    tapCandidate = false;
+                  }
+                }
+                return tapCandidate;
+
+              case MotionEvent.ACTION_UP:
+                if (tapCandidate) {
+                  tapCandidate = false;
+                  toggleCallOverlay();
+                  return true;
+                }
+                return false;
+
+              case MotionEvent.ACTION_CANCEL:
+                tapCandidate = false;
+                return false;
+
+              default:
+                return tapCandidate;
+            }
+          }
+        });
+  }
+
+  private void toggleCallOverlay() {
+    if (!canToggleCallOverlay()) return;
+
+    callOverlayVisible = !callOverlayVisible;
+    updateCallOverlayVisibility(viewModel.getCallState().getValue(), true);
+    if (callOverlayVisible) {
+      // Move the preview out of the header/controls area and commit that position.
+      applyLocalVideoPosition(true);
+    }
+  }
+
+  private boolean canToggleCallOverlay() {
+    if (viewModel == null || isInPictureInPictureMode()) return false;
+
+    return isCallOverlayAvailable(viewModel.getCallState().getValue());
+  }
+
+  private boolean isCallOverlayAvailable(CallViewModel.CallState state) {
+    return state == CallViewModel.CallState.RINGING
+        || state == CallViewModel.CallState.CONNECTING
+        || state == CallViewModel.CallState.CONNECTED
+        || state == CallViewModel.CallState.RECONNECTING;
+  }
+
+  private boolean isPointInCallOverlay(float x, float y) {
+    return isPointInView(topBar, x, y) || isPointInView(bottomLayoutContainer, x, y);
+  }
+
+  private boolean isPointInView(View view, float x, float y) {
+    return view.getVisibility() == View.VISIBLE
+        && x >= view.getLeft()
+        && x < view.getRight()
+        && y >= view.getTop()
+        && y < view.getBottom();
+  }
+
+  /**
+   * Shows the preview at its saved position, clamped to the area available in the current layout.
+   * Window resizes while minimizing must not overwrite the position the user chose, so the saved
+   * position is only replaced when a drag or a restored call overlay requires it.
+   */
+  private void applyLocalVideoPosition(boolean commitPosition) {
+    if (localVideoContainer.getVisibility() != View.VISIBLE || isInPictureInPictureMode()) {
+      return;
+    }
+
+    View parent = (View) localVideoContainer.getParent();
+    if (parent == null) return;
+
+    int cardWidth = localVideoContainer.getWidth();
+    int cardHeight = localVideoContainer.getHeight();
+    if (parent.getWidth() == 0 || parent.getHeight() == 0 || cardWidth == 0 || cardHeight == 0) {
+      return;
+    }
+
+    int minX = parent.getPaddingLeft() + systemBarInsets.left + localVideoMargin;
+    int maxX =
+        Math.max(
+            minX,
+            parent.getWidth()
+                - parent.getPaddingRight()
+                - systemBarInsets.right
+                - localVideoMargin
+                - cardWidth);
+
+    // Stay clear of the system bars, and of the call overlay while it is visible.
+    int minY = parent.getPaddingTop() + systemBarInsets.top + localVideoMargin;
+    if (topBar.getVisibility() == View.VISIBLE) {
+      minY = Math.max(minY, topBar.getBottom() + localVideoMargin);
+    }
+    int maxY =
+        parent.getHeight()
+            - parent.getPaddingBottom()
+            - systemBarInsets.bottom
+            - localVideoMargin
+            - cardHeight;
+    if (bottomLayoutContainer.getVisibility() == View.VISIBLE) {
+      maxY = Math.min(maxY, bottomLayoutContainer.getTop() - localVideoMargin - cardHeight);
+    }
+    maxY = Math.max(minY, maxY);
+
+    float minTranslationX = minX - localVideoContainer.getLeft();
+    float maxTranslationX = maxX - localVideoContainer.getLeft();
+    float minTranslationY = minY - localVideoContainer.getTop();
+    float maxTranslationY = maxY - localVideoContainer.getTop();
+
+    float translationX = Math.max(minTranslationX, Math.min(maxTranslationX, localVideoPositionX));
+    float translationY = Math.max(minTranslationY, Math.min(maxTranslationY, localVideoPositionY));
+
+    if (commitPosition) {
+      localVideoPositionX = translationX;
+      localVideoPositionY = translationY;
+    }
+
+    localVideoContainer.setTranslationX(translationX);
+    localVideoContainer.setTranslationY(translationY);
+  }
+
+  private void toggleLocalVideoSource() {
+    if (isInPictureInPictureMode() || !canSwapVideoSources()) {
+      return;
+    }
+
+    localVideoSwapped = !localVideoSwapped;
+    layoutVideos();
+  }
+
+  private boolean canSwapVideoSources() {
+    if (viewModel == null) return false;
+
+    CallViewModel.CallState state = viewModel.getCallState().getValue();
+    return (state == CallViewModel.CallState.CONNECTED
+            || state == CallViewModel.CallState.RECONNECTING)
+        && viewModel.getLocalVideoTrack().getValue() != null
+        && Boolean.TRUE.equals(viewModel.getVideoEnabled().getValue())
+        && viewModel.getRemoteVideoTrack().getValue() != null
+        && Boolean.TRUE.equals(viewModel.getRemoteVideoEnabled().getValue());
   }
 
   private void initializeViewModel() {
@@ -631,7 +927,6 @@ public class CallActivity extends AppCompatActivity {
       case INITIALIZING:
         statusText.setText(R.string.call_initializing);
         incomingCallPrompt.setVisibility(View.GONE);
-        bottomLayoutContainer.setVisibility(View.GONE);
         callerIconContainer.setVisibility(View.GONE);
         answerModeSelector.setVisibility(View.GONE);
         break;
@@ -639,7 +934,6 @@ public class CallActivity extends AppCompatActivity {
       case PROMPTING_USER_ACCEPT:
         statusText.setText(R.string.call_incoming);
         incomingCallPrompt.setVisibility(View.VISIBLE);
-        bottomLayoutContainer.setVisibility(View.GONE);
         callerIconContainer.setVisibility(View.VISIBLE);
         answerModeSelector.setVisibility(View.VISIBLE);
         initializeAnswerModeSelector();
@@ -648,7 +942,6 @@ public class CallActivity extends AppCompatActivity {
       case RINGING:
         statusText.setText(R.string.call_ringing);
         incomingCallPrompt.setVisibility(View.GONE);
-        bottomLayoutContainer.setVisibility(View.VISIBLE);
         callerIconContainer.setVisibility(View.GONE);
         answerModeSelector.setVisibility(View.GONE);
         break;
@@ -656,7 +949,6 @@ public class CallActivity extends AppCompatActivity {
       case CONNECTING:
         statusText.setText(R.string.connectivity_connecting);
         incomingCallPrompt.setVisibility(View.GONE);
-        bottomLayoutContainer.setVisibility(View.VISIBLE);
         callerIconContainer.setVisibility(View.GONE);
         answerModeSelector.setVisibility(View.GONE);
         break;
@@ -664,7 +956,6 @@ public class CallActivity extends AppCompatActivity {
       case CONNECTED:
         statusText.setText(R.string.connectivity_connected);
         incomingCallPrompt.setVisibility(View.GONE);
-        bottomLayoutContainer.setVisibility(View.VISIBLE);
         callerIconContainer.setVisibility(View.GONE);
         answerModeSelector.setVisibility(View.GONE);
         break;
@@ -676,7 +967,6 @@ public class CallActivity extends AppCompatActivity {
       case ANSWERED_ELSEWHERE:
         statusText.setText(R.string.call_answered_elsewhere);
         incomingCallPrompt.setVisibility(View.GONE);
-        bottomLayoutContainer.setVisibility(View.GONE);
         callerIconContainer.setVisibility(View.GONE);
         answerModeSelector.setVisibility(View.GONE);
 
@@ -700,7 +990,6 @@ public class CallActivity extends AppCompatActivity {
       case ERROR:
         statusText.setText(R.string.call_failed);
         incomingCallPrompt.setVisibility(View.GONE);
-        bottomLayoutContainer.setVisibility(View.GONE);
         callerIconContainer.setVisibility(View.GONE);
         answerModeSelector.setVisibility(View.GONE);
 
@@ -715,7 +1004,108 @@ public class CallActivity extends AppCompatActivity {
         break;
     }
 
+    updateCallOverlayVisibility(state);
     updateProximityWakeLock();
+  }
+
+  private void updateCallOverlayVisibility(CallViewModel.CallState state) {
+    updateCallOverlayVisibility(state, false);
+  }
+
+  private void updateCallOverlayVisibility(CallViewModel.CallState state, boolean animate) {
+    if (isInPictureInPictureMode()) return;
+
+    boolean showTopBar = callOverlayVisible;
+    boolean showControls = callOverlayVisible && isCallOverlayAvailable(state);
+
+    if (!animate || AccessibilityUtil.areAnimationsDisabled(this)) {
+      resetCallOverlayAnimation();
+      topBar.setVisibility(showTopBar ? View.VISIBLE : View.INVISIBLE);
+      bottomLayoutContainer.setVisibility(
+          showControls ? View.VISIBLE : (showTopBar ? View.GONE : View.INVISIBLE));
+      return;
+    }
+
+    if (showTopBar) {
+      showCallOverlay(showControls);
+    } else {
+      hideCallOverlay();
+    }
+  }
+
+  private void showCallOverlay(boolean showControls) {
+    callOverlayAnimationId++;
+    topBar.animate().cancel();
+    bottomLayoutContainer.animate().cancel();
+
+    animateCallOverlayIn(topBar, -topBar.getHeight());
+    if (showControls) {
+      animateCallOverlayIn(bottomLayoutContainer, bottomLayoutContainer.getHeight());
+    } else {
+      bottomLayoutContainer.setAlpha(1f);
+      bottomLayoutContainer.setTranslationY(0f);
+      bottomLayoutContainer.setVisibility(View.GONE);
+    }
+  }
+
+  private void animateCallOverlayIn(View view, float hiddenOffset) {
+    if (view.getVisibility() != View.VISIBLE) {
+      view.setAlpha(0f);
+      view.setTranslationY(hiddenOffset);
+      view.setVisibility(View.VISIBLE);
+    }
+
+    view.animate()
+        .alpha(1f)
+        .translationY(0f)
+        .setDuration(CALL_OVERLAY_ANIMATION_DURATION_MS)
+        .setInterpolator(new FastOutSlowInInterpolator())
+        .start();
+  }
+
+  private void hideCallOverlay() {
+    callOverlayAnimationId++;
+    int animationId = callOverlayAnimationId;
+    topBar.animate().cancel();
+    bottomLayoutContainer.animate().cancel();
+
+    topBar
+        .animate()
+        .alpha(0f)
+        .translationY(-topBar.getHeight())
+        .setDuration(CALL_OVERLAY_ANIMATION_DURATION_MS)
+        .setInterpolator(new FastOutSlowInInterpolator())
+        .withEndAction(() -> finishHidingCallOverlay(animationId))
+        .start();
+    bottomLayoutContainer
+        .animate()
+        .alpha(0f)
+        .translationY(bottomLayoutContainer.getHeight())
+        .setDuration(CALL_OVERLAY_ANIMATION_DURATION_MS)
+        .setInterpolator(new FastOutSlowInInterpolator())
+        .start();
+  }
+
+  private void finishHidingCallOverlay(int animationId) {
+    if (animationId != callOverlayAnimationId) return;
+
+    topBar.setVisibility(View.INVISIBLE);
+    bottomLayoutContainer.setVisibility(View.INVISIBLE);
+    resetCallOverlayProperties();
+  }
+
+  private void resetCallOverlayAnimation() {
+    callOverlayAnimationId++;
+    topBar.animate().cancel();
+    bottomLayoutContainer.animate().cancel();
+    resetCallOverlayProperties();
+  }
+
+  private void resetCallOverlayProperties() {
+    topBar.setAlpha(1f);
+    topBar.setTranslationY(0f);
+    bottomLayoutContainer.setAlpha(1f);
+    bottomLayoutContainer.setTranslationY(0f);
   }
 
   private void updateSpeakerButton(CallEndpointCompat endpoint) {
@@ -822,35 +1212,59 @@ public class CallActivity extends AppCompatActivity {
     boolean isFront = Boolean.TRUE.equals(viewModel.getIsFrontCamera().getValue());
     boolean active =
         state == CallViewModel.CallState.CONNECTED || state == CallViewModel.CallState.RECONNECTING;
-    boolean showFullScreen = false;
+    boolean localVideoActive =
+        active && localTrack != null && Boolean.TRUE.equals(videoEnabled);
+    boolean remoteVideoActive =
+        active && remoteTrack != null && Boolean.TRUE.equals(remoteVideoEnabled);
 
-    if (active && remoteTrack != null && Boolean.TRUE.equals(remoteVideoEnabled)) {
-      remoteVideoView.setMirror(false);
-      remoteTrack.addSink(remoteVideoView);
-      showFullScreen = true;
-    } else if (!coordinator.isIncomingCall()
-        && (state == CallViewModel.CallState.RINGING || state == CallViewModel.CallState.CONNECTING)
-        && localTrack != null
-        && Boolean.TRUE.equals(videoEnabled)) {
+    boolean canSwap = localVideoActive && remoteVideoActive;
+    if (localVideoSwapped && !canSwap) {
+      localVideoSwapped = false;
+    }
+    boolean swapped = localVideoSwapped && !isInPictureInPictureMode();
+
+    boolean showFullScreen = false;
+    boolean showCorner = false;
+
+    if (swapped) {
+      // Swapped: self video full screen and remote participant in the preview.
       remoteVideoView.setMirror(isFront);
       localTrack.addSink(remoteVideoView);
       showFullScreen = true;
+
+      localVideoView.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FILL);
+      localVideoView.setMirror(false);
+      remoteTrack.addSink(localVideoView);
+      showCorner = true;
+    } else {
+      if (remoteVideoActive) {
+        remoteVideoView.setMirror(false);
+        remoteTrack.addSink(remoteVideoView);
+        showFullScreen = true;
+      } else if (!coordinator.isIncomingCall()
+          && (state == CallViewModel.CallState.RINGING
+              || state == CallViewModel.CallState.CONNECTING)
+          && localTrack != null
+          && Boolean.TRUE.equals(videoEnabled)) {
+        remoteVideoView.setMirror(isFront);
+        localTrack.addSink(remoteVideoView);
+        showFullScreen = true;
+      }
+
+      showCorner = localVideoActive && !isInPictureInPictureMode();
+      if (showCorner) {
+        localVideoView.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
+        localVideoView.setMirror(isFront);
+        localTrack.addSink(localVideoView);
+      }
     }
 
     remoteVideoView.setVisibility(showFullScreen ? View.VISIBLE : View.GONE);
 
-    boolean showCorner =
-        active
-            && localTrack != null
-            && Boolean.TRUE.equals(videoEnabled)
-            && !isInPictureInPictureMode();
-
-    if (showCorner) {
-      localVideoView.setMirror(isFront);
-      localTrack.addSink(localVideoView);
-    }
-
     localVideoContainer.setVisibility(showCorner ? View.VISIBLE : View.GONE);
+    if (showCorner) {
+      applyLocalVideoPosition(false);
+    }
 
     boolean showAvatar =
         !showFullScreen
@@ -870,6 +1284,7 @@ public class CallActivity extends AppCompatActivity {
       localTrack.removeSink(remoteVideoView);
     }
     if (remoteTrack != null) {
+      remoteTrack.removeSink(localVideoView);
       remoteTrack.removeSink(remoteVideoView);
     }
   }
@@ -1054,6 +1469,20 @@ public class CallActivity extends AppCompatActivity {
 
   // Picture-in-Picture
 
+  /** Minimizes the call to PiP when available, otherwise to the background. */
+  private void minimizeCall() {
+    if (isPictureInPictureAvailable() && enterPictureInPictureMode(createPipParams())) {
+      return;
+    }
+
+    moveTaskToBack(true);
+  }
+
+  private boolean isPictureInPictureAvailable() {
+    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+        && getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE);
+  }
+
   @Override
   public void onUserLeaveHint() {
     super.onUserLeaveHint();
@@ -1119,6 +1548,16 @@ public class CallActivity extends AppCompatActivity {
   }
 
   // Cleanup
+
+  @Override
+  protected void onSaveInstanceState(@NonNull Bundle outState) {
+    super.onSaveInstanceState(outState);
+
+    outState.putFloat(STATE_LOCAL_VIDEO_POSITION_X, localVideoPositionX);
+    outState.putFloat(STATE_LOCAL_VIDEO_POSITION_Y, localVideoPositionY);
+    outState.putBoolean(STATE_LOCAL_VIDEO_SWAPPED, localVideoSwapped);
+    outState.putBoolean(STATE_CALL_OVERLAY_VISIBLE, callOverlayVisible);
+  }
 
   @Override
   protected void onPause() {

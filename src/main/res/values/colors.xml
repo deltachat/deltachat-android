@@ -74,4 +74,6 @@
     <color name="calls_button_background">#6B6B6B</color>
     <color name="calls_red">#FF0017</color>
     <color name="calls_green">#00AD00</color>
+    <color name="calls_bar_background">#1ea54c</color>
+    <color name="calls_header_background">#80000000</color>
 </resources>

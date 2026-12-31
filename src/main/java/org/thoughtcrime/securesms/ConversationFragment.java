@@ -64,6 +64,7 @@ import java.util.Set;
 import java.util.Timer;
 import java.util.TimerTask;
 import org.thoughtcrime.securesms.ConversationAdapter.ItemClickListener;
+import org.thoughtcrime.securesms.calls.OutgoingCallBar;
 import org.thoughtcrime.securesms.components.ConversationCard;
 import org.thoughtcrime.securesms.components.PinnedMessagesBanner;
 import org.thoughtcrime.securesms.components.audioplay.AudioPlaybackViewModel;
@@ -110,6 +111,7 @@ public class ConversationFragment extends MessageSelectorFragment
   private View bottomDivider;
   private AddReactionView addReactionView;
   private PinnedMessagesBanner pinnedMessagesBanner;
+  private OutgoingCallBar outgoingCallBar;
   private TextView noMessageTextView;
   private Timer reloadTimer;
   private @Nullable ConversationAdapter messageAdapter;
@@ -171,6 +173,7 @@ public class ConversationFragment extends MessageSelectorFragment
     floatingLocationButton = ViewUtil.findById(view, R.id.floating_location_button);
     addReactionView = ViewUtil.findById(view, R.id.add_reaction_view);
     pinnedMessagesBanner = ViewUtil.findById(view, R.id.pinned_messages_banner);
+    outgoingCallBar = ViewUtil.findById(view, R.id.outgoing_call_bar);
     noMessageTextView = ViewUtil.findById(view, R.id.no_messages_text_view);
     bottomDivider = ViewUtil.findById(view, R.id.bottom_divider);
 
@@ -234,6 +237,10 @@ public class ConversationFragment extends MessageSelectorFragment
     super.onViewCreated(view, savedInstanceState);
 
     initializeResources();
+    outgoingCallBar.bind(
+        getViewLifecycleOwner(),
+        DcHelper.getContext(requireContext()).getAccountId(),
+        (int) chatId);
     initializeListAdapter();
     loadPinnedMessages(true);
   }
@@ -362,6 +369,10 @@ public class ConversationFragment extends MessageSelectorFragment
     }
 
     initializeResources();
+    if (outgoingCallBar != null) {
+      outgoingCallBar.setChatFilter(
+          DcHelper.getContext(requireContext()).getAccountId(), (int) chatId);
+    }
     initializeListAdapter();
     loadPinnedMessages(true);
 
