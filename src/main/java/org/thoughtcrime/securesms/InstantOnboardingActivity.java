@@ -476,7 +476,7 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
     Intent intent = new Intent(getApplicationContext(), ConversationListActivity.class);
     intent.putExtra(ConversationListActivity.FROM_WELCOME, true);
     if (isContactInvitation || isJoinInvitation) {
-      intent.putExtra(ConversationListActivity.FROM_WELCOME_RAW_QR, inviteQr);
+      ConversationListActivity.setPendingWelcomeRawQr(inviteQr);
     }
 
     startActivity(intent);
