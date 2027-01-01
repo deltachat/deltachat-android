@@ -96,7 +96,15 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
   public static final String CLEAR_NOTIFICATIONS = "clear_notifications";
   public static final String ACCOUNT_ID_EXTRA = "account_id";
   public static final String FROM_WELCOME = "from_welcome";
-  public static final String FROM_WELCOME_RAW_QR = "from_welcome_raw_qr";
+
+  // Invite QR handed over from onboarding in-process. It must not travel in an
+  // intent extra: this activity is exported, so any app could set such an extra
+  // and make the user join a chat without confirmation.
+  private static String pendingWelcomeRawQr;
+
+  public static void setPendingWelcomeRawQr(String rawQr) {
+    pendingWelcomeRawQr = rawQr;
+  }
 
   private ConversationListFragment conversationListFragment;
   public TextView title;
@@ -213,7 +221,8 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
 
     DcHelper.maybeShowMigrationError(this);
 
-    String rawQrString = getIntent().getStringExtra(FROM_WELCOME_RAW_QR);
+    String rawQrString = pendingWelcomeRawQr;
+    pendingWelcomeRawQr = null;
     // Launch chat directly, if coming from onboarding with a join chat/group QR
     if (rawQrString != null) {
       QrCodeHandler qrCodeHandler = new QrCodeHandler(this);
